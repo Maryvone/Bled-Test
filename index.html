@@ -863,8 +863,8 @@ async function themeFromDeezer(t){
   pls = pls.slice(0, 2);
   const lists = await Promise.all(pls.map(p => dz('playlist/' + p.id + '/tracks?limit=150').catch(() => ({data:[]}))));
   let tr = lists.flatMap(l => l.data || []).filter(x => x && x.preview && x.readable !== false && x.type === 'track');
-  const known = tr.filter(x => (x.rank || 0) >= 400000);
-  tr = known.length >= 15 ? known : tr.sort((a,b) => (b.rank||0) - (a.rank||0)).slice(0, Math.max(15, Math.ceil(tr.length * 0.6)));
+  const known = tr.filter(x => (x.rank || 0) >= 600000);
+  tr = known.length >= 15 ? known : tr.sort((a,b) => (b.rank||0) - (a.rank||0)).slice(0, Math.max(15, Math.ceil(tr.length * 0.4)));
   return tr.map(x => ({key:'dz:' + x.id, id:x.id, name:x.title_short || x.title, artists:x.artist?.name || '', album:x.album?.title || '',
     img:x.album?.cover_medium || '', preview:x.preview, theme:t, at:Date.now()}));
 }
