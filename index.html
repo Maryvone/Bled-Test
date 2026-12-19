@@ -42,10 +42,10 @@ label{display:block;font-weight:600;margin:12px 0 6px;color:var(--mute)}
 .presets button{border:1px dashed var(--sun);background:transparent;color:var(--sun);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
 .presets button.ico{padding:8px 14px;display:inline-flex;align-items:center;justify-content:center}
 .tg{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
-#setup summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px}
-#setup summary::-webkit-details-marker{display:none}
-#setup summary::after{content:"▾";margin-left:auto;color:var(--mute);font-size:20px;transition:transform .2s}
-#setup[open] summary::after{transform:rotate(180deg)}
+#setup summary,.fold summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px}
+#setup summary::-webkit-details-marker,.fold summary::-webkit-details-marker{display:none}
+#setup summary::after,.fold summary::after{content:"▾";margin-left:auto;color:var(--mute);font-size:20px;transition:transform .2s}
+#setup[open] summary::after,.fold[open] summary::after{transform:rotate(180deg)}
 .sumtitle{font-family:Unbounded,Inter,sans-serif;font-size:22px;line-height:1.1}
 .tgroup{margin:14px 0 8px;font-weight:700;color:var(--mute);font-size:14px}
 .tgroup:first-child{margin-top:0}
@@ -113,10 +113,10 @@ td:first-child{font-weight:700;white-space:normal}
   <div class="row" style="justify-content:flex-end">
     <button class="btn-hot btn-big" id="btnStart">Lancer la partie</button>
   </div>
-  <div class="card" id="statsCard" style="margin-top:16px">
-    <h2>Statistiques</h2>
-    <div id="stats"></div>
-  </div>
+  <details class="card fold" id="statsCard" style="margin-top:16px">
+    <summary><span class="sumtitle">Statistiques</span><span class="muted" id="statsSum"></span></summary>
+    <div id="stats" style="margin-top:16px"></div>
+  </details>
 </section>
 
 <style>
@@ -1096,12 +1096,13 @@ function finish(){
   show('vEnd');
 }
 $('btnAgain').addEventListener('click', () => { game = null; renderStats(); show('vLobby'); });
-$('btnStats').addEventListener('click', () => { game = null; renderStats(); show('vLobby'); $('statsCard').scrollIntoView(); });
+$('btnStats').addEventListener('click', () => { game = null; renderStats(); show('vLobby'); $('statsCard').open = true; $('statsCard').scrollIntoView(); });
 
 /* ---------- Statistiques ---------- */
 let resetArmed = false;
 function renderStats(){
   const hist = LS.get('history', []);
+  $('statsSum').textContent = hist.length ? hist.length + ' partie' + (hist.length>1?'s':'') + ' enregistrée' + (hist.length>1?'s':'') : 'Aucune partie pour l\'instant';
   const nb = LS.get('banned', []).length;
   const banHtml = nb ? '<p class="muted" style="margin-top:14px">'+nb+' morceau'+(nb>1?'x':'')+' retiré'+(nb>1?'s':'')+' avec « Connais pas ». <button id="btnUnban" style="min-height:36px;padding:4px 12px;font-size:14px">Tout remettre</button></p>' : '';
   const np = LS.get('played', []).length;
