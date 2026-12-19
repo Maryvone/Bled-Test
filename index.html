@@ -93,6 +93,7 @@ td:first-child{font-weight:700;white-space:normal}
       <button class="btn-sun" type="button" id="btnAdd">Ajouter</button>
     </div>
     <div id="playerList" class="row" style="margin-top:12px"></div>
+    <div id="recentList" class="row presets" style="margin-top:10px"></div>
     <p class="muted" id="rules">Points : titre <b style="color:var(--sun)">ou</b> interprète = 1 point · les deux = 2 points.</p>
     <p class="muted" id="noPlayers">Aucun joueur : la partie se joue <b>sans points</b>, on écoute et on révèle. Ajoutez des joueurs pour compter les points.</p>
     <h3 class="sub" style="margin-top:20px">Partie</h3>
@@ -810,7 +811,8 @@ const FR_SONGS = new Set(["Ah! Ça ira|Gojira", "Alexandrie Alexandra|Claude Fra
 const THEMES = Object.keys(BANK);
 // affichage : « Années 80 » -> « 80's »
 const tname = t => String(t).replace(/^Années (\d+)(-(\d+))?$/, (m,a,b,c) => a + (c ? "'s-" + c : '') + "'s");
-let players = LS.get('players', []);
+let players = [];   // à l'ouverture, aucun joueur
+let recent = [...new Set([...LS.get('recentPlayers', []), ...LS.get('players', [])])];
 let game = null, timerId = null, remaining = 0;
 const audio = new Audio(); audio.preload = 'auto';
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -866,7 +868,10 @@ function renderPlayers(){
   $('playerList').innerHTML = players.map((p,i) => '<span class="chip">'+esc(p)+'<button data-i="'+i+'" aria-label="Retirer '+esc(p)+'">✕</button></span>').join('');
   $('noPlayers').classList.toggle('hidden', players.length > 0);
   $('rules').classList.toggle('hidden', !players.length);
-  LS.set('players', players);
+  players.forEach(p => { recent = recent.filter(r => r !== p); recent.unshift(p); });
+  recent = recent.slice(0, 12); LS.set('recentPlayers', recent);
+  const sug = recent.filter(r => !players.includes(r));
+  $('recentList').innerHTML = sug.length ? '<span class="muted" style="font-size:14px">Déjà venus :</span>' + sug.map(r => '<button type="button" data-r="'+esc(r)+'">+ '+esc(r)+'</button>').join('') : '';
   setupSummary();
 }
 function addPlayer(){
@@ -876,6 +881,10 @@ function addPlayer(){
 }
 $('btnAdd').addEventListener('click', addPlayer);
 $('pj').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addPlayer(); } });
+$('recentList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]'); if(!b) return;
+  if(!players.includes(b.dataset.r)){ players.push(b.dataset.r); renderPlayers(); }
+});
 $('playerList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if(b){ players.splice(+b.dataset.i, 1); renderPlayers(); } });
 function renderThemes(){
   const sel = [];   // à l'ouverture, aucun thème n'est coché
