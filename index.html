@@ -530,6 +530,158 @@ Growl|EXO
 Fantastic Baby|BIGBANG
 Golden|HUNTR/X
 Soda Pop|Saja Boys`,
+'Noël': `Last Christmas|Wham!
+All I Want for Christmas Is You|Mariah Carey
+Jingle Bell Rock|Bobby Helms
+Rockin' Around the Christmas Tree|Brenda Lee
+Feliz Navidad|José Feliciano
+Let It Snow! Let It Snow! Let It Snow!|Dean Martin
+It's Beginning to Look a Lot Like Christmas|Michael Bublé
+Santa Tell Me|Ariana Grande
+Do They Know It's Christmas?|Band Aid
+Happy Xmas (War Is Over)|John Lennon
+Merry Christmas Everyone|Shakin' Stevens
+White Christmas|Bing Crosby
+Petit Papa Noël|Tino Rossi
+Driving Home for Christmas|Chris Rea
+Underneath the Tree|Kelly Clarkson
+Mistletoe|Justin Bieber
+Wonderful Christmastime|Paul McCartney
+Santa Claus Is Coming to Town|The Jackson 5
+Jingle Bells|Frank Sinatra`,
+'Disney & dessins animés': `Let It Go|Idina Menzel
+Libérée, délivrée|Anaïs Delva
+Into the Unknown|Idina Menzel
+Le bleu lumière|Cerise Calixte
+How Far I'll Go|Auli'i Cravalho
+Sous l'océan|Henri Salvador
+Under the Sea|Samuel E. Wright
+Hakuna Matata|Nathan Lane
+You've Got a Friend in Me|Randy Newman
+The Bare Necessities|Phil Harris
+I Wan'na Be Like You|Louis Prima
+A Whole New World|Peabo Bryson
+Beauty and the Beast|Celine Dion
+Try Everything|Shakira
+All Star|Smash Mouth
+I'm a Believer|Smash Mouth
+Surface Pressure|Jessica Darrow
+Real Gone|Sheryl Crow`,
+'Top 50 français 80s': `Voyage voyage|Desireless
+Nuit de folie|Début de Soirée
+Les démons de minuit|Images
+Ville de lumière|Gold
+Capitaine abandonné|Gold
+Marcia Baïla|Les Rita Mitsouko
+Andy|Les Rita Mitsouko
+Ouragan|Stéphanie
+Tombé pour la France|Étienne Daho
+Week-end à Rome|Étienne Daho
+Cendrillon|Téléphone
+Un autre monde|Téléphone
+Les bêtises|Sabine Paturel
+Mise au point|Jakie Quartz
+Je te donne|Jean-Jacques Goldman
+L'amour à la plage|Niagara
+Vacances j'oublie tout|Elegance
+Cœur de loup|Philippe Lafontaine
+Banana Split|Lio
+Amoureux solitaires|Lio
+Africa|Rose Laurens
+Libertine|Mylène Farmer
+Quelque chose de Tennessee|Johnny Hallyday`,
+'Tubes de l\'été': `Lambada|Kaoma
+Aserejé|Las Ketchup
+Mambo No. 5|Lou Bega
+La Bomba|King Africa
+Ai Se Eu Te Pego|Michel Teló
+Danza Kuduro|Don Omar
+Waka Waka (This Time for Africa)|Shakira
+Wavin' Flag|K'NAAN
+Saturday Night|Whigfield
+Coco Jamboo|Mr. President
+Jerusalema|Master KG
+Pata Pata|Miriam Makeba
+Les sardines|Patrick Sébastien
+Tic tic tac|Carrapicho
+Summer Of '69|Bryan Adams
+In the Summertime|Mungo Jerry
+Cheerleader|OMI
+La tribu de Dana|Manau`,
+'Latino & reggaeton': `Gasolina|Daddy Yankee
+Con Calma|Daddy Yankee
+Mi Gente|J Balvin
+Dákiti|Bad Bunny
+Tití Me Preguntó|Bad Bunny
+Callaita|Bad Bunny
+Taki Taki|DJ Snake
+Bailando|Enrique Iglesias
+La Gozadera|Gente De Zona
+Chantaje|Shakira
+Calma|Pedro Capó
+Échame la Culpa|Luis Fonsi
+Hawái|Maluma
+Felices los 4|Maluma
+Tusa|KAROL G
+Provenza|KAROL G
+La Bicicleta|Carlos Vives
+Smooth|Santana
+Oye Como Va|Santana`,
+'Reggae': `No Woman, No Cry|Bob Marley
+Could You Be Loved|Bob Marley
+Three Little Birds|Bob Marley
+Is This Love|Bob Marley
+Get Up, Stand Up|Bob Marley
+Red Red Wine|UB40
+Kingston Town|UB40
+Israelites|Desmond Dekker
+Here Comes the Hotstepper|Ini Kamoze
+It Wasn't Me|Shaggy
+Boombastic|Shaggy
+Angel|Shaggy
+Sweat (A La La La La Long)|Inner Circle
+Bad Boys|Inner Circle
+L'hymne de nos campagnes|Tryo
+Welcome to Jamrock|Damian Marley
+Rivers of Babylon|The Melodians
+Je sais pas jouer|Pierpoljak`,
+'Comédies musicales': `Belle|Garou
+Le temps des cathédrales|Bruno Pelletier
+Vivre|Hélène Ségara
+L'envie d'aimer|Daniel Lévi
+Les rois du monde|Damien Sargue
+Tatoue-moi|Mikelangelo Loconte
+L'assasymphonie|Mikelangelo Loconte
+Être à la hauteur|Emmanuel Moire
+Le blues du businessman|Claude Dubois
+SOS d'un terrien en détresse|Daniel Balavoine
+You're the One That I Want|John Travolta
+Summer Nights|John Travolta
+Mamma Mia|ABBA
+This Is Me|Keala Settle
+The Greatest Show|Hugh Jackman
+I Dreamed a Dream|Susan Boyle
+Memory|Elaine Paige`,
+'Musique classique': `Für Elise|Beethoven
+Symphony No. 5|Beethoven
+Ode to Joy|Beethoven
+Spring|Vivaldi
+Eine kleine Nachtmusik|Mozart
+Lacrimosa|Mozart
+Boléro|Ravel
+Clair de lune|Debussy
+Canon in D|Pachelbel
+Toccata and Fugue in D Minor|Bach
+Ride of the Valkyries|Wagner
+Habanera|Bizet
+In the Hall of the Mountain King|Grieg
+O Fortuna|Orff
+The Blue Danube|Strauss
+Radetzky March|Strauss
+Swan Lake|Tchaikovsky
+Dance of the Sugar Plum Fairy|Tchaikovsky
+Gymnopédie No. 1|Satie
+Nessun dorma|Puccini`,
 'Électro & dance': `Levels|Avicii
 Sandstorm|Darude
 Children|Robert Miles
@@ -575,15 +727,17 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''
 const clean = s => s.replace(/["()]/g,' ').replace(/\s+/g,' ').trim();
 async function findTrack(c){
   const a = norm(c.artist), tt = norm(c.title);
-  const ok = x => x.preview && x.readable !== false && (norm(x.artist?.name||'').includes(a) || a.includes(norm(x.artist?.name||'')));
-  let j = await dz('search?limit=10&q=' + encodeURIComponent('artist:"' + clean(c.artist) + '" track:"' + clean(c.title) + '"'));
+  const classic = c.theme === 'Musique classique';
+  const ok = x => x.preview && x.readable !== false && (classic ? norm(x.title).includes(tt) || norm(x.artist?.name||'').includes(a)
+    : (norm(x.artist?.name||'').includes(a) || a.includes(norm(x.artist?.name||''))));
+  let j = await dz('search?limit=10&q=' + encodeURIComponent(classic ? clean(c.title) + ' ' + clean(c.artist) : 'artist:"' + clean(c.artist) + '" track:"' + clean(c.title) + '"'));
   let list = (j.data || []).filter(ok);
   if(!list.length){ j = await dz('search?limit=10&q=' + encodeURIComponent(clean(c.title) + ' ' + clean(c.artist))); list = (j.data || []).filter(ok); }
   if(!list.length) return null;
   // préférer la version dont le titre colle le mieux, puis la plus populaire
   list.sort((x,y) => (norm(y.title).startsWith(tt) - norm(x.title).startsWith(tt)) || ((y.rank||0) - (x.rank||0)));
   const t = list[0];
-  return {id:t.id, name:t.title, artists:t.artist?.name || c.artist, album:t.album?.title || '', img:t.album?.cover_medium || '', preview:t.preview, theme:c.theme, at:Date.now()};
+  return {id:t.id, name:classic ? c.title : t.title, artists:classic ? c.artist + (t.artist?.name && !norm(t.artist.name).includes(a) ? ' · ' + t.artist.name : '') : (t.artist?.name || c.artist), album:t.album?.title || '', img:t.album?.cover_medium || '', preview:t.preview, theme:c.theme, at:Date.now()};
 }
 async function freshPreview(t){
   if(Date.now() - t.at < 8*60*1000) return t.preview;   // les liens d'extrait expirent après quelques minutes
