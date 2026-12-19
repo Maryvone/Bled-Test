@@ -98,7 +98,7 @@ td:first-child{font-weight:700;white-space:normal}
     <p class="muted" id="noPlayers">Aucun joueur : la partie se joue <b>sans points</b>, on écoute et on révèle. Ajoutez des joueurs pour compter les points.</p>
     <h3 class="sub" style="margin-top:20px">Partie</h3>
     <div class="grid2" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
-      <div><label for="nbRounds" style="margin-top:0">Manches</label><input id="nbRounds" type="number" min="1" max="100" value="10" style="width:100%"></div>
+      <div><label for="nbRounds" style="margin-top:0">Tours</label><input id="nbRounds" type="number" min="1" max="100" value="10" style="width:100%"></div>
       <div><label for="clipSec" style="margin-top:0">Écoute (s, max 30)</label><input id="clipSec" type="number" min="5" max="30" value="20" style="width:100%"></div>
     </div>
     <label class="row" style="color:var(--ink);font-weight:600;margin-top:14px"><input type="checkbox" id="frOnly" style="min-height:auto;width:20px;height:20px"> Uniquement des chansons en français</label>
@@ -859,7 +859,7 @@ async function freshPreview(t){
 /* ---------- Préparation ---------- */
 function setupSummary(){
   const n = players.length;
-  $('setupSum').textContent = (n ? n + ' joueur' + (n>1?'s':'') : 'Sans joueurs') + ' · ' + ($('nbRounds').value || 10) + ' manches · ' + ($('clipSec').value || 20) + ' s' + ($('useDz').checked ? ' · Deezer' : '') + ($('frOnly').checked ? ' · En français' : '');
+  $('setupSum').textContent = (n ? n + ' joueur' + (n>1?'s':'') : 'Sans joueurs') + ' · ' + ($('nbRounds').value || 10) + ' tours · ' + ($('clipSec').value || 20) + ' s' + ($('useDz').checked ? ' · Deezer' : '') + ($('frOnly').checked ? ' · En français' : '');
 }
 ['nbRounds','clipSec','useDz'].forEach(id => $(id).addEventListener('input', setupSummary));
 $('useDz').addEventListener('change', setupSummary);
@@ -1016,7 +1016,7 @@ function startRound(){
   const t = current();
   game.cur = {track:t, pts:Object.fromEntries(players.map(p => [p, 0]))};
   markPlayed(t);
-  $('roundLbl').textContent = 'Manche ' + (game.rounds.length + 1) + ' / ' + game.total;
+  $('roundLbl').textContent = 'Tour ' + (game.rounds.length + 1) + ' / ' + game.total;
   $('themeLbl').textContent = 'Thème : ' + tname(t.theme);
   $('revealBox').classList.add('hidden'); $('hideBox').classList.remove('hidden');
   $('btnReveal').disabled = false;
@@ -1092,7 +1092,7 @@ function finish(){
   $('finalBoard').innerHTML = players.length ? rankRows(list) : '<p class="muted" style="text-align:center">Partie sans joueurs. Les morceaux joués sont ci-dessous.</p>';
   if(!players.length) $('hist').closest('details').open = true;
   $('hist').innerHTML = game.rounds.map((r,i) => '<span>'+(i+1)+'. <b>'+esc(r.track.name)+'</b> — '+esc(r.track.artists)+'</span><span class="muted">'+
-    players.filter(p => r.pts[p]).map(p => esc(p)+' +'+r.pts[p]).join(', ')+'</span>').join('') || '<span class="muted">Aucune manche jouée.</span>';
+    players.filter(p => r.pts[p]).map(p => esc(p)+' +'+r.pts[p]).join(', ')+'</span>').join('') || '<span class="muted">Aucun tour joué.</span>';
   show('vEnd');
 }
 $('btnAgain').addEventListener('click', () => { game = null; renderStats(); show('vLobby'); });
@@ -1135,13 +1135,13 @@ function renderStats(){
   const themes = Object.entries(T).sort((a,b) => b[1].found/b[1].rounds - a[1].found/a[1].rounds);
   $('stats').innerHTML =
     '<div class="kpis"><div><b>'+hist.length+'</b>parties</div><div><b>'+nRounds+'</b>morceaux joués</div><div><b>'+rows.length+'</b>joueurs</div></div>'+
-    '<div class="scroll"><table><thead><tr><th>Joueur</th><th>Parties</th><th>Victoires</th><th>Points</th><th>Pts/manche</th><th>Trouvés</th><th>Les deux</th><th style="text-align:left">Thème fort</th></tr></thead><tbody>'+
+    '<div class="scroll"><table><thead><tr><th>Joueur</th><th>Parties</th><th>Victoires</th><th>Points</th><th>Pts/tour</th><th>Trouvés</th><th>Les deux</th><th style="text-align:left">Thème fort</th></tr></thead><tbody>'+
     rows.map(s => '<tr><td>'+esc(s.n)+'</td><td>'+s.games+'</td><td>'+s.wins+'</td><td>'+s.pts+'</td><td>'+(s.pts/s.rounds).toFixed(2).replace('.', ',')+'</td><td>'+pct(s.found, s.rounds)+'</td><td>'+pct(s.both, s.rounds)+'</td><td style="text-align:left">'+esc(tname(favTheme(s)))+'</td></tr>').join('')+
     '</tbody></table></div>'+
     '<h3 style="font-size:17px;margin:20px 0 6px">Morceaux trouvés par thème</h3>'+
     themes.map(([t,v]) => '<div class="tbar"><span>'+esc(tname(t))+'</span><span><i style="width:'+Math.round(v.found/v.rounds*100)+'%"></i></span><span>'+pct(v.found, v.rounds)+'</span></div>').join('')+
     '<h3 style="font-size:17px;margin:20px 0 6px">Dernières parties</h3>'+
-    '<div class="scroll"><table><thead><tr><th>Date</th><th style="text-align:left">Gagnant</th><th>Scores</th><th>Manches</th></tr></thead><tbody>'+last+'</tbody></table></div>'+
+    '<div class="scroll"><table><thead><tr><th>Date</th><th style="text-align:left">Gagnant</th><th>Scores</th><th>Tours</th></tr></thead><tbody>'+last+'</tbody></table></div>'+
     '<p class="muted">Gardées sur cet appareil, dans ce navigateur.</p>'+
     banHtml + playedHtml + '<button id="btnReset" style="margin-top:6px">'+(resetArmed ? 'Toucher encore pour tout effacer' : 'Effacer les statistiques')+'</button>';
 }
