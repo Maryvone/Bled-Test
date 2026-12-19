@@ -715,6 +715,35 @@ Phat Planet|Leftfield
 Losing It|FISHER
 Cola|CamelPhat
 Nightcall|Kavinsky`,
+'Métal': `Enter Sandman|Metallica
+Master of Puppets|Metallica
+Nothing Else Matters|Metallica
+The Number of the Beast|Iron Maiden
+Run to the Hills|Iron Maiden
+Fear of the Dark|Iron Maiden
+Breaking the Law|Judas Priest
+Painkiller|Judas Priest
+Ace of Spades|Motörhead
+Iron Man|Black Sabbath
+Crazy Train|Ozzy Osbourne
+Holy Diver|Dio
+Raining Blood|Slayer
+Walk|Pantera
+Chop Suey!|System Of A Down
+Toxicity|System Of A Down
+Du hast|Rammstein
+Sonne|Rammstein
+Freak on a Leash|Korn
+Bodies|Drowning Pool
+Down with the Sickness|Disturbed
+The Sound of Silence|Disturbed
+Duality|Slipknot
+Psychosocial|Slipknot
+Bring Me to Life|Evanescence
+Nemo|Nightwish
+Stranded|Gojira
+Ah! Ça ira|Gojira
+Hallowed Be Thy Name|Iron Maiden`,
 'Électro & dance': `Levels|Avicii
 Sandstorm|Darude
 Children|Robert Miles
@@ -802,7 +831,7 @@ const PRESETS = {
   'En français': ['Chanson française','Pop française récente','Top 50 français 80s'],
   'Famille': ['Disney & dessins animés','Noël','Musiques de films','Tubes de l\'été'],
   'Danse & soirée': ['Disco, funk & soul','Électro & dance','Techno & rave','Latino & reggaeton','Tubes de l\'été','Années 80'],
-  'Pour experts': ['Musique classique','Comédies musicales','Reggae','Rock','Rap & hip-hop','K-pop']
+  'Pour experts': ['Musique classique','Comédies musicales','Reggae','Rock','Métal','Rap & hip-hop','K-pop']
 };
 $('presetBtns').innerHTML = Object.keys(PRESETS).map(k => '<button type="button" data-preset="'+esc(k)+'">'+esc(k)+'</button>').join('');
 $('presetBtns').addEventListener('click', e => {
@@ -824,7 +853,7 @@ const DZQ = {
   'Rock':'rock classics', 'Disco, funk & soul':'disco funk soul classics', 'Musiques de films':'musiques de films cultes',
   'Rap & hip-hop':'rap classics', 'K-pop':'k-pop hits', 'Noël':'chansons de noël', 'Disney & dessins animés':'disney chansons',
   'Top 50 français 80s':'top 50 années 80', "Tubes de l'été":"tubes de l'été", 'Latino & reggaeton':'reggaeton hits',
-  'Reggae':'reggae classics', 'Comédies musicales':'comédies musicales', 'Techno & rave':'techno classics', 'Électro & dance':'dance hits 90'
+  'Reggae':'reggae classics', 'Métal':'metal classics', 'Comédies musicales':'comédies musicales', 'Techno & rave':'techno classics', 'Électro & dance':'dance hits 90'
 };
 async function themeFromDeezer(t){
   const q = DZQ[t]; if(!q) return [];
