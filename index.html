@@ -39,7 +39,17 @@ label{display:block;font-weight:600;margin:12px 0 6px;color:var(--mute)}
 .themes label{margin:0;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#0b1519;border-radius:99px;padding:8px 14px;color:var(--ink);cursor:pointer;min-height:44px}
 .themes label:has(input:checked){background:var(--sun);border-color:var(--sun);color:#1b1400}
 .themes input{width:18px;height:18px;min-height:auto;margin:0;accent-color:#1b1400}
-.presets button{min-height:36px;padding:4px 12px;font-size:14px}
+.presets button{border:1px dashed var(--sun);background:transparent;color:var(--sun);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+.presets button.ico{padding:8px 14px;display:inline-flex;align-items:center;justify-content:center}
+.tg{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+#setup summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px}
+#setup summary::-webkit-details-marker{display:none}
+#setup summary::after{content:"▾";margin-left:auto;color:var(--mute);font-size:20px;transition:transform .2s}
+#setup[open] summary::after{transform:rotate(180deg)}
+.sumtitle{font-family:Unbounded,Inter,sans-serif;font-size:22px;line-height:1.1}
+.tgroup{margin:14px 0 8px;font-weight:700;color:var(--mute);font-size:14px}
+.tgroup:first-child{margin-top:0}
+.sub{font-family:Inter,system-ui,sans-serif;font-size:17px;margin:4px 0 10px}
 .hint{display:inline-block;margin-top:6px;background:#0b1519;border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
@@ -68,7 +78,6 @@ td:first-child{font-weight:700;white-space:normal}
 <header class="hero">
   <div>
     <h1>Blind test</h1>
-    <p class="muted" style="margin:0">Titre <b style="color:var(--sun)">ou</b> interprète = 1 point · les deux = 2 points</p>
   </div>
   <div class="disc" id="heroDisc"></div>
 </header>
@@ -76,33 +85,31 @@ td:first-child{font-weight:700;white-space:normal}
 <div id="msg"></div>
 
 <section id="vLobby">
-  <div class="grid2">
-    <div class="card">
-      <h2>Joueurs</h2>
-      <div class="row">
-        <input id="pj" type="search" enterkeyhint="done" style="flex:1 1 180px" placeholder="Pseudo" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="Pseudo du joueur">
-        <button class="btn-sun" type="button" id="btnAdd">Ajouter</button>
-      </div>
-      <div id="playerList" class="row" style="margin-top:14px"></div>
-      <p class="muted" id="noPlayers">Ajoutez au moins un joueur.</p>
+  <details class="card" id="setup">
+    <summary><span class="sumtitle">Réglages</span><span class="muted" id="setupSum"></span></summary>
+    <h3 class="sub" style="margin-top:16px">Joueurs <span class="muted" style="font-weight:600">· facultatif</span></h3>
+    <div class="row">
+      <input id="pj" type="search" enterkeyhint="done" style="flex:1 1 180px" placeholder="Pseudo" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" aria-label="Pseudo du joueur">
+      <button class="btn-sun" type="button" id="btnAdd">Ajouter</button>
     </div>
-    <div class="card">
-      <h2>Réglages</h2>
-      <div class="grid2" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
-        <div><label for="nbRounds">Manches</label><input id="nbRounds" type="number" min="1" max="100" value="10" style="width:100%"></div>
-        <div><label for="clipSec">Écoute (s, max 30)</label><input id="clipSec" type="number" min="5" max="30" value="20" style="width:100%"></div>
-      </div>
-      <label class="row" style="color:var(--ink);font-weight:600;margin-top:14px"><input type="checkbox" id="useDz" checked style="min-height:auto;width:20px;height:20px"> Varier avec les playlists Deezer</label>
-      <p class="muted">Ajoute des titres populaires des playlists Deezer du thème, en plus de la liste du jeu. Les morceaux déjà joués passent en dernier.</p>
+    <div id="playerList" class="row" style="margin-top:12px"></div>
+    <p class="muted" id="rules">Points : titre <b style="color:var(--sun)">ou</b> interprète = 1 point · les deux = 2 points.</p>
+    <p class="muted" id="noPlayers">Aucun joueur : la partie se joue <b>sans points</b>, on écoute et on révèle. Ajoutez des joueurs pour compter les points.</p>
+    <h3 class="sub" style="margin-top:20px">Partie</h3>
+    <div class="grid2" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+      <div><label for="nbRounds" style="margin-top:0">Manches</label><input id="nbRounds" type="number" min="1" max="100" value="10" style="width:100%"></div>
+      <div><label for="clipSec" style="margin-top:0">Écoute (s, max 30)</label><input id="clipSec" type="number" min="5" max="30" value="20" style="width:100%"></div>
     </div>
-  </div>
+    <label class="row" style="color:var(--ink);font-weight:600;margin-top:14px"><input type="checkbox" id="frOnly" style="min-height:auto;width:20px;height:20px"> Uniquement des chansons en français</label>
+    <label class="row" style="color:var(--ink);font-weight:600;margin-top:10px"><input type="checkbox" id="useDz" checked style="min-height:auto;width:20px;height:20px"> Varier avec les playlists Deezer</label>
+    <p class="muted">Ajoute des titres populaires des playlists Deezer du thème, en plus de la liste du jeu. Les morceaux déjà joués passent en dernier.</p>
+  </details>
   <div class="card">
     <h2>Thèmes</h2>
-    <div id="themes" class="themes"></div>
-    <div class="row presets" style="margin-top:12px"><span class="muted">Sélection rapide :</span><button type="button" id="btnAll">Tout</button><button type="button" id="btnNone">Aucun</button><span id="presetBtns" class="row" style="gap:8px"></span></div>
+    <div class="themes presets"><button type="button" id="btnAll" class="ico" aria-label="Tout cocher" title="Tout cocher"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#0e1a1f" stroke-width="2.6"/></svg></button><button type="button" id="btnNone" class="ico" aria-label="Tout décocher" title="Tout décocher"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></button><span id="presetBtns" class="themes" style="display:contents"></span></div>
+    <div id="themes"></div>
   </div>
   <div class="row" style="justify-content:flex-end">
-    <button class="btn-big tvbtn">Mode TV</button>
     <button class="btn-hot btn-big" id="btnStart">Lancer la partie</button>
   </div>
   <div class="card" id="statsCard" style="margin-top:16px">
@@ -248,31 +255,52 @@ const LS = {
   set(k, v){ try{ localStorage.setItem('bt_'+k, JSON.stringify(v)); }catch(e){} }
 };
 const BANK = {
-'Années 60-70': `Hey Jude|The Beatles
+'Années 60': `Hey Jude|The Beatles
+Yesterday|The Beatles
+Twist and Shout|The Beatles
 (I Can't Get No) Satisfaction|The Rolling Stones
-Bohemian Rhapsody|Queen
-Hotel California|Eagles
-Dancing Queen|ABBA
-Stayin' Alive|Bee Gees
 Respect|Aretha Franklin
 My Girl|The Temptations
 Light My Fire|The Doors
-Imagine|John Lennon
-Wish You Were Here|Pink Floyd
-Stairway to Heaven|Led Zeppelin
-Born to Be Wild|Steppenwolf
 Good Vibrations|The Beach Boys
+Born to Be Wild|Steppenwolf
+Proud Mary|Creedence Clearwater Revival
+Space Oddity|David Bowie
+Ain't No Mountain High Enough|Marvin Gaye
+Be My Baby|The Ronettes
+What a Wonderful World|Louis Armstrong
+Fly Me to the Moon|Frank Sinatra
+(Sittin' On) The Dock of the Bay|Otis Redding
+House of the Rising Sun|The Animals
+California Dreamin'|The Mamas & The Papas
+Mrs. Robinson|Simon & Garfunkel
+These Boots Are Made for Walkin'|Nancy Sinatra
+Sugar, Sugar|The Archies
+Georgia on My Mind|Ray Charles`,
+'Années 70': `Bohemian Rhapsody|Queen
+Don't Stop Me Now|Queen
+Hotel California|Eagles
+Dancing Queen|ABBA
+Waterloo|ABBA
+Stayin' Alive|Bee Gees
+Imagine|John Lennon
+Let It Be|The Beatles
+Wish You Were Here|Pink Floyd
+Another Brick in the Wall, Pt. 2|Pink Floyd
+Stairway to Heaven|Led Zeppelin
 Superstition|Stevie Wonder
 Heroes|David Bowie
 I Will Survive|Gloria Gaynor
 YMCA|Village People
 Dream On|Aerosmith
 Sweet Home Alabama|Lynyrd Skynyrd
-Proud Mary|Creedence Clearwater Revival
-Ain't No Mountain High Enough|Marvin Gaye
-Waterloo|ABBA
-Let It Be|The Beatles
-Space Oddity|David Bowie`,
+Rocket Man|Elton John
+Go Your Own Way|Fleetwood Mac
+Dreams|Fleetwood Mac
+Lola|The Kinks
+American Pie|Don McLean
+Take Me Home, Country Roads|John Denver
+Sultans of Swing|Dire Straits`,
 'Années 80': `Billie Jean|Michael Jackson
 Like a Prayer|Madonna
 Take On Me|a-ha
@@ -348,31 +376,48 @@ Hung Up|Madonna
 Single Ladies (Put a Ring on It)|Beyoncé
 Dragostea Din Tei|O-Zone
 Valerie|Mark Ronson`,
-'2010 à aujourd\'hui': `Rolling in the Deep|Adele
+'Années 2010': `Rolling in the Deep|Adele
+Someone Like You|Adele
 Uptown Funk|Mark Ronson
 Happy|Pharrell Williams
 Get Lucky|Daft Punk
 Shape of You|Ed Sheeran
+Thinking Out Loud|Ed Sheeran
 Despacito|Luis Fonsi
-Blinding Lights|The Weeknd
 bad guy|Billie Eilish
 Shake It Off|Taylor Swift
-Someone Like You|Adele
 Call Me Maybe|Carly Rae Jepsen
 Somebody That I Used to Know|Gotye
 Old Town Road|Lil Nas X
-Levitating|Dua Lipa
-Thinking Out Loud|Ed Sheeran
 Wake Me Up|Avicii
 Titanium|David Guetta
 Royals|Lorde
 Counting Stars|OneRepublic
-As It Was|Harry Styles
-Flowers|Miley Cyrus
-Dance Monkey|Tones And I
 Believer|Imagine Dragons
+Dance Monkey|Tones And I`,
+'Années 2020': `Blinding Lights|The Weeknd
+Levitating|Dua Lipa
+Houdini|Dua Lipa
+As It Was|Harry Styles
+Watermelon Sugar|Harry Styles
+Flowers|Miley Cyrus
 Espresso|Sabrina Carpenter
-drivers license|Olivia Rodrigo`,
+drivers license|Olivia Rodrigo
+good 4 u|Olivia Rodrigo
+vampire|Olivia Rodrigo
+Stay|The Kid LAROI
+Anti-Hero|Taylor Swift
+Unholy|Sam Smith
+Calm Down|Rema
+Heat Waves|Glass Animals
+Easy On Me|Adele
+Bad Habits|Ed Sheeran
+Beautiful Things|Benson Boone
+Birds of a Feather|Billie Eilish
+Die With A Smile|Lady Gaga
+Paint The Town Red|Doja Cat
+Tattoo|Loreen
+Ma Meilleure Ennemie|Stromae`,
 'Chanson française': `La bohème|Charles Aznavour
 Ne me quitte pas|Jacques Brel
 La vie en rose|Édith Piaf
@@ -400,7 +445,7 @@ L'aventurier|Indochine
 Envole-moi|Jean-Jacques Goldman
 Quand la musique est bonne|Jean-Jacques Goldman
 Pour que tu m'aimes encore|Celine Dion`,
-'Pop française récente': `Alors on danse|Stromae
+'Pop': `Alors on danse|Stromae
 Papaoutai|Stromae
 Formidable|Stromae
 Dernière danse|Indila
@@ -421,7 +466,28 @@ Elle me dit|MIKA
 Moi... Lolita|Alizée
 Basique|Orelsan
 Dommage|Bigflo & Oli
-Comme des enfants|Coeur de pirate`,
+Comme des enfants|Coeur de pirate
+Bad Romance|Lady Gaga
+Halo|Beyoncé
+Firework|Katy Perry
+Roar|Katy Perry
+Diamonds|Rihanna
+Love Story|Taylor Swift
+Sorry|Justin Bieber
+Locked Out of Heaven|Bruno Mars
+Treasure|Bruno Mars
+Don't Start Now|Dua Lipa
+Señorita|Shawn Mendes
+Moves Like Jagger|Maroon 5
+Sugar|Maroon 5
+Price Tag|Jessie J
+Wrecking Ball|Miley Cyrus
+Chandelier|Sia
+Cheap Thrills|Sia
+Hello|Adele
+7 rings|Ariana Grande
+Viva La Vida|Coldplay
+Sweet but Psycho|Ava Max`,
 'Rock': `Back in Black|AC/DC
 Highway to Hell|AC/DC
 Thunderstruck|AC/DC
@@ -577,29 +643,6 @@ All Star|Smash Mouth
 I'm a Believer|Smash Mouth
 Surface Pressure|Jessica Darrow
 Real Gone|Sheryl Crow`,
-'Top 50 français 80s': `Voyage voyage|Desireless
-Nuit de folie|Début de Soirée
-Les démons de minuit|Images
-Ville de lumière|Gold
-Capitaine abandonné|Gold
-Marcia Baïla|Les Rita Mitsouko
-Andy|Les Rita Mitsouko
-Ouragan|Stéphanie
-Tombé pour la France|Étienne Daho
-Week-end à Rome|Étienne Daho
-Cendrillon|Téléphone
-Un autre monde|Téléphone
-Les bêtises|Sabine Paturel
-Mise au point|Jakie Quartz
-Je te donne|Jean-Jacques Goldman
-L'amour à la plage|Niagara
-Vacances j'oublie tout|Elegance
-Cœur de loup|Philippe Lafontaine
-Banana Split|Lio
-Amoureux solitaires|Lio
-Africa|Rose Laurens
-Libertine|Mylène Farmer
-Quelque chose de Tennessee|Johnny Hallyday`,
 'Tubes de l\'été': `Lambada|Kaoma
 Aserejé|Las Ketchup
 Mambo No. 5|Lou Bega
@@ -763,7 +806,10 @@ Pump Up the Jam|Technotronic
 Mr. Vain|Culture Beat
 Scatman (ski-ba-bop-ba-dop-bop)|Scatman John`
 };
+const FR_SONGS = new Set(["Ah! Ça ira|Gojira", "Alexandrie Alexandra|Claude François", "Allumer le feu|Johnny Hallyday", "Alors on danse|Stromae", "Andalouse|Kendji Girac", "Au DD|PNL", "Balance ton quoi|Angèle", "Bande organisée|13 Organisé", "Basique|Orelsan", "Bella|GIMS", "Belle|Garou", "Bouge de là|MC Solaar", "Caroline|MC Solaar", "Christine|Christine and the Queens", "Color Gitano|Kendji Girac", "Comme d'habitude|Claude François", "Comme des enfants|Coeur de pirate", "Dernière danse|Indila", "Djadja|Aya Nakamura", "Dommage|Bigflo & Oli", "Ella, elle l'a|France Gall", "Elle me dit|MIKA", "Envole-moi|Jean-Jacques Goldman", "Femme libérée|Cookie Dingler", "Formidable|Stromae", "Foule sentimentale|Alain Souchon", "Je danse le mia|IAM", "Je l'aime à mourir|Francis Cabrel", "Je sais pas jouer|Pierpoljak", "Je veux|ZAZ", "Joe le taxi|Vanessa Paradis", "L'assasymphonie|Mikelangelo Loconte", "L'aventurier|Indochine", "L'envie d'aimer|Daniel Lévi", "L'hymne de nos campagnes|Tryo", "L'été indien|Joe Dassin", "La bohème|Charles Aznavour", "La grenade|Clara Luciani", "La tribu de Dana|Manau", "La vie en rose|Édith Piaf", "Le Sud|Nino Ferrer", "Le bleu lumière|Cerise Calixte", "Le blues du businessman|Claude Dubois", "Le poinçonneur des Lilas|Serge Gainsbourg", "Le temps des cathédrales|Bruno Pelletier", "Les Champs-Élysées|Joe Dassin", "Les copains d'abord|Georges Brassens", "Les lacs du Connemara|Michel Sardou", "Les rois du monde|Damien Sargue", "Les sardines|Patrick Sébastien", "Libérée, délivrée|Anaïs Delva", "Ma Benz|Suprême NTM", "Ma Meilleure Ennemie|Stromae", "Mistral gagnant|Renaud", "Moi... Lolita|Alizée", "Ne me quitte pas|Jacques Brel", "Non, je ne regrette rien|Édith Piaf", "Papaoutai|Stromae", "Petit Papa Noël|Tino Rossi", "Petit frère|IAM", "Pookie|Aya Nakamura", "Pour que tu m'aimes encore|Celine Dion", "Pour un flirt|Michel Delpech", "Quand la musique est bonne|Jean-Jacques Goldman", "Que je t'aime|Johnny Hallyday", "Résiste|France Gall", "SOS d'un terrien en détresse|Daniel Balavoine", "Sapés comme jamais|GIMS", "Sous l'océan|Henri Salvador", "Tatoue-moi|Mikelangelo Loconte", "Tourner dans le vide|Indila", "Tous les garçons et les filles|Françoise Hardy", "Tout le bonheur du monde|Sinsemilia", "Tout oublier|Angèle", "Vivre|Hélène Ségara", "Être à la hauteur|Emmanuel Moire"]);
 const THEMES = Object.keys(BANK);
+// affichage : « Années 80 » -> « 80's »
+const tname = t => String(t).replace(/^Années (\d+)(-(\d+))?$/, (m,a,b,c) => a + (c ? "'s-" + c : '') + "'s");
 let players = LS.get('players', []);
 let game = null, timerId = null, remaining = 0;
 const audio = new Audio(); audio.preload = 'auto';
@@ -809,10 +855,19 @@ async function freshPreview(t){
 }
 
 /* ---------- Préparation ---------- */
+function setupSummary(){
+  const n = players.length;
+  $('setupSum').textContent = (n ? n + ' joueur' + (n>1?'s':'') : 'Sans joueurs') + ' · ' + ($('nbRounds').value || 10) + ' manches · ' + ($('clipSec').value || 20) + ' s' + ($('useDz').checked ? ' · Deezer' : '') + ($('frOnly').checked ? ' · En français' : '');
+}
+['nbRounds','clipSec','useDz'].forEach(id => $(id).addEventListener('input', setupSummary));
+$('useDz').addEventListener('change', setupSummary);
+$('frOnly').addEventListener('change', () => { LS.set('frOnly', $('frOnly').checked); setupSummary(); });
 function renderPlayers(){
   $('playerList').innerHTML = players.map((p,i) => '<span class="chip">'+esc(p)+'<button data-i="'+i+'" aria-label="Retirer '+esc(p)+'">✕</button></span>').join('');
   $('noPlayers').classList.toggle('hidden', players.length > 0);
+  $('rules').classList.toggle('hidden', !players.length);
   LS.set('players', players);
+  setupSummary();
 }
 function addPlayer(){
   const n = $('pj').value.trim();
@@ -823,15 +878,21 @@ $('btnAdd').addEventListener('click', addPlayer);
 $('pj').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); addPlayer(); } });
 $('playerList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if(b){ players.splice(+b.dataset.i, 1); renderPlayers(); } });
 function renderThemes(){
-  const sel = LS.get('themes', THEMES);
-  $('themes').innerHTML = THEMES.map((t,i) => '<label><input type="checkbox" value="'+i+'"'+(sel.includes(t)?' checked':'')+'>'+esc(t)+'</label>').join('');
+  const sel = [];   // à l'ouverture, aucun thème n'est coché
+  // anciens noms de thèmes -> nouveaux
+  if(sel.includes('Années 60-70')) sel.push('Années 60', 'Années 70');
+  if(sel.includes("2010 à aujourd'hui")) sel.push('Années 2010', 'Années 2020');
+  const chip = t => { const i = THEMES.indexOf(t); return '<label><input type="checkbox" value="'+i+'"'+(sel.includes(t)?' checked':'')+'>'+esc(tname(t))+'</label>'; };
+  const yr = t => { const n = +((t.match(/\d+/) || [0])[0]); return n < 100 ? 1900 + n : n; };
+  const dec = THEMES.filter(t => /^Années \d/.test(t)).sort((a,b) => yr(a) - yr(b));
+  const fun = FUN.filter(t => THEMES.includes(t));
+  const sty = THEMES.filter(t => !dec.includes(t) && !fun.includes(t));
+  const grp = (title, list) => list.length ? '<div class="themes tg" aria-label="' + title + '">' + list.map(chip).join('') + '</div>' : '';
+  $('themes').innerHTML = grp('Par époque', dec) + grp('Par style', sty) + grp('Famille', fun);
 }
+const FUN = ['Musiques de films','Disney & dessins animés','Comédies musicales','Noël',"Tubes de l'été"];
 const PRESETS = {
-  'Décennies': ['Années 60-70','Années 80','Années 90','Années 2000',"2010 à aujourd'hui"],
-  'En français': ['Chanson française','Pop française récente','Top 50 français 80s'],
-  'Famille': ['Disney & dessins animés','Noël','Musiques de films','Tubes de l\'été'],
-  'Danse & soirée': ['Disco, funk & soul','Électro & dance','Techno & rave','Latino & reggaeton','Tubes de l\'été','Années 80'],
-  'Pour experts': ['Musique classique','Comédies musicales','Reggae','Rock','Métal','Rap & hip-hop','K-pop']
+  'Famille': FUN
 };
 $('presetBtns').innerHTML = Object.keys(PRESETS).map(k => '<button type="button" data-preset="'+esc(k)+'">'+esc(k)+'</button>').join('');
 $('presetBtns').addEventListener('click', e => {
@@ -848,15 +909,15 @@ const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.ra
 
 /* ---------- Playlists Deezer par thème ---------- */
 const DZQ = {
-  'Années 60-70':'hits années 70', 'Années 80':'hits années 80', 'Années 90':'hits années 90', 'Années 2000':'hits années 2000',
-  "2010 à aujourd'hui":'hits 2010', 'Chanson française':'chanson française incontournables', 'Pop française récente':'pop française hits',
+  'Années 60':'hits années 60', 'Années 70':'hits années 70', 'Années 80':'hits années 80', 'Années 90':'hits années 90', 'Années 2000':'hits années 2000',
+  'Années 2010':'hits années 2010', 'Années 2020':'hits 2020', 'Chanson française':'chanson française incontournables', 'Pop':'pop hits',
   'Rock':'rock classics', 'Disco, funk & soul':'disco funk soul classics', 'Musiques de films':'musiques de films cultes',
-  'Rap & hip-hop':'rap classics', 'K-pop':'k-pop hits', 'Noël':'chansons de noël', 'Disney & dessins animés':'disney chansons',
-  'Top 50 français 80s':'top 50 années 80', "Tubes de l'été":"tubes de l'été", 'Latino & reggaeton':'reggaeton hits',
+  'Rap & hip-hop':'rap classics', 'K-pop':'k-pop hits', 'Noël':'chansons de noël', 'Disney & dessins animés':'disney chansons', "Tubes de l'été":"tubes de l'été", 'Latino & reggaeton':'reggaeton hits',
   'Reggae':'reggae classics', 'Métal':'metal classics', 'Comédies musicales':'comédies musicales', 'Techno & rave':'techno classics', 'Électro & dance':'dance hits 90'
 };
-async function themeFromDeezer(t){
-  const q = DZQ[t]; if(!q) return [];
+async function themeFromDeezer(t, fr){
+  let q = DZQ[t]; if(!q) return [];
+  if(fr && !/fran/i.test(q)) q += ' français';
   const j = await dz('search/playlist?limit=15&q=' + encodeURIComponent(q));
   let pls = (j.data || []).filter(p => (p.nb_tracks || 0) >= 15);
   pls.sort((a,b) => (/deezer/i.test(b.user?.name||'') - /deezer/i.test(a.user?.name||'')) || ((b.nb_tracks||0) - (a.nb_tracks||0)));
@@ -877,17 +938,17 @@ function markPlayed(t){
 $('btnStart').addEventListener('click', async () => {
   error('');
   audio.src = SILENT; audio.play().catch(()=>{});   // débloque le son sur mobile
-  if(!players.length){ error('Ajoutez au moins un joueur.'); return; }
   const themes = chosenThemes(); if(!themes.length){ error('Cochez au moins un thème.'); return; }
   const btn = $('btnStart'); btn.disabled = true;
   try{
     const banned = new Set(LS.get('banned', []));
     const played = new Set(LS.get('played', []));
     const useDz = $('useDz').checked; LS.set('useDz', useDz);
+    const frOnly = $('frOnly').checked; LS.set('frOnly', frOnly);
     btn.textContent = 'Recherche des morceaux…';
     const pools = await Promise.all(themes.map(async t => {
-      const bank = BANK[t].trim().split('\n').filter(l => !banned.has(l)).map(l => { const [title, artist] = l.split('|'); return {title, artist, theme:t, key:l}; });
-      const extra = useDz ? (await themeFromDeezer(t).catch(() => [])).filter(x => !banned.has(x.key)) : [];
+      const bank = BANK[t].trim().split('\n').filter(l => !banned.has(l) && (!frOnly || t === 'Musique classique' || FR_SONGS.has(l))).map(l => { const [title, artist] = l.split('|'); return {title, artist, theme:t, key:l}; });
+      const extra = useDz ? (await themeFromDeezer(t, frOnly && t !== 'Musique classique').catch(() => [])).filter(x => !banned.has(x.key)) : [];
       const all = shuffle([...bank, ...extra]);
       const isOld = x => played.has(x.key) || (x.id && played.has('dz:' + x.id));
       // on pioche par la fin : les morceaux jamais joués d'abord
@@ -902,7 +963,7 @@ $('btnStart').addEventListener('click', async () => {
       const found = await Promise.all(order.slice(i, i+4).map(c => c.preview ? Promise.resolve(c) : findTrack(c).catch(() => null)));
       found.forEach(t => { if(t && !seen.has(t.id)){ seen.add(t.id); tracks.push(t); } });
     }
-    if(!tracks.length) throw new Error('Impossible de joindre Deezer. Vérifiez la connexion internet.');
+    if(!tracks.length) throw new Error(frOnly && !order.length ? 'Pas de chansons en français dans ces thèmes : cochez Chanson française, Pop, Rap… ou activez les playlists Deezer.' : 'Impossible de joindre Deezer. Vérifiez la connexion internet.');
     game = {tracks, idx:0, total:Math.min(want, tracks.length), rounds:[], clip:Math.min(30, Math.max(5, +$('clipSec').value || 20))};
     show('vGame'); startRound();
   }catch(e){ error(e.message); }
@@ -947,7 +1008,7 @@ function startRound(){
   game.cur = {track:t, pts:Object.fromEntries(players.map(p => [p, 0]))};
   markPlayed(t);
   $('roundLbl').textContent = 'Manche ' + (game.rounds.length + 1) + ' / ' + game.total;
-  $('themeLbl').textContent = 'Thème : ' + t.theme;
+  $('themeLbl').textContent = 'Thème : ' + tname(t.theme);
   $('revealBox').classList.add('hidden'); $('hideBox').classList.remove('hidden');
   $('btnReveal').disabled = false;
   renderScoring(); renderBoard(); playClip();
@@ -961,6 +1022,7 @@ function reveal(){
   if(audio.paused) audio.play().catch(()=>{});
 }
 function renderScoring(){
+  $('scoringCard').querySelector('p').classList.toggle('hidden', !players.length);
   const tot = Object.fromEntries(totals(true).map(x => [x.p, x.s]));
   $('scoring').innerHTML = players.map((p,i) => {
     const v = game.cur.pts[p] || 0;
@@ -984,7 +1046,7 @@ function rankRows(list){
   let rank = 0, prev = null;
   return list.map((x,i) => { if(x.s !== prev){ rank = i+1; prev = x.s; } return '<div class="score"><span class="r">'+rank+'</span><span>'+esc(x.p)+'</span><span class="n">'+x.s+'</span></div>'; }).join('');
 }
-function renderBoard(){ $('board').innerHTML = rankRows(totals(true)); }
+function renderBoard(){ $('board').innerHTML = players.length ? rankRows(totals(true)) : '<p class="muted">Partie sans joueurs : pas de points.</p>'; }
 
 $('btnReplay').addEventListener('click', playClip);
 $('btnPause').addEventListener('click', () => audio.paused ? audio.play().catch(()=>{}) : audio.pause());
@@ -1007,7 +1069,7 @@ $('btnSkip').addEventListener('click', () => { game.idx++; if(game.idx >= game.t
 $('btnEnd').addEventListener('click', () => { if(game.cur && Object.values(game.cur.pts).some(Boolean)) game.rounds.push(game.cur); finish(); });
 
 function saveGame(){
-  if(game.saved || !game.rounds.length) return;
+  if(game.saved || !game.rounds.length || !players.length) return;
   game.saved = true;
   const hist = LS.get('history', []);
   hist.push({d:Date.now(), players:players.slice(), rounds:game.rounds.map(r => ({n:r.track.name, a:r.track.artists, t:r.track.theme, pts:r.pts}))});
@@ -1017,7 +1079,9 @@ function finish(){
   clearInterval(timerId); audio.pause(); game.cur = null; saveGame();
   const list = totals(false);
   $('podium').innerHTML = [list[1], list[0], list[2]].map(x => x ? '<div><b>'+x.s+'</b>'+esc(x.p)+'</div>' : '<div style="visibility:hidden"></div>').join('');
-  $('finalBoard').innerHTML = rankRows(list);
+  $('podium').classList.toggle('hidden', !players.length);
+  $('finalBoard').innerHTML = players.length ? rankRows(list) : '<p class="muted" style="text-align:center">Partie sans joueurs. Les morceaux joués sont ci-dessous.</p>';
+  if(!players.length) $('hist').closest('details').open = true;
   $('hist').innerHTML = game.rounds.map((r,i) => '<span>'+(i+1)+'. <b>'+esc(r.track.name)+'</b> — '+esc(r.track.artists)+'</span><span class="muted">'+
     players.filter(p => r.pts[p]).map(p => esc(p)+' +'+r.pts[p]).join(', ')+'</span>').join('') || '<span class="muted">Aucune manche jouée.</span>';
   show('vEnd');
@@ -1063,10 +1127,10 @@ function renderStats(){
   $('stats').innerHTML =
     '<div class="kpis"><div><b>'+hist.length+'</b>parties</div><div><b>'+nRounds+'</b>morceaux joués</div><div><b>'+rows.length+'</b>joueurs</div></div>'+
     '<div class="scroll"><table><thead><tr><th>Joueur</th><th>Parties</th><th>Victoires</th><th>Points</th><th>Pts/manche</th><th>Trouvés</th><th>Les deux</th><th style="text-align:left">Thème fort</th></tr></thead><tbody>'+
-    rows.map(s => '<tr><td>'+esc(s.n)+'</td><td>'+s.games+'</td><td>'+s.wins+'</td><td>'+s.pts+'</td><td>'+(s.pts/s.rounds).toFixed(2).replace('.', ',')+'</td><td>'+pct(s.found, s.rounds)+'</td><td>'+pct(s.both, s.rounds)+'</td><td style="text-align:left">'+esc(favTheme(s))+'</td></tr>').join('')+
+    rows.map(s => '<tr><td>'+esc(s.n)+'</td><td>'+s.games+'</td><td>'+s.wins+'</td><td>'+s.pts+'</td><td>'+(s.pts/s.rounds).toFixed(2).replace('.', ',')+'</td><td>'+pct(s.found, s.rounds)+'</td><td>'+pct(s.both, s.rounds)+'</td><td style="text-align:left">'+esc(tname(favTheme(s)))+'</td></tr>').join('')+
     '</tbody></table></div>'+
     '<h3 style="font-size:17px;margin:20px 0 6px">Morceaux trouvés par thème</h3>'+
-    themes.map(([t,v]) => '<div class="tbar"><span>'+esc(t)+'</span><span><i style="width:'+Math.round(v.found/v.rounds*100)+'%"></i></span><span>'+pct(v.found, v.rounds)+'</span></div>').join('')+
+    themes.map(([t,v]) => '<div class="tbar"><span>'+esc(tname(t))+'</span><span><i style="width:'+Math.round(v.found/v.rounds*100)+'%"></i></span><span>'+pct(v.found, v.rounds)+'</span></div>').join('')+
     '<h3 style="font-size:17px;margin:20px 0 6px">Dernières parties</h3>'+
     '<div class="scroll"><table><thead><tr><th>Date</th><th style="text-align:left">Gagnant</th><th>Scores</th><th>Manches</th></tr></thead><tbody>'+last+'</tbody></table></div>'+
     '<p class="muted">Gardées sur cet appareil, dans ce navigateur.</p>'+
@@ -1098,6 +1162,8 @@ document.addEventListener('fullscreenchange', tvLabel);
 if(!document.documentElement.requestFullscreen) document.querySelectorAll('.tvbtn').forEach(b => b.classList.add('hidden'));
 
 $('useDz').checked = LS.get('useDz', true);
+$('frOnly').checked = LS.get('frOnly', false);
+setupSummary();
 renderPlayers(); renderThemes(); renderStats();
 }
 </script>
