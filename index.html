@@ -152,6 +152,7 @@ td:first-child{font-weight:700;white-space:normal}
           <button id="btnReplay">Rejouer</button>
           <button id="btnPause">Pause</button>
           <button class="btn-sun" id="btnReveal">Révéler</button>
+          <button id="btnBan" title="Ne plus jamais proposer ce morceau">Connais pas</button>
           <button class="tvbtn">Mode TV</button>
         </div>
         <div id="scoringCard" style="text-align:left;margin-top:22px">
@@ -213,7 +214,8 @@ td:first-child{font-weight:700;white-space:normal}
   body.ingame #scoringCard .row{flex-wrap:nowrap;margin-top:10px!important}
   body.ingame #scoringCard .row button{min-height:40px}
   body.ingame .stage:has(#revealBox:not(.hidden)) .big-disc{display:none}
-  body.ingame .stage>.row{flex-wrap:nowrap;gap:6px}
+  body.ingame .stage>.row{flex-wrap:wrap;gap:8px}
+  body.ingame .big-disc{display:none}
   body.ingame .stage>.row button{padding:6px 10px;font-size:15px;min-height:40px}
 }
 </style>
@@ -742,7 +744,7 @@ async function findTrack(c){
   // préférer la version dont le titre colle le mieux, puis la plus populaire
   list.sort((x,y) => (norm(y.title).startsWith(tt) - norm(x.title).startsWith(tt)) || ((y.rank||0) - (x.rank||0)));
   const t = list[0];
-  return {id:t.id, name:classic ? c.title : t.title, artists:classic ? c.artist + (t.artist?.name && !norm(t.artist.name).includes(a) ? ' · ' + t.artist.name : '') : (t.artist?.name || c.artist), album:t.album?.title || '', img:t.album?.cover_medium || '', preview:t.preview, theme:c.theme, at:Date.now()};
+  return {key:c.title + '|' + c.artist, id:t.id, name:classic ? c.title : t.title, artists:classic ? c.artist + (t.artist?.name && !norm(t.artist.name).includes(a) ? ' · ' + t.artist.name : '') : (t.artist?.name || c.artist), album:t.album?.title || '', img:t.album?.cover_medium || '', preview:t.preview, theme:c.theme, at:Date.now()};
 }
 async function freshPreview(t){
   if(Date.now() - t.at < 8*60*1000) return t.preview;   // les liens d'extrait expirent après quelques minutes
@@ -796,7 +798,8 @@ $('btnStart').addEventListener('click', async () => {
   const themes = chosenThemes(); if(!themes.length){ error('Cochez au moins un thème.'); return; }
   const btn = $('btnStart'); btn.disabled = true;
   try{
-    const pools = themes.map(t => shuffle(BANK[t].trim().split('\n').map(l => { const [title, artist] = l.split('|'); return {title, artist, theme:t}; })));
+    const banned = new Set(LS.get('banned', []));
+    const pools = themes.map(t => shuffle(BANK[t].trim().split('\n').filter(l => !banned.has(l)).map(l => { const [title, artist] = l.split('|'); return {title, artist, theme:t}; })));
     const order = [];
     while(pools.some(p => p.length)) shuffle(pools.slice()).forEach(p => { if(p.length) order.push(p.pop()); });
     const want = Math.min(Math.max(1, +$('nbRounds').value || 10), order.length);
@@ -897,6 +900,13 @@ $('btnNext').addEventListener('click', () => {
   if(game.rounds.length >= game.total || game.idx >= game.tracks.length) return finish();
   startRound();
 });
+$('btnBan').addEventListener('click', () => {
+  const t = current(); if(!t) return;
+  const b = LS.get('banned', []); if(!b.includes(t.key)){ b.push(t.key); LS.set('banned', b); }
+  $('btnSkip').click();
+  error(''); $('msg').innerHTML = '<div class="err" style="background:#13302a;border-color:#3ddc97;color:#d6ffe9">« '+esc(t.name)+' » ne sera plus proposé.</div>';
+  setTimeout(() => { if($('msg').textContent.includes('ne sera plus')) $('msg').innerHTML = ''; }, 3000);
+});
 $('btnSkip2').addEventListener('click', () => $('btnSkip').click());
 $('btnEnd2').addEventListener('click', () => $('btnEnd').click());
 $('btnSkip').addEventListener('click', () => { game.idx++; if(game.idx >= game.tracks.length) return finish(); startRound(); });
@@ -925,7 +935,9 @@ $('btnStats').addEventListener('click', () => { game = null; renderStats(); show
 let resetArmed = false;
 function renderStats(){
   const hist = LS.get('history', []);
-  if(!hist.length){ $('stats').innerHTML = '<p class="muted">Les statistiques apparaîtront après la première partie terminée.</p>'; return; }
+  const nb = LS.get('banned', []).length;
+  const banHtml = nb ? '<p class="muted" style="margin-top:14px">'+nb+' morceau'+(nb>1?'x':'')+' retiré'+(nb>1?'s':'')+' avec « Connais pas ». <button id="btnUnban" style="min-height:36px;padding:4px 12px;font-size:14px">Tout remettre</button></p>' : '';
+  if(!hist.length){ $('stats').innerHTML = '<p class="muted">Les statistiques apparaîtront après la première partie terminée.</p>' + banHtml; return; }
   const P = {}, T = {};
   const get = n => P[n] ||= {n, games:0, wins:0, pts:0, rounds:0, found:0, both:0, th:{}};
   let nRounds = 0;
@@ -962,9 +974,10 @@ function renderStats(){
     '<h3 style="font-size:17px;margin:20px 0 6px">Dernières parties</h3>'+
     '<div class="scroll"><table><thead><tr><th>Date</th><th style="text-align:left">Gagnant</th><th>Scores</th><th>Manches</th></tr></thead><tbody>'+last+'</tbody></table></div>'+
     '<p class="muted">Gardées sur cet appareil, dans ce navigateur.</p>'+
-    '<button id="btnReset" style="margin-top:6px">'+(resetArmed ? 'Toucher encore pour tout effacer' : 'Effacer les statistiques')+'</button>';
+    banHtml + '<button id="btnReset" style="margin-top:6px">'+(resetArmed ? 'Toucher encore pour tout effacer' : 'Effacer les statistiques')+'</button>';
 }
 $('stats').addEventListener('click', e => {
+  if(e.target.id === 'btnUnban'){ LS.set('banned', []); renderStats(); return; }
   if(e.target.id !== 'btnReset') return;
   if(!resetArmed){ resetArmed = true; renderStats(); setTimeout(() => { resetArmed = false; renderStats(); }, 4000); return; }
   resetArmed = false; LS.set('history', []); renderStats();
