@@ -5,52 +5,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blind test</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0e1a1f">
+<meta name="theme-color" content="#FFF7EC">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e1a1f;--panel:#16272e;--line:#24404a;--ink:#f3efe6;--mute:#9fb3b8;--hot:#ff5a4e;--sun:#ffd23f}
+:root{color-scheme:light;--bg:#FFF7EC;--panel:#FFFFFF;--line:#F1E4D2;--field:#FFF7EC;--ink:#2E3550;--mute:#5A607A;--hot:#D9346F;--hotink:#C02A5F;--sun:#FFD23D;--sunink:#4A3A00}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Unbounded,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.08;margin:0 0 .5em}
 h1{font-size:clamp(32px,6vw,52px)}h2{font-size:22px}
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
-button,input{font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#0b1519;color:var(--ink);min-height:44px;padding:8px 14px}
+.card{background:var(--panel);border:0;box-shadow:0 1px 0 var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+button,input{font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);min-height:44px;padding:8px 14px}
 button{cursor:pointer;font-weight:700}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.btn-hot{background:var(--hot);border-color:var(--hot);color:#fff}
-.btn-sun{background:var(--sun);border-color:var(--sun);color:#1b1400}
+.btn-hot{background:var(--hot);border-color:var(--hot);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:600;border-radius:99px}
+.btn-sun{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
 .btn-big{font-size:18px;padding:14px 26px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 label{display:block;font-weight:600;margin:12px 0 6px;color:var(--mute)}
 .muted{color:var(--mute);font-size:14px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#0b1519;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;font-weight:600}
 .chip button{min-height:32px;padding:0 10px;border-radius:99px;border:0;background:transparent;color:var(--mute)}
 .hidden{display:none!important}
 .wide-only{display:none}
 @media (orientation:landscape) and (max-height:620px){body.ingame .wide-only{display:inline-block}}
-.err{background:#3a1512;border:1px solid var(--hot);color:#ffd9d5;border-radius:12px;padding:10px 14px;margin:10px 0}
+.err{background:#FDECF1;border:1px solid var(--hot);color:#8A1D43;border-radius:12px;padding:10px 14px;margin:10px 0}
 .themes{display:flex;flex-wrap:wrap;gap:8px}
-.themes label{margin:0;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#0b1519;border-radius:99px;padding:8px 14px;color:var(--ink);cursor:pointer;min-height:44px}
-.themes label:has(input:checked){background:var(--sun);border-color:var(--sun);color:#1b1400}
-.themes input{width:18px;height:18px;min-height:auto;margin:0;accent-color:#1b1400}
-.presets button{border:1px dashed var(--sun);background:transparent;color:var(--sun);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+.themes label{margin:0;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:var(--field);border-radius:99px;padding:8px 14px;color:var(--ink);cursor:pointer;min-height:44px}
+.themes label:has(input:checked){background:var(--sun);border-color:var(--sun);color:var(--sunink)}
+.themes input{width:18px;height:18px;min-height:auto;margin:0;accent-color:var(--hot)}
+.presets button{border:1.5px dashed var(--hot);background:transparent;color:var(--hotink);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
 .presets button.ico{padding:8px 14px;display:inline-flex;align-items:center;justify-content:center}
-.tg{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.tg{padding-top:14px;margin-top:14px;border-top:1px solid #F5EBDD}
+input[type=checkbox]{accent-color:var(--hot)}
 #setup summary,.fold summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px}
 #setup summary::-webkit-details-marker,.fold summary::-webkit-details-marker{display:none}
 #setup summary::after,.fold summary::after{content:"▾";margin-left:auto;color:var(--mute);font-size:20px;transition:transform .2s}
 #setup[open] summary::after,.fold[open] summary::after{transform:rotate(180deg)}
-.sumtitle{font-family:Unbounded,Inter,sans-serif;font-size:22px;line-height:1.1}
+.sumtitle{font-family:'Baloo 2',Nunito,sans-serif;font-size:22px;line-height:1.1}
 .tgroup{margin:14px 0 8px;font-weight:700;color:var(--mute);font-size:14px}
 .tgroup:first-child{margin-top:0}
-.sub{font-family:Inter,system-ui,sans-serif;font-size:17px;margin:4px 0 10px}
-.hint{display:inline-block;margin-top:6px;background:#0b1519;border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mute)}
+.sub{font-family:'Baloo 2',Nunito,sans-serif;font-weight:600;font-size:17px;margin:4px 0 10px}
+.hint{display:inline-block;margin-top:6px;background:var(--sun);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--sunink);font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
 th{color:var(--mute);font-weight:600;font-size:13px;border-top:0}
@@ -58,8 +59,8 @@ th:first-child,td:first-child{text-align:left}
 td:first-child{font-weight:700;white-space:normal}
 .scroll{overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
-.kpis div{background:#0b1519;border-radius:14px;padding:12px}
-.kpis b{display:block;font-family:Unbounded;font-size:26px;color:var(--sun)}
+.kpis div{background:var(--field);border-radius:14px;padding:12px}
+.kpis b{display:block;font-family:'Baloo 2',sans-serif;font-size:28px;color:var(--hot)}
 .tbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
 .tbar i{display:block;height:10px;border-radius:9px;background:var(--hot)}
 .tbar span:last-child{text-align:right;color:var(--mute)}
@@ -71,9 +72,8 @@ td:first-child{font-weight:700;white-space:normal}
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:18px}
-.disc{width:110px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#1c1c1c 3px 5px);position:relative;box-shadow:0 0 0 6px #0b1519,0 10px 40px #0008}
-.disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--hot);box-shadow:inset 0 0 0 10px var(--sun)}
-.spin{animation:spin 2.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.disc{width:110px;height:110px;background:radial-gradient(circle at 20% 30%,#FFD23D 0 7px,transparent 8px),radial-gradient(circle at 72% 18%,#D9346F 0 5px,transparent 6px),radial-gradient(circle at 82% 70%,#FFD23D 0 9px,transparent 10px),radial-gradient(circle at 36% 78%,#D9346F 0 6px,transparent 7px),radial-gradient(circle at 56% 48%,#2E3550 0 3px,transparent 4px),radial-gradient(circle at 12% 62%,#D9346F 0 3px,transparent 4px)}
+.spin{animation:spin 2.2s linear infinite}.ring.spin{animation:none}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <header class="hero">
   <div>
@@ -107,7 +107,7 @@ td:first-child{font-weight:700;white-space:normal}
   </details>
   <div class="card">
     <h2>Thèmes</h2>
-    <div class="themes presets"><button type="button" id="btnAll" class="ico" aria-label="Tout cocher" title="Tout cocher"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#0e1a1f" stroke-width="2.6"/></svg></button><button type="button" id="btnNone" class="ico" aria-label="Tout décocher" title="Tout décocher"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></button><span id="presetBtns" class="themes" style="display:contents"></span></div>
+    <div class="themes presets"><button type="button" id="btnAll" class="ico" aria-label="Tout cocher" title="Tout cocher"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6"/></svg></button><button type="button" id="btnNone" class="ico" aria-label="Tout décocher" title="Tout décocher"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></button><span id="presetBtns" class="themes" style="display:contents"></span></div>
     <div id="themes"></div>
   </div>
   <div class="row" style="justify-content:flex-end">
@@ -123,25 +123,28 @@ td:first-child{font-weight:700;white-space:normal}
 .game{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
 @media(max-width:820px){.game{grid-template-columns:minmax(0,1fr)}}
 .stage{text-align:center;padding:28px 20px}
-.round{font-family:Unbounded;color:var(--sun);font-size:15px}
-.timer{font-family:Unbounded;font-size:64px;line-height:1;margin:14px 0}
-.bar{height:8px;background:#0b1519;border-radius:9px;overflow:hidden;margin:0 auto 18px;max-width:420px}
+.round{font-family:'Baloo 2',sans-serif;color:var(--ink);font-size:20px;font-weight:600}
+.ring{position:relative;width:min(184px,50vw);aspect-ratio:1;margin:14px auto 16px}.ring svg{position:absolute;inset:0;width:100%;height:100%}.ring .rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring .timer{margin:0}
+#ringArc{transition:stroke-dashoffset .25s linear}
+.timer{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:64px;line-height:1;margin:14px 0}
+.bar{height:8px;background:var(--field);border-radius:9px;overflow:hidden;margin:0 auto 18px;max-width:420px}
 .bar i{display:block;height:100%;background:var(--hot);width:100%;transition:width .25s linear}
 .big-disc{width:min(200px,50vw);margin:12px auto 18px}
-.reveal{display:flex;gap:16px;align-items:center;text-align:left;background:#0b1519;border-radius:16px;padding:14px;margin:0 auto 18px;max-width:520px}
-.reveal img{width:96px;height:96px;border-radius:10px;object-fit:cover;flex:none;background:#222}
-.reveal .t{font-family:Unbounded;font-size:20px;line-height:1.15}
+.reveal{display:flex;gap:16px;align-items:center;text-align:left;background:var(--hot);color:#fff;border-radius:16px;padding:14px;margin:0 auto 18px;max-width:520px}
+.reveal img{background:#FFE7EF;color:#8A1D43;font-size:11px;width:96px;height:96px;border-radius:10px;object-fit:cover;flex:none}
+.reveal .t{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:24px;line-height:1.1}
+.reveal .muted{color:#FFE7EF}
 .reveal .a{color:var(--sun);font-weight:700;margin-top:4px}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;border-radius:0;min-width:48px;background:#0b1519}
-.seg button.on{background:var(--sun);color:#1b1400}
+.seg{display:inline-flex;gap:6px}
+.seg button{border:0;border-radius:14px;min-width:50px;background:var(--field);font-weight:700}
+.seg button.on{background:var(--hot);color:#fff}
 .seg button{min-width:56px}
-.prow .tot{font-family:Unbounded,Inter,sans-serif;font-size:24px;color:var(--sun);min-width:2.2em;text-align:right;line-height:1}
-.prow .tot small{display:block;font-family:Inter,sans-serif;font-size:12px;color:var(--mute);font-weight:600}
-.prow .tot .gain{color:#3ddc97}
+.prow .tot{font-family:'Baloo 2',Nunito,sans-serif;font-weight:700;font-size:26px;color:var(--ink);min-width:2.2em;text-align:right;line-height:1}
+.prow .tot small{display:block;font-family:Nunito,sans-serif;font-size:12px;color:var(--mute);font-weight:600}
+.prow .tot .gain{color:var(--hotink)}
 .score{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-weight:700}
-.score .n{font-family:Unbounded;font-size:22px;color:var(--sun)}
+.score .n{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:24px;color:var(--hot)}
 .score .r{color:var(--mute)}
 </style>
 <section id="vGame" class="hidden">
@@ -150,10 +153,12 @@ td:first-child{font-weight:700;white-space:normal}
       <div class="card stage">
         <div class="round" id="roundLbl"></div>
         <div class="hint" id="themeLbl"></div>
-        <div class="disc big-disc" id="gameDisc"></div>
         <div id="hideBox">
-          <div class="timer" id="timer">20</div>
-          <div class="bar"><i id="bar"></i></div>
+          <div class="ring" id="gameDisc">
+            <svg viewBox="0 0 184 184" aria-hidden="true"><circle cx="92" cy="92" r="80" fill="none" stroke="#FBE3EB" stroke-width="12"/><circle id="ringArc" cx="92" cy="92" r="80" fill="none" stroke="#D9346F" stroke-width="12" stroke-linecap="round" stroke-dasharray="502.7" stroke-dashoffset="0" transform="rotate(-90 92 92)"/><circle cx="160" cy="40" r="6" fill="#FFD23D"/><rect x="18" y="30" width="14" height="6" rx="3" fill="#FFD23D" transform="rotate(-35 25 33)"/></svg>
+            <div class="rin"><div class="timer" id="timer">20</div><span class="muted">secondes</span></div>
+          </div>
+          <div class="bar" hidden><i id="bar"></i></div>
         </div>
         <div id="revealBox" class="reveal hidden">
           <img id="cover" alt="">
@@ -191,10 +196,10 @@ td:first-child{font-weight:700;white-space:normal}
 <style>
 .podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:20px 0}
 .podium div{background:var(--hot);border-radius:14px 14px 0 0;width:min(120px,28vw);text-align:center;padding:12px 6px;font-weight:700}
-.podium div:nth-child(1){height:130px;background:#3a4c52}
-.podium div:nth-child(2){height:180px;background:var(--sun);color:#1b1400}
-.podium div:nth-child(3){height:100px}
-.podium b{display:block;font-family:Unbounded;font-size:26px}
+.podium div:nth-child(1){height:130px;background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.podium div:nth-child(2){height:180px;background:var(--hot);color:#fff}
+.podium div:nth-child(3){height:100px;background:var(--sun);color:var(--sunink)}
+.podium b{display:block;font-family:'Baloo 2',sans-serif;font-size:26px}
 .hist{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px}
 </style>
 <style>
@@ -227,7 +232,13 @@ td:first-child{font-weight:700;white-space:normal}
   body.ingame .stage:has(#revealBox:not(.hidden)) .big-disc{display:none}
   body.ingame .stage>.row{flex-wrap:wrap;gap:8px}
   body.ingame .big-disc{display:none}
-  body.ingame .stage>.row button{padding:6px 10px;font-size:15px;min-height:40px}
+  body.ingame .ring{width:min(40vh,150px);margin:4px auto}
+  body.ingame .ring .muted{display:none}
+  body.ingame .ring .timer{font-size:clamp(36px,14vh,60px)}
+  body.ingame .reveal img{width:clamp(56px,20vh,96px);height:clamp(56px,20vh,96px)}
+  body.ingame .reveal{padding:10px}
+  body.ingame .reveal .t{font-size:clamp(17px,5.5vh,24px)}
+  body.ingame .stage>.row button{padding:5px 10px;font-size:14px;min-height:38px}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
@@ -1010,6 +1021,7 @@ function startTimer(){
 function drawTimer(){
   $('timer').textContent = Math.max(0, Math.ceil(remaining));
   $('bar').style.width = Math.max(0, remaining / game.clip * 100) + '%';
+  $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
 }
 function startRound(){
   error('');
@@ -1069,7 +1081,7 @@ $('btnBan').addEventListener('click', () => {
   const t = current(); if(!t) return;
   const b = LS.get('banned', []); if(!b.includes(t.key)){ b.push(t.key); LS.set('banned', b); }
   $('btnSkip').click();
-  error(''); $('msg').innerHTML = '<div class="err" style="background:#13302a;border-color:#3ddc97;color:#d6ffe9">« '+esc(t.name)+' » ne sera plus proposé.</div>';
+  error(''); $('msg').innerHTML = '<div class="err" style="background:#FFF4CC;border-color:#FFD23D;color:#4A3A00">« '+esc(t.name)+' » ne sera plus proposé.</div>';
   setTimeout(() => { if($('msg').textContent.includes('ne sera plus')) $('msg').innerHTML = ''; }, 3000);
 });
 $('btnSkip2').addEventListener('click', () => $('btnSkip').click());
