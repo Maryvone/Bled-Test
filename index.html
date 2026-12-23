@@ -986,7 +986,7 @@ function renderThemes(){
   const fun = FUN.filter(t => THEMES.includes(t));
   const sty = THEMES.filter(t => !dec.includes(t) && !fun.includes(t));
   const grp = (title, list) => list.length ? '<div class="themes tg" aria-label="' + title + '">' + list.map(chip).join('') + '</div>' : '';
-  $('themes').innerHTML = grp('Par époque', dec) + grp('Par style', sty) + grp('Famille', fun);
+  $('themes').innerHTML = grp('Famille', fun) + grp('Par style', sty) + grp('Par époque', dec);
 }
 const FUN = ['Musiques de films','Disney & dessins animés','Comédies musicales','Noël',"Tubes de l'été"];
 const PRESETS = {
