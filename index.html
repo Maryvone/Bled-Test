@@ -116,6 +116,7 @@ html.sk-noir{--panel:#1F2233}
 .reveal-btn .q{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:34px;line-height:1}
 
 .sk-noir .reveal-btn{background:var(--hot);border-color:var(--hot);box-shadow:0 4px 12px rgba(217,52,111,.35)}
+#tAlbum.film{color:#fff;font-weight:700;font-size:1.05em;margin-top:6px}
 </style>
 </head>
 <body>
@@ -1111,10 +1112,20 @@ function startRound(){
   $('btnReveal').disabled = false;
   renderScoring(); renderBoard(); playClip();
 }
+const FILMS = {"Ghostbusters|Ray Parker Jr.": "SOS Fantômes", "(I've Had) The Time of My Life|Bill Medley": "Dirty Dancing", "Danger Zone|Kenny Loggins": "Top Gun", "Skyfall|Adele": "Skyfall", "Shallow|Lady Gaga": "A Star Is Born", "He's a Pirate|Klaus Badelt": "Pirates des Caraïbes", "Time|Hans Zimmer": "Inception", "Mission: Impossible Theme|Lalo Schifrin": "Mission : Impossible", "Comptine d'un autre été, l'après-midi|Yann Tiersen": "Le Fabuleux Destin d'Amélie Poulain", "Misirlou|Dick Dale": "Pulp Fiction", "I Don't Want to Miss a Thing|Aerosmith": "Armageddon", "Everybody Needs Somebody to Love|The Blues Brothers": "The Blues Brothers", "Oh, Pretty Woman|Roy Orbison": "Pretty Woman", "Unchained Melody|The Righteous Brothers": "Ghost", "Can't Stop the Feeling!|Justin Timberlake": "Les Trolls", "Kiss from a Rose|Seal": "Batman Forever", "Can You Feel the Love Tonight|Elton John": "Le Roi lion", "Il buono, il brutto, il cattivo|Ennio Morricone": "Le Bon, la Brute et le Truand", "Goldfinger|Shirley Bassey": "Goldfinger", "Writing's on the Wall|Sam Smith": "007 Spectre", "Hedwig's Theme|John Williams": "Harry Potter à l'école des sorciers"};
+function filmOf(t){
+  if(t.theme !== 'Musiques de films') return '';
+  if(FILMS[t.key]) return FILMS[t.key];
+  const a = t.album || '';
+  if(!/soundtrack|motion picture|bande originale|\bB\.?O\.?\b|\bOST\b|from the (film|movie)|du film/i.test(a)) return '';
+  return a.replace(/\s*[\(\[][^\)\]]*(soundtrack|motion picture|bande originale|B\.?O\.?|OST|film|movie|score|music from)[^\)\]]*[\)\]]/ig,'')
+          .replace(/\s*[-–:]\s*(original\s+)?(motion picture\s+)?(soundtrack|bande originale.*|OST|score).*$/i,'')
+          .replace(/^(bande originale du film|music from|songs from)\s*/i,'').trim() || '';
+}
 function reveal(){
   const t = current();
   $('cover').src = t.img; $('cover').alt = 'Pochette de ' + t.album;
-  $('tTitle').textContent = t.name; $('tArtist').textContent = t.artists; $('tAlbum').textContent = t.album;
+  $('tTitle').textContent = t.name; $('tArtist').textContent = t.artists; const film = filmOf(t); $('tAlbum').textContent = film ? '🎬 ' + film : t.album; $('tAlbum').classList.toggle('film', !!film);
   $('revealBox').classList.remove('hidden'); $('hideBox').classList.add('hidden');
   $('btnReveal').disabled = true;
   if(audio.paused) audio.play().catch(()=>{});
