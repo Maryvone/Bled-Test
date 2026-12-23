@@ -1,6 +1,6 @@
 {
- "name": "Blind test",
- "short_name": "Blind test",
+ "name": "Bled test",
+ "short_name": "Bled test",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
