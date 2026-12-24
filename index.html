@@ -1116,7 +1116,7 @@ function startTimer(){
     if(remaining <= 0) reveal();
   }, 250);
 }
-function drawNext(){ $('btnNext').textContent = nextId ? 'Suivant · ' + Math.max(1, Math.ceil(nextLeft)) : 'Suivant'; }
+function drawNext(){ $('btnNext').textContent = peek ? 'Reprendre · ' + Math.max(1, Math.ceil(peek.left)) : nextId ? 'Suivant · ' + Math.max(1, Math.ceil(nextLeft)) : 'Suivant'; }
 function stopNext(){ clearInterval(nextId); nextId = null; held = false; drawNext(); }
 function startNext(){
   stopNext(); if(!game.ans) return;
@@ -1129,7 +1129,7 @@ function startNext(){
   drawNext();
 }
 /* Revoir la chanson précédente : musique et minuterie en pause, puis reprise */
-const PEEK_OFF = ['btnReplay','btnPause','btnReveal','btnBan','btnNext','btnSkip','btnSkip2'];
+const PEEK_OFF = ['btnReplay','btnReveal','btnBan','btnSkip','btnSkip2'];
 function openPeek(){
   if(!game || !game.cur || !game.prev || peek) return;
   peek = {wasPlaying: !audio.paused, id:null};
@@ -1142,10 +1142,13 @@ function openPeek(){
   $('btnPrev').setAttribute('aria-pressed', 'true');
   armPeek(); renderScoring();
 }
-function armPeek(){ clearTimeout(peek.id); peek.id = setTimeout(() => closePeek(true), (game.ans || 8) * 1000); }
+function armPeek(){
+  clearInterval(peek.id); peek.left = game.ans || 8; drawNext();
+  peek.id = setInterval(() => { peek.left -= 0.25; if(peek.left <= 0) closePeek(true); else drawNext(); }, 250);
+}
 function closePeek(resume){
   if(!peek) return;
-  const was = peek.wasPlaying; clearTimeout(peek.id); peek = null;
+  const was = peek.wasPlaying; clearInterval(peek.id); peek = null; drawNext();
   $('prevBox').classList.add('hidden'); $('btnPrev').removeAttribute('aria-pressed');
   PEEK_OFF.forEach(id => $(id).disabled = false);
   if(!resume) return;
@@ -1247,7 +1250,7 @@ function rankRows(list){
 function renderBoard(){ $('board').innerHTML = players.length ? rankRows(totals(true)) : '<p class="muted">Partie sans joueurs : pas de points.</p>'; }
 
 $('btnReplay').addEventListener('click', () => { if(game.cur.revealed) startNext(); playClip(); });
-$('btnPause').addEventListener('click', () => { if(audio.paused){ held = false; audio.play().catch(()=>{}); } else { held = true; audio.pause(); } });
+$('btnPause').addEventListener('click', () => { if(peek){ peek.wasPlaying = true; held = false; closePeek(true); } else if(audio.paused){ held = false; audio.play().catch(()=>{}); } else { held = true; audio.pause(); } });
 $('btnPrev').addEventListener('click', () => peek ? closePeek(true) : openPeek());
 $('btnReveal').addEventListener('click', reveal);
 function nextRound(){
@@ -1256,7 +1259,7 @@ function nextRound(){
   if(game.rounds.length >= game.total || game.idx >= game.tracks.length) return finish();
   startRound();
 }
-$('btnNext').addEventListener('click', nextRound);
+$('btnNext').addEventListener('click', () => peek ? closePeek(true) : nextRound());
 $('btnBan').addEventListener('click', () => {
   const t = current(); if(!t) return;
   const b = LS.get('banned', []); if(!b.includes(t.key)){ b.push(t.key); LS.set('banned', b); }
