@@ -334,7 +334,7 @@ html.sk-noir{--panel:#1F2233}
 #clue{min-height:1.5em;margin:0 0 16px;font-weight:800;font-size:clamp(22px,6.4vw,32px);line-height:1.25;overflow-wrap:anywhere;color:var(--ink)}
 #clue .m{letter-spacing:.1em}
 /* Animation pendant l'écoute */
-#themeLbl,#roundLbl,#clue{position:relative;z-index:2}.ring .rin{z-index:1}
+#themeLbl,#roundLbl,#clue{position:relative;z-index:2}.ring{--up:-34px;--halo:1.28;margin-top:58px;margin-bottom:34px}.ring .rin{z-index:1}
 .ring .halo{position:absolute;inset:0;border-radius:50%;border:4px solid var(--hot);opacity:0}
 .ring .eq{position:absolute;top:18%;height:64%;display:flex;align-items:center;gap:5px}
 .ring .eq.l{right:calc(100% + 9px);flex-direction:row-reverse}.ring .eq.r{left:calc(100% + 9px)}
@@ -353,9 +353,9 @@ html.sk-noir{--panel:#1F2233}
 .ring.spin .rin{animation:beat 1s ease-in-out infinite}
 .ring.spin.last .rin{animation-duration:.5s}.ring.spin.last .halo{animation-duration:1.2s}
 .ring.last .timer{color:var(--hotink)}
-@keyframes halo{0%{transform:scale(.94);opacity:.55}100%{transform:scale(1.42);opacity:0}}
+@keyframes halo{0%{transform:scale(.94);opacity:.55}100%{transform:scale(var(--halo));opacity:0}}
 @keyframes eq{0%{transform:scaleY(.16)}40%{transform:scaleY(.75)}70%{transform:scaleY(.4)}100%{transform:scaleY(1)}}
-@keyframes fly{0%{transform:translateY(24px) scale(.5) rotate(-14deg);opacity:0}20%{opacity:1}70%{opacity:1}100%{transform:translateY(-46px) scale(1.05) rotate(16deg);opacity:0}}
+@keyframes fly{0%{transform:translateY(24px) scale(.5) rotate(-14deg);opacity:0}20%{opacity:1}70%{opacity:1}100%{transform:translateY(var(--up)) scale(1.05) rotate(16deg);opacity:0}}
 @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.1)}}
 /* Réponse en grand */
 .reveal{flex-direction:column;text-align:center;gap:16px;padding:20px 16px;max-width:620px}
@@ -372,9 +372,12 @@ body.ingame:has(.reveal:not(.hidden)) .hero{display:none}
   body.ingame .stage:has(.reveal:not(.hidden)) .prow .seg button{min-width:42px;padding:4px 6px}
   body.ingame .stage:has(.reveal:not(.hidden)) #btnSkip2,body.ingame .stage:has(.reveal:not(.hidden)) #btnEnd2{display:none}
   body.ingame .stage:has(.reveal:not(.hidden)) .round{display:none}
+  body.ingame .ring{--up:-14px;--halo:1.18;width:min(36vh,150px);margin:30px auto 14px}
+  body.ingame .ring .notes{width:30px;height:30px}
+  body.ingame .round{line-height:1.1}
   body.ingame #clue{font-size:clamp(18px,6.6vh,36px);margin:2px 0 6px;line-height:1.15}
   body.ingame #clue.long{font-size:clamp(15px,4.9vh,28px)}
-  body.ingame .ring:has(~ #clue:not(:empty)){width:min(32vh,150px)}
+  body.ingame .ring:has(~ #clue:not(:empty)){width:min(28vh,150px)}
   body.ingame .reveal{flex-direction:row;text-align:left;gap:20px;padding:12px;margin:8px 0}
   body.ingame .reveal img{width:min(56vh,30vw);height:min(56vh,30vw)}
   body.ingame .reveal .t{font-size:clamp(24px,10.5vh,60px)}
