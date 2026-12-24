@@ -116,7 +116,8 @@ html.sk-noir{--panel:#1F2233}
 .reveal-btn .q{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:34px;line-height:1}
 
 .sk-noir .reveal-btn{background:var(--hot);border-color:var(--hot);box-shadow:0 4px 12px rgba(217,52,111,.35)}
-#tAlbum.film{color:#fff;font-weight:700;font-size:1.05em;margin-top:6px}
+.ctrl{flex-wrap:nowrap!important;gap:6px!important}.ctrl .ibtn{flex:0 1 50px;min-width:0}.ctrl .reveal-btn{flex-basis:66px}
+#tAlbum.film,#pAlbum.film{color:#fff;font-weight:700;font-size:1.05em;margin-top:6px}
 </style>
 </head>
 <body>
@@ -171,7 +172,9 @@ html.sk-noir{--panel:#1F2233}
     <div class="grid2" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
       <div><label for="nbRounds" style="margin-top:0">Tours</label><input id="nbRounds" type="number" min="1" max="100" value="10" style="width:100%"></div>
       <div><label for="clipSec" style="margin-top:0">Écoute (s, max 30)</label><input id="clipSec" type="number" min="5" max="30" value="20" style="width:100%"></div>
+      <div><label for="ansSec" style="margin-top:0">Réponse affichée (s)</label><input id="ansSec" type="number" min="0" max="60" value="8" style="width:100%"></div>
     </div>
+    <p class="muted">La réponse s'affiche à la fin du temps, puis le morceau suivant démarre. Mettez 0 pour passer au suivant à la main.</p>
     <label class="row" style="color:var(--ink);font-weight:600;margin-top:14px"><input type="checkbox" id="frOnly" style="min-height:auto;width:20px;height:20px"> Uniquement des chansons en français</label>
     <label class="row" style="color:var(--ink);font-weight:600;margin-top:10px"><input type="checkbox" id="useDz" checked style="min-height:auto;width:20px;height:20px"> Varier avec les playlists Deezer</label>
     <p class="muted">Ajoute des titres populaires des playlists Deezer du thème, en plus de la liste du jeu. Les morceaux déjà joués passent en dernier.</p>
@@ -239,7 +242,12 @@ html.sk-noir{--panel:#1F2233}
           <img id="cover" alt="">
           <div><div class="t" id="tTitle"></div><div class="a" id="tArtist"></div><div class="muted" id="tAlbum"></div></div>
         </div>
-        <div class="row" style="justify-content:center">
+        <div id="prevBox" class="reveal hidden">
+          <img id="pCover" alt="">
+          <div><div class="t" id="pTitle"></div><div class="a" id="pArtist"></div><div class="muted" id="pAlbum"></div></div>
+        </div>
+        <div class="row ctrl" style="justify-content:center">
+          <button id="btnPrev" class="ibtn" aria-label="Revoir la chanson précédente" title="Revoir la chanson précédente" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14L8 12z" fill="currentColor"/><path d="M5 5v14"/></svg></button>
           <button id="btnReplay" class="ibtn" aria-label="Rejouer" title="Rejouer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
           <button id="btnPause" class="ibtn" aria-label="Pause" title="Pause"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
           <button class="ibtn reveal-btn" id="btnReveal" aria-label="Réponse" title="Réponse"><span class="q" aria-hidden="true">?</span></button>
@@ -936,7 +944,7 @@ async function findTrack(c){
   // préférer la version dont le titre colle le mieux, puis la plus populaire
   list.sort((x,y) => (norm(y.title).startsWith(tt) - norm(x.title).startsWith(tt)) || ((y.rank||0) - (x.rank||0)));
   const t = list[0];
-  return {key:c.title + '|' + c.artist, id:t.id, name:classic ? c.title : (t.title_short || t.title), artists:classic ? c.artist + (t.artist?.name && !norm(t.artist.name).includes(a) ? ' · ' + t.artist.name : '') : (t.artist?.name || c.artist), album:t.album?.title || '', img:t.album?.cover_medium || '', preview:t.preview, theme:c.theme, at:Date.now()};
+  return {key:c.title + '|' + c.artist, id:t.id, full:t.title || '', name:classic ? c.title : (t.title_short || t.title), artists:classic ? c.artist + (t.artist?.name && !norm(t.artist.name).includes(a) ? ' · ' + t.artist.name : '') : (t.artist?.name || c.artist), album:t.album?.title || '', img:t.album?.cover_medium || '', preview:t.preview, theme:c.theme, at:Date.now()};
 }
 async function freshPreview(t){
   if(Date.now() - t.at < 8*60*1000) return t.preview;   // les liens d'extrait expirent après quelques minutes
@@ -946,12 +954,14 @@ async function freshPreview(t){
 }
 
 /* ---------- Préparation ---------- */
+const ansSec = () => { const v = parseInt($('ansSec').value, 10); return isNaN(v) ? 8 : Math.min(60, Math.max(0, v)); };
 function setupSummary(){
   const n = players.length;
   $('setupSum').textContent = (n ? n + ' joueur' + (n>1?'s':'') : 'Sans joueurs') + ' · ' + ($('nbRounds').value || 10) + ' tours · ' + ($('clipSec').value || 20) + ' s' + ($('useDz').checked ? ' · Deezer' : '') + ($('frOnly').checked ? ' · En français' : '');
 }
 ['nbRounds','clipSec','useDz'].forEach(id => $(id).addEventListener('input', setupSummary));
 $('useDz').addEventListener('change', setupSummary);
+$('ansSec').addEventListener('change', () => LS.set('ansSec', ansSec()));
 $('frOnly').addEventListener('change', () => { LS.set('frOnly', $('frOnly').checked); setupSummary(); });
 function renderPlayers(){
   $('playerList').innerHTML = players.map((p,i) => '<span class="chip">'+esc(p)+'<button data-i="'+i+'" aria-label="Retirer '+esc(p)+'">✕</button></span>').join('');
@@ -1024,7 +1034,7 @@ async function themeFromDeezer(t, fr){
   let tr = lists.flatMap(l => l.data || []).filter(x => x && x.preview && x.readable !== false && x.type === 'track');
   const known = tr.filter(x => (x.rank || 0) >= 600000);
   tr = known.length >= 15 ? known : tr.sort((a,b) => (b.rank||0) - (a.rank||0)).slice(0, Math.max(15, Math.ceil(tr.length * 0.4)));
-  return tr.map(x => ({key:'dz:' + x.id, id:x.id, name:x.title_short || x.title, artists:x.artist?.name || '', album:x.album?.title || '',
+  return tr.map(x => ({key:'dz:' + x.id, id:x.id, full:x.title || '', name:x.title_short || x.title, artists:x.artist?.name || '', album:x.album?.title || '',
     img:x.album?.cover_medium || '', preview:x.preview, theme:t, at:Date.now()}));
 }
 function markPlayed(t){
@@ -1062,7 +1072,7 @@ $('btnStart').addEventListener('click', async () => {
       found.forEach(t => { if(t && !seen.has(t.id)){ seen.add(t.id); tracks.push(t); } });
     }
     if(!tracks.length) throw new Error(frOnly && !order.length ? 'Pas de chansons en français dans ces thèmes : cochez Chanson française, Pop, Rap… ou activez les playlists Deezer.' : 'Impossible de joindre Deezer. Vérifiez la connexion internet.');
-    game = {tracks, idx:0, total:Math.min(want, tracks.length), rounds:[], clip:Math.min(30, Math.max(5, +$('clipSec').value || 20))};
+    game = {tracks, idx:0, total:Math.min(want, tracks.length), rounds:[], clip:Math.min(30, Math.max(5, +$('clipSec').value || 20)), ans:ansSec(), prev:null};
     show('vGame'); startRound();
   }catch(e){ error(e.message); }
   finally{ btn.disabled = false; btn.textContent = 'Lancer la partie'; }
@@ -1076,65 +1086,143 @@ function setPlaying(p){
 }
 audio.addEventListener('play', () => setPlaying(true));
 audio.addEventListener('pause', () => setPlaying(false));
-audio.addEventListener('ended', () => setPlaying(false));
+audio.addEventListener('ended', () => {
+  setPlaying(false);
+  if(game && game.cur && game.cur.started && !game.cur.revealed && !peek) reveal();   // extrait plus court que le temps d'écoute
+});
 
+let nextId = null, nextLeft = 0, held = false;   // enchaînement automatique
+let peek = null;                                  // chanson précédente affichée
 async function playClip(){
-  const t = current();
+  const t = current(), cur = game.cur;
   try{
     const url = await freshPreview(t);
+    if(!game || game.cur !== cur || peek) return;
     if(audio.src !== url) audio.src = url;
     audio.currentTime = 0;
     await audio.play();
+    if(!game || game.cur !== cur || cur.revealed || peek) return;
     startTimer();
-  }catch(e){ error('Lecture impossible : appuyez sur le bouton ↻ pour rejouer.'); }
+  }catch(e){
+    if(!game || game.cur !== cur || peek || e.name === 'AbortError') return;
+    error('Lecture impossible : appuyez sur le bouton ↻ pour rejouer.');
+  }
 }
 function startTimer(){
-  clearInterval(timerId); remaining = game.clip; drawTimer();
+  clearInterval(timerId); remaining = game.clip; game.cur.started = true; drawTimer();
   timerId = setInterval(() => {
-    if(audio.paused) return;
+    if(audio.paused || peek) return;
     remaining -= 0.25; drawTimer();
-    if(remaining <= 0){ clearInterval(timerId); if($('revealBox').classList.contains('hidden')) audio.pause(); }
+    if(remaining <= 0) reveal();
   }, 250);
+}
+function drawNext(){ $('btnNext').textContent = nextId ? 'Suivant · ' + Math.max(1, Math.ceil(nextLeft)) : 'Suivant'; }
+function stopNext(){ clearInterval(nextId); nextId = null; held = false; drawNext(); }
+function startNext(){
+  stopNext(); if(!game.ans) return;
+  nextLeft = game.ans;
+  nextId = setInterval(() => {
+    if(held || peek) return;
+    nextLeft -= 0.25;
+    if(nextLeft <= 0) nextRound(); else drawNext();
+  }, 250);
+  drawNext();
+}
+/* Revoir la chanson précédente : musique et minuterie en pause, puis reprise */
+const PEEK_OFF = ['btnReplay','btnPause','btnReveal','btnBan','btnNext','btnSkip','btnSkip2'];
+function openPeek(){
+  if(!game || !game.cur || !game.prev || peek) return;
+  peek = {wasPlaying: !audio.paused, id:null};
+  audio.pause();
+  fillAnswer('p', game.prev.track);
+  $('roundLbl').textContent = 'Chanson précédente';
+  $('themeLbl').textContent = 'Thème : ' + tname(game.prev.track.theme);
+  $('prevBox').classList.remove('hidden'); $('hideBox').classList.add('hidden'); $('revealBox').classList.add('hidden');
+  PEEK_OFF.forEach(id => $(id).disabled = true);
+  $('btnPrev').setAttribute('aria-pressed', 'true');
+  armPeek(); renderScoring();
+}
+function armPeek(){ clearTimeout(peek.id); peek.id = setTimeout(() => closePeek(true), (game.ans || 8) * 1000); }
+function closePeek(resume){
+  if(!peek) return;
+  const was = peek.wasPlaying; clearTimeout(peek.id); peek = null;
+  $('prevBox').classList.add('hidden'); $('btnPrev').removeAttribute('aria-pressed');
+  PEEK_OFF.forEach(id => $(id).disabled = false);
+  if(!resume) return;
+  roundHead(); showSide(); renderScoring();
+  if(!game.cur.started && !game.cur.revealed) playClip();
+  else if(was) audio.play().catch(()=>{});
 }
 function drawTimer(){
   $('timer').textContent = Math.max(0, Math.ceil(remaining));
   $('bar').style.width = Math.max(0, remaining / game.clip * 100) + '%';
   $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
 }
+function roundHead(){
+  $('roundLbl').textContent = 'Tour ' + (game.rounds.length + 1) + ' / ' + game.total;
+  $('themeLbl').textContent = 'Thème : ' + tname(current().theme);
+}
+function showSide(){
+  const r = !!game.cur.revealed;
+  $('revealBox').classList.toggle('hidden', !r); $('hideBox').classList.toggle('hidden', r);
+  $('btnReveal').disabled = r;
+}
 function startRound(){
-  error('');
+  error(''); closePeek(false); stopNext(); clearInterval(timerId); audio.pause();
+  remaining = game.clip; drawTimer();
   const t = current();
   game.cur = {track:t, pts:Object.fromEntries(players.map(p => [p, 0]))};
   markPlayed(t);
-  $('roundLbl').textContent = 'Tour ' + (game.rounds.length + 1) + ' / ' + game.total;
-  $('themeLbl').textContent = 'Thème : ' + tname(t.theme);
-  $('revealBox').classList.add('hidden'); $('hideBox').classList.remove('hidden');
-  $('btnReveal').disabled = false;
+  roundHead(); showSide(); $('btnPrev').disabled = !game.prev;
   renderScoring(); renderBoard(); playClip();
 }
 const FILMS = {"Ghostbusters|Ray Parker Jr.": "SOS Fantômes", "(I've Had) The Time of My Life|Bill Medley": "Dirty Dancing", "Danger Zone|Kenny Loggins": "Top Gun", "Skyfall|Adele": "Skyfall", "Shallow|Lady Gaga": "A Star Is Born", "He's a Pirate|Klaus Badelt": "Pirates des Caraïbes", "Time|Hans Zimmer": "Inception", "Mission: Impossible Theme|Lalo Schifrin": "Mission : Impossible", "Comptine d'un autre été, l'après-midi|Yann Tiersen": "Le Fabuleux Destin d'Amélie Poulain", "Misirlou|Dick Dale": "Pulp Fiction", "I Don't Want to Miss a Thing|Aerosmith": "Armageddon", "Everybody Needs Somebody to Love|The Blues Brothers": "The Blues Brothers", "Oh, Pretty Woman|Roy Orbison": "Pretty Woman", "Unchained Melody|The Righteous Brothers": "Ghost", "Can't Stop the Feeling!|Justin Timberlake": "Les Trolls", "Kiss from a Rose|Seal": "Batman Forever", "Can You Feel the Love Tonight|Elton John": "Le Roi lion", "Il buono, il brutto, il cattivo|Ennio Morricone": "Le Bon, la Brute et le Truand", "Goldfinger|Shirley Bassey": "Goldfinger", "Writing's on the Wall|Sam Smith": "007 Spectre", "Hedwig's Theme|John Williams": "Harry Potter à l'école des sorciers"};
+const DISNEY = {"La Reine des neiges": "Let It Go;Libérée, délivrée;Do You Want to Build a Snowman?;Je voudrais un bonhomme de neige;For the First Time in Forever;Le renouveau;Love Is an Open Door;L'amour est un cadeau;In Summer;En été;Fixer Upper;Frozen Heart;Vuelie", "La Reine des neiges 2": "Into the Unknown;Dans un autre monde;Show Yourself;Je te cherche;Lost in the Woods;Some Things Never Change;The Next Right Thing;All Is Found;When I Am Older", "Vaiana": "How Far I'll Go;Le bleu lumière;You're Welcome;Pour les hommes;We Know the Way;L'explorateur;Shiny;Bling-Bling;Where You Are;Notre terre;I Am Moana;Je suis Vaiana;Know Who You Are", "Vaiana 2": "Beyond;Get Lost;Can I Get a Chee Hoo?;We're Back", "La Petite Sirène": "Under the Sea;Sous l'océan;Part of Your World;Partir là-bas;Kiss the Girl;Embrasse-la;Poor Unfortunate Souls;Pauvres âmes en perdition", "Le Roi lion": "Hakuna Matata;Circle of Life;L'histoire de la vie;Can You Feel the Love Tonight;L'amour brille sous les étoiles;I Just Can't Wait to Be King;Je voudrais déjà être roi;Be Prepared;Soyez prêtes", "Le Roi lion 2": "He Lives in You;We Are One;L'un des nôtres", "Toy Story": "You've Got a Friend in Me;Je suis ton ami;Strange Things", "Toy Story 2": "When She Loved Me", "Le Livre de la jungle": "The Bare Necessities;Bare Necessities;Il en faut peu pour être heureux;I Wan'na Be Like You;I Wanna Be Like You;Être un homme comme vous;Trust in Me;Aie confiance;Colonel Hathi's March;La marche des éléphants", "Aladdin": "A Whole New World;Ce rêve bleu;Friend Like Me;Je suis ton meilleur ami;Prince Ali;Arabian Nights;Nuits d'Arabie;One Jump Ahead;Speechless;Parler", "La Belle et la Bête": "Beauty and the Beast;Tale as Old as Time;Histoire éternelle;Be Our Guest;C'est la fête;Belle;Gaston;Something There;Evermore", "Zootopie": "Try Everything", "Shrek": "All Star;I'm a Believer", "Encanto": "Surface Pressure;Sous les apparences;We Don't Talk About Bruno;Ne parlons pas de Bruno;The Family Madrigal;La famille Madrigal;What Else Can I Do?;Dos Oruguitas;All of You", "Cars": "Real Gone;Life Is a Highway;Our Town", "Coco": "Remember Me;Ne m'oublie pas;Un Poco Loco;La Llorona;Proud Corazón;The World Es Mi Familia", "Mulan": "Reflection;Réflexion;I'll Make a Man Out of You;Comme un homme;Honor to Us All;Honneur à tous;A Girl Worth Fighting For", "Pocahontas": "Colors of the Wind;L'air du vent;Just Around the Riverbend;Au détour de la rivière", "Hercule": "Go the Distance;Le monde qui est le mien;Zero to Hero;De zéro en héros;I Won't Say (I'm in Love);I Won't Say;Jamais je n'avouerai", "Tarzan": "You'll Be in My Heart;Toujours dans mon cœur;Strangers Like Me;Two Worlds;Son of Man;Je veux savoir;Enfant de l'homme;Trashin' the Camp", "Raiponce": "I See the Light;Je veux y croire;When Will My Life Begin?;Où est la vraie vie?;I've Got a Dream;J'ai un rêve;Mother Knows Best", "Les Aristochats": "Everybody Wants to Be a Cat;Ev'rybody Wants to Be a Cat;Tout le monde veut devenir un cat;Des gammes et des arpèges;Thomas O'Malley", "Mary Poppins": "Supercalifragilisticexpialidocious;Supercalifragilisticexpidélilicieux;A Spoonful of Sugar;Un morceau de sucre;Chim Chim Cher-ee;Chem cheminée;Feed the Birds;Let's Go Fly a Kite", "Blanche-Neige et les Sept Nains": "Heigh-Ho;Heigh Ho;Whistle While You Work;Sifflez en travaillant;Someday My Prince Will Come;Un jour mon prince viendra", "Cendrillon": "Bibbidi-Bobbidi-Boo;A Dream Is a Wish Your Heart Makes;Tendre rêve", "Pinocchio": "When You Wish Upon a Star;Quand on prie la bonne étoile;I've Got No Strings;Sans aucun lien", "La Belle au bois dormant": "Once Upon a Dream;J'en ai rêvé", "Robin des Bois": "Oo-De-Lally;Not in Nottingham;Quel beau jour vraiment", "La Princesse et la Grenouille": "Almost There;Down in New Orleans;Friends on the Other Side;Au bout du rêve", "Le Bossu de Notre-Dame": "Hellfire;Infernal;God Help the Outcasts;Out There;Rien qu'un jour", "Frère des ours": "On My Way;Look Through My Eyes", "Lilo & Stitch": "Hawaiian Roller Coaster Ride;He Mele No Lilo", "Les 101 Dalmatiens": "Cruella De Vil;Cruella d'Enfer", "Peter Pan": "You Can Fly!;Tu t'envoles;Following the Leader", "La Belle et le Clochard": "Bella Notte;Belle nuit;He's a Tramp;We Are Siamese", "L'Étrange Noël de monsieur Jack": "This Is Halloween;Bienvenue à Halloween;What's This?;Jack's Lament", "Rebelle": "Touch the Sky;Learn Me Right", "Les Mondes de Ralph": "When Can I See You Again?", "Wish : Asha et la bonne étoile": "This Wish", "Camp Rock": "This Is Me", "High School Musical": "Breaking Free;We're All in This Together", "Descendants": "Rotten to the Core", "Là-haut": "Married Life", "Moi, moche et méchant 2": "Happy", "Le Prince d'Égypte": "When You Believe", "Anastasia": "Once Upon a December;Loin du froid de décembre;Journey to the Past", "KPop Demon Hunters": "Golden;Soda Pop;Your Idol;How It's Done;Takedown"};
+const FILM_FR = {"Frozen": "La Reine des neiges", "Frozen 2": "La Reine des neiges 2", "Frozen II": "La Reine des neiges 2", "Moana": "Vaiana", "Moana 2": "Vaiana 2", "The Little Mermaid": "La Petite Sirène", "The Lion King": "Le Roi lion", "The Jungle Book": "Le Livre de la jungle", "Beauty and the Beast": "La Belle et la Bête", "Zootopia": "Zootopie", "Zootropolis": "Zootopie", "Hercules": "Hercule", "Tangled": "Raiponce", "The Aristocats": "Les Aristochats", "Snow White and the Seven Dwarfs": "Blanche-Neige et les Sept Nains", "Snow White": "Blanche-Neige", "Cinderella": "Cendrillon", "Sleeping Beauty": "La Belle au bois dormant", "Robin Hood": "Robin des Bois", "The Princess and the Frog": "La Princesse et la Grenouille", "The Hunchback of Notre Dame": "Le Bossu de Notre-Dame", "Brother Bear": "Frère des ours", "101 Dalmatians": "Les 101 Dalmatiens", "Lady and the Tramp": "La Belle et le Clochard", "The Nightmare Before Christmas": "L'Étrange Noël de monsieur Jack", "Brave": "Rebelle", "Wreck-It Ralph": "Les Mondes de Ralph", "Wish": "Wish : Asha et la bonne étoile", "Up": "Là-haut", "Despicable Me 2": "Moi, moche et méchant 2", "The Prince of Egypt": "Le Prince d'Égypte", "Trolls": "Les Trolls"};
+const SONG_FILM = {}, FILM_NAME = {};
+Object.entries(DISNEY).forEach(([f, l]) => { FILM_NAME[norm(f)] = f; l.split(';').forEach(x => SONG_FILM[norm(x)] = f); });
+Object.entries(FILM_FR).forEach(([en, fr]) => { FILM_NAME[norm(en)] = fr; });
+const bare = s => norm(String(s || '').replace(/[\(\[].*$/, '').replace(/\s[-–]\s.*$/, ''));
+const filmFr = f => FILM_NAME[norm(f)] || f;
 function filmOf(t){
-  if(t.theme !== 'Musiques de films') return '';
+  const disney = t.theme === 'Disney & dessins animés';
+  if(!disney && t.theme !== 'Musiques de films') return '';
   if(FILMS[t.key]) return FILMS[t.key];
+  // titre Deezer complet : Let It Go (From "Frozen"/Soundtrack Version)
+  const m = String(t.full || '').match(/\b(?:from|de|du film|extrait de)\s+["“«]\s*([^"”»]+?)\s*["”»]/i);
+  if(m) return filmFr(m[1]);
+  if(disney){
+    const f = SONG_FILM[norm(t.name)] || SONG_FILM[bare(t.name)] || SONG_FILM[norm(t.key.split('|')[0])] || FILM_NAME[bare(t.album)];
+    if(f) return f;
+  }
   const a = t.album || '';
   if(!/soundtrack|motion picture|bande originale|\bB\.?O\.?\b|\bOST\b|from the (film|movie)|du film/i.test(a)) return '';
-  return a.replace(/\s*[\(\[][^\)\]]*(soundtrack|motion picture|bande originale|B\.?O\.?|OST|film|movie|score|music from)[^\)\]]*[\)\]]/ig,'')
+  const n = a.replace(/\s*[\(\[][^\)\]]*(soundtrack|motion picture|bande originale|B\.?O\.?|OST|film|movie|score|music from)[^\)\]]*[\)\]]/ig,'')
           .replace(/\s*[-–:]\s*(original\s+)?(motion picture\s+)?(soundtrack|bande originale.*|OST|score).*$/i,'')
-          .replace(/^(bande originale du film|music from|songs from)\s*/i,'').trim() || '';
+          .replace(/^(bande originale du film|music from|songs from)\s*/i,'').trim();
+  return n ? filmFr(n) : '';
+}
+function fillAnswer(k, t){
+  const film = filmOf(t);
+  $(k === 'p' ? 'pCover' : 'cover').src = t.img; $(k === 'p' ? 'pCover' : 'cover').alt = 'Pochette de ' + t.album;
+  $(k + 'Title').textContent = t.name; $(k + 'Artist').textContent = t.artists;
+  $(k + 'Album').textContent = film ? '🎬 ' + film : t.album; $(k + 'Album').classList.toggle('film', !!film);
 }
 function reveal(){
-  const t = current();
-  $('cover').src = t.img; $('cover').alt = 'Pochette de ' + t.album;
-  $('tTitle').textContent = t.name; $('tArtist').textContent = t.artists; const film = filmOf(t); $('tAlbum').textContent = film ? '🎬 ' + film : t.album; $('tAlbum').classList.toggle('film', !!film);
-  $('revealBox').classList.remove('hidden'); $('hideBox').classList.add('hidden');
-  $('btnReveal').disabled = true;
+  if(!game || !game.cur || game.cur.revealed) return;
+  clearInterval(timerId); game.cur.revealed = true;
+  fillAnswer('t', current()); showSide();
   if(audio.paused) audio.play().catch(()=>{});
+  startNext();
 }
+// pendant « chanson précédente », on corrige les points de ce tour-là
+const scored = () => peek ? game.prev : game.cur;
 function renderScoring(){
   $('scoringCard').querySelector('p').classList.toggle('hidden', !players.length);
   const tot = Object.fromEntries(totals(true).map(x => [x.p, x.s]));
+  if(peek && !game.rounds.includes(game.prev)){ $('scoring').innerHTML = players.length ? '<p class="muted">Morceau passé : pas de points.</p>' : ''; return; }
   $('scoring').innerHTML = players.map((p,i) => {
-    const v = game.cur.pts[p] || 0;
+    const v = scored().pts[p] || 0;
     return '<div class="prow"><span style="font-weight:700">'+esc(p)+'</span><span class="tot" aria-label="Total '+tot[p]+' points">'+tot[p]+'<small>'+(v ? '<span class="gain">+'+v+'</span>' : 'pts')+'</small></span><span class="seg" role="group" aria-label="Points '+esc(p)+'">'+
       [1,2].map(n => '<button data-i="'+i+'" data-v="'+n+'" class="'+(v===n?'on':'')+'" aria-pressed="'+(v===n)+'">+'+n+'</button>').join('')+'</span></div>';
   }).join('');
@@ -1142,7 +1230,8 @@ function renderScoring(){
 $('scoring').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]'); if(!b) return;
   const p = players[+b.dataset.i], v = +b.dataset.v;
-  game.cur.pts[p] = game.cur.pts[p] === v ? 0 : v;
+  const r = scored(); r.pts[p] = r.pts[p] === v ? 0 : v;
+  if(peek) armPeek(); else if(nextId) nextLeft = game.ans;   // laisse le temps de noter
   renderScoring(); renderBoard();
 });
 function totals(withCur){
@@ -1157,14 +1246,17 @@ function rankRows(list){
 }
 function renderBoard(){ $('board').innerHTML = players.length ? rankRows(totals(true)) : '<p class="muted">Partie sans joueurs : pas de points.</p>'; }
 
-$('btnReplay').addEventListener('click', playClip);
-$('btnPause').addEventListener('click', () => audio.paused ? audio.play().catch(()=>{}) : audio.pause());
+$('btnReplay').addEventListener('click', () => { if(game.cur.revealed) startNext(); playClip(); });
+$('btnPause').addEventListener('click', () => { if(audio.paused){ held = false; audio.play().catch(()=>{}); } else { held = true; audio.pause(); } });
+$('btnPrev').addEventListener('click', () => peek ? closePeek(true) : openPeek());
 $('btnReveal').addEventListener('click', reveal);
-$('btnNext').addEventListener('click', () => {
-  game.rounds.push(game.cur); game.cur = null; game.idx++;
+function nextRound(){
+  if(!game || !game.cur) return;
+  game.rounds.push(game.cur); game.prev = game.cur; game.cur = null; game.idx++;
   if(game.rounds.length >= game.total || game.idx >= game.tracks.length) return finish();
   startRound();
-});
+}
+$('btnNext').addEventListener('click', nextRound);
 $('btnBan').addEventListener('click', () => {
   const t = current(); if(!t) return;
   const b = LS.get('banned', []); if(!b.includes(t.key)){ b.push(t.key); LS.set('banned', b); }
@@ -1174,7 +1266,7 @@ $('btnBan').addEventListener('click', () => {
 });
 $('btnSkip2').addEventListener('click', () => $('btnSkip').click());
 $('btnEnd2').addEventListener('click', () => $('btnEnd').click());
-$('btnSkip').addEventListener('click', () => { game.idx++; if(game.idx >= game.tracks.length) return finish(); startRound(); });
+$('btnSkip').addEventListener('click', () => { game.prev = game.cur; game.idx++; if(game.idx >= game.tracks.length) return finish(); startRound(); });
 $('btnEnd').addEventListener('click', () => { if(game.cur && Object.values(game.cur.pts).some(Boolean)) game.rounds.push(game.cur); finish(); });
 
 function saveGame(){
@@ -1185,7 +1277,7 @@ function saveGame(){
   LS.set('history', hist);
 }
 function finish(){
-  clearInterval(timerId); audio.pause(); game.cur = null; saveGame();
+  closePeek(false); stopNext(); clearInterval(timerId); audio.pause(); game.cur = null; saveGame();
   const list = totals(false);
   $('podium').innerHTML = [list[1], list[0], list[2]].map(x => x ? '<div><b>'+x.s+'</b>'+esc(x.p)+'</div>' : '<div style="visibility:hidden"></div>').join('');
   $('podium').classList.toggle('hidden', !players.length);
@@ -1271,6 +1363,7 @@ document.querySelectorAll('.tvbtn').forEach(b => b.addEventListener('click', tog
 document.addEventListener('fullscreenchange', tvLabel);
 if(!document.documentElement.requestFullscreen) document.querySelectorAll('.tvbtn').forEach(b => b.classList.add('hidden'));
 
+$('ansSec').value = LS.get('ansSec', 8);
 $('useDz').checked = LS.get('useDz', true);
 $('frOnly').checked = LS.get('frOnly', false);
 setupSummary();
