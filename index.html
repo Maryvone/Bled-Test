@@ -1089,12 +1089,22 @@ async function findTrack(c){
   const t = list[0];
   return {key:c.title + '|' + c.artist, id:t.id, full:t.title || '', name:classic ? c.title : (t.title_short || t.title), artists:classic ? c.artist + (t.artist?.name && !norm(t.artist.name).includes(a) ? ' · ' + t.artist.name : '') : (t.artist?.name || c.artist), album:t.album?.title || '', img:t.album?.cover_big || t.album?.cover_medium || '', preview:t.preview, theme:c.theme, at:Date.now()};
 }
+function trackInfo(t){   // niveau sonore (gain, en dB) et lien d'extrait à jour
+  return t.info = t.info || dz('track/' + t.id).then(j => {
+    t.gain = +j.gain || null;
+    if(j.preview){ t.preview = j.preview; t.at = Date.now(); }
+  }).catch(() => {}).finally(() => { t.info = null; });
+}
 async function freshPreview(t){
-  if(Date.now() - t.at < 8*60*1000) return t.preview;   // les liens d'extrait expirent après quelques minutes
-  const j = await dz('track/' + t.id);
-  if(j.preview){ t.preview = j.preview; t.at = Date.now(); }
+  const old = Date.now() - t.at >= 8*60*1000;   // les liens d'extrait expirent après quelques minutes
+  if(old) await trackInfo(t);
+  else if(t.gain === undefined) await Promise.race([trackInfo(t), new Promise(ok => setTimeout(ok, 1500))]);
   return t.preview;
 }
+/* Volume égalisé : on baisse les morceaux enregistrés fort au niveau des plus doux.
+   Gain Deezer très négatif = morceau fort. Sans information, niveau moyen. */
+const GAIN_REF = -4, GAIN_DEFAULT = -9;
+const levelOf = t => Math.min(1, Math.max(0.2, Math.pow(10, ((t.gain || GAIN_DEFAULT) - GAIN_REF) / 20)));
 
 /* ---------- Préparation ---------- */
 const ansSec = () => { const v = parseInt($('ansSec').value, 10); return isNaN(v) ? 8 : Math.min(60, Math.max(0, v)); };
@@ -1178,6 +1188,7 @@ async function themeFromDeezer(t, fr){
   pls = pls.slice(0, 2);
   const lists = await Promise.all(pls.map(p => dz('playlist/' + p.id + '/tracks?limit=150').catch(() => ({data:[]}))));
   let tr = lists.flatMap(l => l.data || []).filter(x => x && x.preview && x.readable !== false && x.type === 'track');
+  tr = tr.filter(x => filmOk({key:'dz:' + x.id, full:x.title || '', name:x.title_short || x.title, artists:x.artist?.name || '', album:x.album?.title || '', theme:t}));
   const known = tr.filter(x => (x.rank || 0) >= 600000);
   tr = known.length >= 15 ? known : tr.sort((a,b) => (b.rank||0) - (a.rank||0)).slice(0, Math.max(15, Math.ceil(tr.length * 0.4)));
   return tr.map(x => ({key:'dz:' + x.id, id:x.id, full:x.title || '', name:x.title_short || x.title, artists:x.artist?.name || '', album:x.album?.title || '',
@@ -1216,7 +1227,7 @@ $('btnStart').addEventListener('click', async () => {
     for(let i = 0; i < order.length && tracks.length < want + 3; i += 4){
       btn.textContent = 'Recherche des morceaux… ' + Math.min(tracks.length, want) + '/' + want;
       const found = await Promise.all(order.slice(i, i+4).map(c => c.preview ? Promise.resolve(c) : findTrack(c).catch(() => null)));
-      found.forEach(t => { if(t && !seen.has(t.id)){ seen.add(t.id); tracks.push(t); } });
+      found.forEach(t => { if(t && filmOk(t) && !seen.has(t.id)){ seen.add(t.id); tracks.push(t); } });
     }
     if(!tracks.length) throw new Error(frOnly && !order.length ? 'Pas de chansons en français dans ces thèmes : cochez Chanson française, Pop, Rap… ou activez les playlists Deezer.' : 'Impossible de joindre Deezer. Vérifiez la connexion internet.');
     game = {tracks, idx:0, total:Math.min(want, tracks.length), rounds:[], clip:Math.min(30, Math.max(5, +$('clipSec').value || 20)), ans:ansSec(), hint:hintSec(), prev:null};
@@ -1249,6 +1260,7 @@ async function playClip(){
     const url = await freshPreview(t);
     if(!game || game.cur !== cur || peek) return;
     if(audio.src !== url) audio.src = url;
+    audio.volume = levelOf(t);
     audio.currentTime = 0;
     await audio.play();
     if(!game || game.cur !== cur || cur.revealed || peek) return;
@@ -1300,6 +1312,7 @@ async function playPrev(restart){
     const url = await freshPreview(t);
     if(peek !== pk) return;
     if(audio2.src !== url) audio2.src = url;
+    audio2.volume = levelOf(t);
     if(restart || audio2.ended) audio2.currentTime = 0;
     await audio2.play();
     if(peek !== pk) audio2.pause();
@@ -1342,6 +1355,7 @@ function startRound(){
   markPlayed(t);
   roundHead(); showSide(); $('btnPrev').disabled = !game.prev;
   renderScoring(); renderBoard(); playClip();
+  const nx = game.tracks[game.idx + 1]; if(nx && nx.gain === undefined) trackInfo(nx);   // prépare le suivant
 }
 const FILMS = {"Ghostbusters|Ray Parker Jr.": "SOS Fantômes", "(I've Had) The Time of My Life|Bill Medley": "Dirty Dancing", "Danger Zone|Kenny Loggins": "Top Gun", "Skyfall|Adele": "Skyfall", "Shallow|Lady Gaga": "A Star Is Born", "He's a Pirate|Klaus Badelt": "Pirates des Caraïbes", "Time|Hans Zimmer": "Inception", "Mission: Impossible Theme|Lalo Schifrin": "Mission : Impossible", "Comptine d'un autre été, l'après-midi|Yann Tiersen": "Le Fabuleux Destin d'Amélie Poulain", "Misirlou|Dick Dale": "Pulp Fiction", "I Don't Want to Miss a Thing|Aerosmith": "Armageddon", "Everybody Needs Somebody to Love|The Blues Brothers": "The Blues Brothers", "Oh, Pretty Woman|Roy Orbison": "Pretty Woman", "Unchained Melody|The Righteous Brothers": "Ghost", "Can't Stop the Feeling!|Justin Timberlake": "Les Trolls", "Kiss from a Rose|Seal": "Batman Forever", "Can You Feel the Love Tonight|Elton John": "Le Roi lion", "Il buono, il brutto, il cattivo|Ennio Morricone": "Le Bon, la Brute et le Truand", "Goldfinger|Shirley Bassey": "Goldfinger", "Writing's on the Wall|Sam Smith": "007 Spectre", "Hedwig's Theme|John Williams": "Harry Potter à l'école des sorciers"};
 const DISNEY = {"La Reine des neiges": "Let It Go;Libérée, délivrée;Do You Want to Build a Snowman?;Je voudrais un bonhomme de neige;For the First Time in Forever;Le renouveau;Love Is an Open Door;L'amour est un cadeau;In Summer;En été;Fixer Upper;Frozen Heart;Vuelie", "La Reine des neiges 2": "Into the Unknown;Dans un autre monde;Show Yourself;Je te cherche;Lost in the Woods;Some Things Never Change;The Next Right Thing;All Is Found;When I Am Older", "Vaiana": "How Far I'll Go;Le bleu lumière;You're Welcome;Pour les hommes;We Know the Way;L'explorateur;Shiny;Bling-Bling;Where You Are;Notre terre;I Am Moana;Je suis Vaiana;Know Who You Are", "Vaiana 2": "Beyond;Get Lost;Can I Get a Chee Hoo?;We're Back", "La Petite Sirène": "Under the Sea;Sous l'océan;Part of Your World;Partir là-bas;Kiss the Girl;Embrasse-la;Poor Unfortunate Souls;Pauvres âmes en perdition", "Le Roi lion": "Hakuna Matata;Circle of Life;L'histoire de la vie;Can You Feel the Love Tonight;L'amour brille sous les étoiles;I Just Can't Wait to Be King;Je voudrais déjà être roi;Be Prepared;Soyez prêtes", "Le Roi lion 2": "He Lives in You;We Are One;L'un des nôtres", "Toy Story": "You've Got a Friend in Me;Je suis ton ami;Strange Things", "Toy Story 2": "When She Loved Me", "Le Livre de la jungle": "The Bare Necessities;Bare Necessities;Il en faut peu pour être heureux;I Wan'na Be Like You;I Wanna Be Like You;Être un homme comme vous;Trust in Me;Aie confiance;Colonel Hathi's March;La marche des éléphants", "Aladdin": "A Whole New World;Ce rêve bleu;Friend Like Me;Je suis ton meilleur ami;Prince Ali;Arabian Nights;Nuits d'Arabie;One Jump Ahead;Speechless;Parler", "La Belle et la Bête": "Beauty and the Beast;Tale as Old as Time;Histoire éternelle;Be Our Guest;C'est la fête;Belle;Gaston;Something There;Evermore", "Zootopie": "Try Everything", "Shrek": "All Star;I'm a Believer", "Encanto": "Surface Pressure;Sous les apparences;We Don't Talk About Bruno;Ne parlons pas de Bruno;The Family Madrigal;La famille Madrigal;What Else Can I Do?;Dos Oruguitas;All of You", "Cars": "Real Gone;Life Is a Highway;Our Town", "Coco": "Remember Me;Ne m'oublie pas;Un Poco Loco;La Llorona;Proud Corazón;The World Es Mi Familia", "Mulan": "Reflection;Réflexion;I'll Make a Man Out of You;Comme un homme;Honor to Us All;Honneur à tous;A Girl Worth Fighting For", "Pocahontas": "Colors of the Wind;L'air du vent;Just Around the Riverbend;Au détour de la rivière", "Hercule": "Go the Distance;Le monde qui est le mien;Zero to Hero;De zéro en héros;I Won't Say (I'm in Love);I Won't Say;Jamais je n'avouerai", "Tarzan": "You'll Be in My Heart;Toujours dans mon cœur;Strangers Like Me;Two Worlds;Son of Man;Je veux savoir;Enfant de l'homme;Trashin' the Camp", "Raiponce": "I See the Light;Je veux y croire;When Will My Life Begin?;Où est la vraie vie?;I've Got a Dream;J'ai un rêve;Mother Knows Best", "Les Aristochats": "Everybody Wants to Be a Cat;Ev'rybody Wants to Be a Cat;Tout le monde veut devenir un cat;Des gammes et des arpèges;Thomas O'Malley", "Mary Poppins": "Supercalifragilisticexpialidocious;Supercalifragilisticexpidélilicieux;A Spoonful of Sugar;Un morceau de sucre;Chim Chim Cher-ee;Chem cheminée;Feed the Birds;Let's Go Fly a Kite", "Blanche-Neige et les Sept Nains": "Heigh-Ho;Heigh Ho;Whistle While You Work;Sifflez en travaillant;Someday My Prince Will Come;Un jour mon prince viendra", "Cendrillon": "Bibbidi-Bobbidi-Boo;A Dream Is a Wish Your Heart Makes;Tendre rêve", "Pinocchio": "When You Wish Upon a Star;Quand on prie la bonne étoile;I've Got No Strings;Sans aucun lien", "La Belle au bois dormant": "Once Upon a Dream;J'en ai rêvé", "Robin des Bois": "Oo-De-Lally;Not in Nottingham;Quel beau jour vraiment", "La Princesse et la Grenouille": "Almost There;Down in New Orleans;Friends on the Other Side;Au bout du rêve", "Le Bossu de Notre-Dame": "Hellfire;Infernal;God Help the Outcasts;Out There;Rien qu'un jour", "Frère des ours": "On My Way;Look Through My Eyes", "Lilo & Stitch": "Hawaiian Roller Coaster Ride;He Mele No Lilo", "Les 101 Dalmatiens": "Cruella De Vil;Cruella d'Enfer", "Peter Pan": "You Can Fly!;Tu t'envoles;Following the Leader", "La Belle et le Clochard": "Bella Notte;Belle nuit;He's a Tramp;We Are Siamese", "L'Étrange Noël de monsieur Jack": "This Is Halloween;Bienvenue à Halloween;What's This?;Jack's Lament", "Rebelle": "Touch the Sky;Learn Me Right", "Les Mondes de Ralph": "When Can I See You Again?", "Wish : Asha et la bonne étoile": "This Wish", "Camp Rock": "This Is Me", "High School Musical": "Breaking Free;We're All in This Together", "Descendants": "Rotten to the Core", "Là-haut": "Married Life", "Moi, moche et méchant 2": "Happy", "Le Prince d'Égypte": "When You Believe", "Anastasia": "Once Upon a December;Loin du froid de décembre;Journey to the Past", "KPop Demon Hunters": "Golden;Soda Pop;Your Idol;How It's Done;Takedown"};
@@ -1351,10 +1365,15 @@ Object.entries(DISNEY).forEach(([f, l]) => { FILM_NAME[norm(f)] = f; l.split(';'
 Object.entries(FILM_FR).forEach(([en, fr]) => { FILM_NAME[norm(en)] = fr; });
 const bare = s => norm(String(s || '').replace(/[\(\[].*$/, '').replace(/\s[-–]\s.*$/, ''));
 const filmFr = f => FILM_NAME[norm(f)] || f;
+// thèmes Films et Disney : un morceau dont le film est inconnu n'est pas joué
+const FILM_THEMES = ['Musiques de films', 'Disney & dessins animés'];
+const filmOk = t => !FILM_THEMES.includes(t.theme) || !!filmOf(t);
+const FILMS_N = Object.fromEntries(Object.entries(FILMS).map(([k, f]) => { const [a, b] = k.split('|'); return [bare(a) + '|' + norm(b), f]; }));
 function filmOf(t){
   const disney = t.theme === 'Disney & dessins animés';
   if(!disney && t.theme !== 'Musiques de films') return '';
-  if(FILMS[t.key]) return FILMS[t.key];
+  const kf = FILMS[t.key] || FILMS_N[bare(t.name) + '|' + norm(t.artists || '')];
+  if(kf) return kf;
   // titre Deezer complet : Let It Go (From "Frozen"/Soundtrack Version)
   const m = String(t.full || '').match(/\b(?:from|de|du film|extrait de)\s+["“«]\s*([^"”»]+?)\s*["”»]/i);
   if(m) return filmFr(m[1]);
@@ -1369,19 +1388,22 @@ function filmOf(t){
           .replace(/^(bande originale du film|music from|songs from)\s*/i,'').trim();
   return n ? filmFr(n) : '';
 }
-// indice : le film s'il est connu (et s'il ne donne pas le titre), sinon la première lettre de chaque mot du titre
+// indice : la première lettre de chaque mot, du film pour les thèmes Films et Disney, du titre sinon
+const mask = x => '<span class="m">' + esc(x.replace(/[\p{L}\p{N}]+/gu, w => { const c = [...w]; return c[0].toUpperCase() + '_'.repeat(c.length - 1); })) + '</span>';
 function clueOf(t){
-  const film = filmOf(t), title = String(t.name).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').trim() || t.name;
-  const a = norm(film), b = norm(title);
-  if(film && !(a.includes(b) || b.includes(a))) return '💡 Film : ' + esc(film);
-  return '💡 <span class="m">' + esc(title.replace(/[\p{L}\p{N}]+/gu, w => { const c = [...w]; return c[0].toUpperCase() + '_'.repeat(c.length - 1); })) + '</span>';
+  const film = filmOf(t);
+  if(film) return '🎬 ' + mask(film);
+  return '💡 ' + mask(String(t.name).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').trim() || t.name);
 }
 function showClue(){ if(!$('clue').innerHTML) { $('clue').innerHTML = clueOf(current()); $('clue').classList.toggle('long', $('clue').textContent.length > 22); } }
 function fillAnswer(k, t){
   const film = filmOf(t);
   $(k === 'p' ? 'pCover' : 'cover').src = t.img; $(k === 'p' ? 'pCover' : 'cover').alt = 'Pochette de ' + t.album;
-  $(k + 'Title').textContent = t.name; $(k + 'Title').classList.toggle('long', t.name.length > 24); $(k + 'Artist').textContent = t.artists;
-  $(k + 'Album').textContent = film ? '🎬 ' + film : t.album; $(k + 'Album').classList.toggle('film', !!film);
+// thèmes Films et Disney : le film en grand, puis le titre et l'interprète
+  const big = film || t.name;
+  $(k + 'Title').textContent = film ? '🎬 ' + film : t.name; $(k + 'Title').classList.toggle('long', big.length > 24);
+  $(k + 'Artist').textContent = film ? t.name : t.artists;
+  $(k + 'Album').textContent = film ? t.artists : t.album;
 }
 function reveal(){
   if(!game || !game.cur || game.cur.revealed) return;
