@@ -1109,14 +1109,18 @@ const levelOf = t => Math.min(1, Math.max(0.2, Math.pow(10, ((t.gain || GAIN_DEF
 /* ---------- Préparation ---------- */
 const ansSec = () => { const v = parseInt($('ansSec').value, 10); return isNaN(v) ? 8 : Math.min(60, Math.max(0, v)); };
 const hintSec = () => { const v = parseInt($('hintSec').value, 10); return isNaN(v) ? 10 : Math.min(30, Math.max(0, v)); };
-$('hintSec').addEventListener('change', () => LS.set('hintSec', hintSec()));
 function setupSummary(){
   const n = players.length;
   $('setupSum').textContent = (n ? n + ' joueur' + (n>1?'s':'') : 'Sans joueurs') + ' · ' + ($('nbRounds').value || 10) + ' tours · ' + ($('clipSec').value || 20) + ' s' + ($('useDz').checked ? ' · Deezer' : '') + ($('frOnly').checked ? ' · En français' : '');
 }
 ['nbRounds','clipSec','useDz'].forEach(id => $(id).addEventListener('input', setupSummary));
-$('useDz').addEventListener('change', setupSummary);
-$('ansSec').addEventListener('change', () => LS.set('ansSec', ansSec()));
+$('useDz').addEventListener('change', () => { LS.set('useDz', $('useDz').checked); setupSummary(); });
+// les réglages sont gardés d'une partie à l'autre, dès la saisie
+const NUMS = {nbRounds:[1,100], clipSec:[5,30], ansSec:[0,60], hintSec:[0,30]};
+Object.entries(NUMS).forEach(([id, [lo, hi]]) => {
+  $(id).addEventListener('input', () => { const v = parseInt($(id).value, 10); if(v >= lo && v <= hi) LS.set(id, v); });
+  $(id).addEventListener('change', () => { const v = parseInt($(id).value, 10); $(id).value = isNaN(v) ? LS.get(id, $(id).defaultValue) : Math.min(hi, Math.max(lo, v)); LS.set(id, +$(id).value); setupSummary(); });
+});
 $('frOnly').addEventListener('change', () => { LS.set('frOnly', $('frOnly').checked); setupSummary(); });
 function renderPlayers(){
   $('playerList').innerHTML = players.map((p,i) => '<span class="chip">'+esc(p)+'<button data-i="'+i+'" aria-label="Retirer '+esc(p)+'">✕</button></span>').join('');
@@ -1560,7 +1564,7 @@ document.querySelectorAll('.tvbtn').forEach(b => b.addEventListener('click', tog
 document.addEventListener('fullscreenchange', tvLabel);
 if(!document.documentElement.requestFullscreen) document.querySelectorAll('.tvbtn').forEach(b => b.classList.add('hidden'));
 
-$('ansSec').value = LS.get('ansSec', 8); $('hintSec').value = LS.get('hintSec', 10);
+Object.keys(NUMS).forEach(id => { $(id).value = LS.get(id, $(id).defaultValue); });
 $('useDz').checked = LS.get('useDz', true);
 $('frOnly').checked = LS.get('frOnly', false);
 setupSummary();
