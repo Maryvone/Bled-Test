@@ -123,7 +123,7 @@ html.sk-noir{--panel:#1F2233}
 #tAlbum.film,#pAlbum.film{color:#fff;font-weight:700;font-size:1.05em;margin-top:6px}
 </style>
 <script>
-/* Style (buzzer ou confettis) et couleurs : mémorisés sur l'appareil */
+/* Mode de jeu (buzzer ou classique) et couleurs : mémorisés sur l'appareil */
 window.BT = {
   styles:{ buzzer:{key:'bt_buzz', pre:'bz-', def:'arc', cols:[['arc','Dégradé','#EE3F7A']]},
            confettis:{key:'bt_skin', pre:'sk-', def:'jaune', cols:[['jaune','Jaune','#FFD23D'],['rose','Rose','#FFB8D2'],['bleu','Bleu','#A9DCFF'],['menthe','Menthe','#B4EFD4'],['blanc','Blanc','#FFFFFF'],['noir','Noir','#1F2233']]} },
@@ -203,10 +203,10 @@ BT.apply();
     <label class="row" style="color:var(--ink);font-weight:600;margin-top:14px"><input type="checkbox" id="frOnly" style="min-height:auto;width:20px;height:20px"> Uniquement des chansons en français</label>
     <label class="row" style="color:var(--ink);font-weight:600;margin-top:10px"><input type="checkbox" id="useDz" checked style="min-height:auto;width:20px;height:20px"> Varier avec les playlists Deezer</label>
     <p class="muted">Ajoute des titres populaires des playlists Deezer du thème, en plus de la liste du jeu. Les morceaux déjà joués passent en dernier.</p>
-    <h3 class="sub" style="margin-top:20px">Style du jeu</h3>
+    <h3 class="sub" style="margin-top:20px">Mode de jeu</h3>
     <div class="styles" id="styles">
-      <button type="button" data-style="buzzer"><svg viewBox="0 0 72 48" aria-hidden="true"><rect x="16" y="24" width="40" height="22" rx="5" fill="#1769E0"/><rect x="20" y="31" width="32" height="11" rx="3" fill="#fff"/><path d="M20 25a16 21 0 0 1 32 0z" fill="#EB1C24"/><defs><linearGradient id="vg" x1="0" y1="10" x2="0" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC400"/><stop offset=".45" stop-color="#FF1F7A"/><stop offset="1" stop-color="#00B4D8"/></linearGradient></defs><g fill="url(#vg)"><path d="M2 40h8v5H2zM2 33h8v5H2zM2 26h8v5H2zM2 19h8v5H2zM62 26h8v5h-8zM62 40h8v5h-8zM62 33h8v5h-8z"/></g></svg>Buzzer</button>
-      <button type="button" data-style="confettis"><svg viewBox="0 0 72 48" aria-hidden="true"><circle cx="36" cy="25" r="15" fill="none" stroke="#D9346F" stroke-width="6"/><circle cx="8" cy="12" r="4" fill="#FFC21A"/><circle cx="62" cy="38" r="4" fill="#FFC21A"/><rect x="58" y="8" width="11" height="5" rx="2.5" fill="#D9346F" transform="rotate(-30 63 10)"/><path d="M4 36q4-6 8 0t8 0" fill="none" stroke="#2E3550" stroke-width="3" stroke-linecap="round"/></svg>Confettis</button>
+      <button type="button" data-style="buzzer"><svg viewBox="0 0 72 48" aria-hidden="true"><rect x="16" y="24" width="40" height="22" rx="5" fill="#1769E0"/><rect x="20" y="31" width="32" height="11" rx="3" fill="#fff"/><path d="M20 25a16 21 0 0 1 32 0z" fill="#EB1C24"/><defs><linearGradient id="vg" x1="0" y1="10" x2="0" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC400"/><stop offset=".45" stop-color="#FF1F7A"/><stop offset="1" stop-color="#00B4D8"/></linearGradient></defs><g fill="url(#vg)"><path d="M2 40h8v5H2zM2 33h8v5H2zM2 26h8v5H2zM2 19h8v5H2zM62 26h8v5h-8zM62 40h8v5h-8zM62 33h8v5h-8z"/></g></svg>Buzzer<small>On tape pour répondre, la musique s’arrête</small></button>
+      <button type="button" data-style="confettis"><svg viewBox="0 0 72 48" aria-hidden="true"><circle cx="36" cy="25" r="15" fill="none" stroke="#D9346F" stroke-width="6"/><circle cx="8" cy="12" r="4" fill="#FFC21A"/><circle cx="62" cy="38" r="4" fill="#FFC21A"/><rect x="58" y="8" width="11" height="5" rx="2.5" fill="#D9346F" transform="rotate(-30 63 10)"/><path d="M4 36q4-6 8 0t8 0" fill="none" stroke="#2E3550" stroke-width="3" stroke-linecap="round"/></svg>Classique<small>On écoute, puis on affiche la réponse</small></button>
     </div>
     <div id="colBox"><h3 class="sub" style="margin-top:20px">Couleur des blocs</h3>
     <div class="skins" id="skins"></div></div>
@@ -260,7 +260,7 @@ BT.apply();
         <div class="round" id="roundLbl"></div>
         <div class="hint" id="themeLbl"></div>
         <div id="hideBox">
-          <div id="eqWrap"><div id="eqBars" aria-hidden="true"></div><div id="eqNum"><b id="timer2">20</b><span>secondes</span></div></div>
+          <div id="eqWrap"><div id="eqBars" aria-hidden="true"></div></div>
           <div class="ring" id="gameDisc">
             <i class="halo"></i><i class="halo"></i><i class="halo"></i>
             <div class="eq l" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="eq r" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -273,7 +273,7 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bb"></span><span class="bp">BUZZ !</span><span class="bc"></span><span class="bd"></span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="bb"></span><span class="bp"><b id="timer2">20</b></span><span class="bc"></span><span class="bd"><em>BUZZ !</em></span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <img id="cover" alt="">
@@ -593,11 +593,41 @@ html.st-buzz{background:#0E0E11}
 .st-buzz #bzList button:nth-child(6n+1){background:linear-gradient(100deg,#FFD000,#FF8A00);color:#0E0E11}.st-buzz #bzList button:nth-child(6n+2){background:linear-gradient(100deg,#EB1560,#8A2BE2);color:#fff}.st-buzz #bzList button:nth-child(6n+3){background:linear-gradient(100deg,#0F6FE0,#5B3FE0);color:#fff}
 .st-buzz #bzList button:nth-child(6n+4){background:linear-gradient(100deg,#FF9A1F,#FF5C4D);color:#0E0E11}.st-buzz #bzList button:nth-child(6n+5){background:linear-gradient(100deg,#8A2BE2,#4A3FE0);color:#fff}.st-buzz #bzList button:nth-child(6n+6){background:linear-gradient(100deg,#00D0C8,#2BA6FF);color:#0E0E11}
 
+/* mode Buzzer : le décompte vit dans le buzzer, plus de bouton « ? » */
+.st-buzz #btnReveal{display:none}
+.styles small{font-weight:600;font-size:13px;line-height:1.3;color:var(--mute);opacity:.95}
+.st-buzz .ctrl{gap:10px!important}.st-buzz .ctrl .ibtn{flex:0 1 58px}
+#buzzer .bd{display:flex;align-items:center;justify-content:center;overflow:hidden}
+#buzzer .bd em{font:900 54px/1 var(--num);letter-spacing:3px;color:#fff;margin-top:34px;text-shadow:0 3px 0 rgba(120,0,15,.55)}
+#buzzer .bp{letter-spacing:0;overflow:hidden;font-size:84px;color:#1769E0;transition:background-color .2s,color .2s}
+#buzzer .bp b{display:block;line-height:1;font-weight:900}
+#buzzer.mid .bp{color:#8A2BE2}
+#buzzer.last .bp{background:#FFC400;color:#D5121C}
+#buzzer .bh{left:16px;right:16px;top:-10px;bottom:20px;border:5px solid #FF1F7A;border-radius:120px 120px 40px 40px;opacity:0}
+#buzzer .bh:nth-child(2){border-color:#1E8BFF}#buzzer .bh:nth-child(3){border-color:#FFC400}
+#buzzer .bn{position:absolute;width:38px;height:38px;opacity:0;--up:-54px}
+#buzzer .bn1{left:-8px;top:66px}#buzzer .bn2{right:-8px;top:60px}#buzzer .bn3{left:6px;top:24px}#buzzer .bn4{right:4px;top:18px}
+.st-buzz #buzzer{margin-top:34px}
+@media (prefers-reduced-motion:no-preference){
+  .st-buzz .snd #buzzer .bh{animation:bzhalo 2.4s ease-out infinite}
+  .st-buzz .snd #buzzer .bh:nth-child(2){animation-delay:.8s}.st-buzz .snd #buzzer .bh:nth-child(3){animation-delay:1.6s}
+  .st-buzz .snd #buzzer .bn{animation:fly 2.8s ease-out infinite}
+  .st-buzz .snd #buzzer .bn2{animation-delay:.7s}.st-buzz .snd #buzzer .bn3{animation-delay:1.4s}.st-buzz .snd #buzzer .bn4{animation-delay:2.1s}
+  .st-buzz .snd #buzzer .bd{animation:bzbeat 1s ease-in-out infinite;transform-origin:50% 100%}
+  .st-buzz .snd #buzzer.last .bd{animation-duration:.45s}
+  .st-buzz .snd #buzzer.last .bh{animation-duration:1.2s}
+  .st-buzz .snd #buzzer:active .bd{animation:none}
+}
+@keyframes bzhalo{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.2);opacity:0}}
+@keyframes bzbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.035,1.06)}}
+#bzActs:has(.ghost+.ghost) button{font-size:18px;padding:8px 6px}
+#bzActs:has(.ghost+.ghost){grid-template-columns:repeat(2,minmax(0,1fr))}
+
 /* petits écrans : le buzzer reste visible sans défiler */
 @media (orientation:portrait) and (max-height:760px){
   #buzzOv .ray{display:none}
   .st-buzz #eqWrap{margin-top:14px}.st-buzz #eqBars{height:100px}.st-buzz #eqBars i:not(.off){background-size:100% 100px}
-  .st-buzz #eqNum b{font-size:60px}.st-buzz #buzzer{zoom:.82;margin:10px auto 20px}
+  .st-buzz #eqNum b{font-size:60px}.st-buzz #buzzer{zoom:.9;margin:32px auto 20px}
 }
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
@@ -611,8 +641,6 @@ html.st-buzz{background:#0E0E11}
   .st-buzz body.ingame #eqWrap{grid-column:1/3;align-self:end;margin:6px 0 0;display:flex;align-items:flex-end;gap:18px}
   .st-buzz body.ingame #eqBars{flex:1;height:max(80px,34vh)}
   .st-buzz body.ingame #eqBars i:not(.off){background-size:100% max(80px,34vh)}
-  .st-buzz body.ingame #eqNum{margin:0;display:block;width:1.1em;font-size:clamp(56px,24vh,130px);text-align:right}
-  .st-buzz body.ingame #eqNum b{font-size:1em}.st-buzz body.ingame #eqNum span{display:none}
   .st-buzz body.ingame #clue{grid-column:1/3;margin:6px 0 0;min-height:1.2em;text-align:left}
   .st-buzz body.ingame #buzzer{grid-column:3;grid-row:1/-1;align-self:center;justify-self:center;margin:0;zoom:var(--bzz,.95)}
   .st-buzz body.ingame:not(.rev) .ctrl{margin-top:6px}
@@ -1604,7 +1632,9 @@ function drawTimer(){
   $('timer').textContent = Math.max(0, Math.ceil(remaining));
   $('gameDisc').classList.toggle('last', remaining > 0 && remaining <= 5);
   $('bar').style.width = Math.max(0, remaining / game.clip * 100) + '%';
-  $('timer2').textContent = $('timer').textContent;
+  const n2 = $('timer').textContent, t2 = $('timer2');
+  if(t2.textContent !== n2){ t2.textContent = n2; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t2.animate?.([{transform:'scale(1.4)'},{transform:'scale(1)'}], {duration:280, easing:'ease-out'}); }
+  $('buzzer').classList.toggle('mid', remaining > 5 && remaining <= 10); $('buzzer').classList.toggle('last', remaining <= 5);
   const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit));
   $('buzzer').disabled = !game.cur || !game.cur.started;
   $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
@@ -1637,7 +1667,8 @@ function buzz(){
   $('bzList').innerHTML = players.map((p,i) => '<button type="button" data-p="'+i+'"'+(left.includes(p) ? '' : ' disabled')+'><span>'+esc(p)+'</span><span aria-label="'+tot[p]+' points">'+tot[p]+'</span></button>').join('');
   $('bzActs').innerHTML = '';
   if(!players.length || !left.length) act('main', 'Voir la réponse', () => { closeBuzz(); reveal(); });
-  act('ghost', players.length ? 'Fausse alerte, on reprend' : 'On reprend', resumeBuzz);
+  act('ghost', players.length ? 'Fausse alerte' : 'On reprend', resumeBuzz);
+  if(players.length && left.length) act('ghost', 'Voir la réponse', () => { closeBuzz(); reveal(); });
   $('buzzOv').classList.add('on'); document.body.classList.add('bzopen');
   ($('bzList').querySelector('button:not(:disabled)') || $('bzActs').firstChild).focus({preventScroll:true});
 }
