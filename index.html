@@ -205,7 +205,7 @@ BT.apply();
     <p class="muted">Ajoute des titres populaires des playlists Deezer du thème, en plus de la liste du jeu. Les morceaux déjà joués passent en dernier.</p>
     <h3 class="sub" style="margin-top:20px">Mode de jeu</h3>
     <div class="styles" id="styles">
-      <button type="button" data-style="buzzer"><svg viewBox="0 0 72 48" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EB1560"/><stop offset="1" stop-color="#8A2BE2"/></linearGradient></defs><circle cx="36" cy="24" r="21" fill="none" stroke="#FFC400" stroke-width="4" stroke-dasharray="92 132" transform="rotate(-90 36 24)"/><circle cx="36" cy="26" r="13" fill="#8C0420"/><circle cx="36" cy="22" r="13" fill="#F0202E"/><path d="M8 14q-6 10 0 20M64 14q6 10 0 20" fill="none" stroke="#00B4D8" stroke-width="3.5" stroke-linecap="round"/></svg>Buzzer<small>On tape pour répondre, la musique s’arrête</small></button>
+      <button type="button" data-style="buzzer"><svg viewBox="0 0 72 48" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EB1560"/><stop offset="1" stop-color="#8A2BE2"/></linearGradient></defs><circle cx="36" cy="24" r="21" fill="none" stroke="#FFC400" stroke-width="4" stroke-dasharray="92 132" transform="rotate(-90 36 24)"/><circle cx="36" cy="27" r="12.500" fill="#4A1391"/><circle cx="36" cy="22.500" r="12.500" fill="url(#vg)"/><path d="M8 14q-6 10 0 20M64 14q6 10 0 20" fill="none" stroke="#00B4D8" stroke-width="3.5" stroke-linecap="round"/></svg>Buzzer<small>On tape pour répondre, la musique s’arrête</small></button>
       <button type="button" data-style="confettis"><svg viewBox="0 0 72 48" aria-hidden="true"><circle cx="36" cy="25" r="15" fill="none" stroke="#D9346F" stroke-width="6"/><circle cx="8" cy="12" r="4" fill="#FFC21A"/><circle cx="62" cy="38" r="4" fill="#FFC21A"/><rect x="58" y="8" width="11" height="5" rx="2.5" fill="#D9346F" transform="rotate(-30 63 10)"/><path d="M4 36q4-6 8 0t8 0" fill="none" stroke="#2E3550" stroke-width="3" stroke-linecap="round"/></svg>Classique<small>On écoute, puis on affiche la réponse</small></button>
     </div>
     <div id="voiceRow"><label class="row" style="color:var(--ink);font-weight:600;margin-top:16px;flex-wrap:nowrap"><input type="checkbox" id="voice" style="min-height:auto;width:20px;height:20px;flex:none"> Répondre à voix haute</label>
@@ -278,8 +278,8 @@ BT.apply();
             <div class="rin"><div class="timer" id="timer">20</div><span class="muted">secondes</span></div>
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
-          <div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="ring2"></span><span class="face"><b id="timer2">20</b><em>BUZZ !</em></span><svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 22V8.500a3.500 3.500 0 0 1 7 0V20l1-.2a3.300 3.300 0 0 1 4.300 1.500 3.300 3.300 0 0 1 5 1.400 3.200 3.200 0 0 1 5.200 2.600V33c0 6.500-4.500 11-11 11h-3c-4 0-7-1.800-9.200-5L9.500 28.600a3.300 3.300 0 0 1 5-4.200z" fill="#fff" stroke="#0E0E11" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 20v7M29.400 21.500V28M34.500 23v5.500" stroke="#0E0E11" stroke-width="2" stroke-linecap="round"/></svg><span class="tip">Tape dès que tu as trouvé !</span></button>
+          <div id="found" aria-live="polite" hidden></div><div id="clue" aria-live="polite"></div>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="face"><b id="timer2">20</b><em>BUZZ</em></span><span class="tip" id="buzzTip">Tape dès que tu as trouvé !</span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
@@ -289,6 +289,7 @@ BT.apply();
           <button type="button" class="heart" id="heartPrev"></button><img id="pCover" alt="">
           <div><div class="t" id="pTitle"></div><div class="a" id="pArtist"></div><div class="muted" id="pAlbum"></div></div>
         </div>
+        <div id="claim" hidden></div>
         <div class="row ctrl" style="justify-content:center">
           <button id="btnPrev" class="ibtn" aria-label="Revoir la chanson précédente" title="Revoir la chanson précédente" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14L8 12z" fill="currentColor"/><path d="M5 5v14"/></svg></button>
           <button id="btnReplay" class="ibtn" aria-label="Rejouer" title="Rejouer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
@@ -691,24 +692,26 @@ html.st-buzz{background:#0E0E11}
 .ingame .wrap{padding-bottom:110px}
 @media (orientation:portrait){.ingame .reveal img{width:min(50vw,230px);height:min(50vw,230px)}.ingame .reveal{gap:12px;padding:16px}}
 
-/* buzzer : un vrai bouton rouge à enfoncer */
-.st-buzz #buzzer{margin:30px auto 72px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#buzzer .face{inset:14px 24px 38px;--h:18px;background:radial-gradient(ellipse 120% 100% at 50% 0,#FF6A5C,#F0202E 48%,#D1052B 100%);box-shadow:0 var(--h) 0 #8C0420,0 calc(var(--h) + 8px) 16px rgba(0,0,0,.7),inset 0 -5px 10px rgba(110,0,25,.45),inset 0 4px 0 rgba(255,255,255,.4)}
-#buzzer .face::before{content:"";position:absolute;left:22%;right:22%;top:6%;height:17%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.04))}
-#buzzer .face b{font-size:70px;line-height:.9;margin-top:12px}
-#buzzer .face em{font-size:60px;line-height:.95;letter-spacing:2px;margin-top:0;text-shadow:0 3px 0 rgba(110,0,25,.55)}
-#buzzer.last .face{background:radial-gradient(ellipse 120% 100% at 50% 0,#FFD84A,#FF8A1F 45%,#F0202E 100%);box-shadow:0 var(--h) 0 #9A2A05,0 calc(var(--h) + 8px) 16px rgba(0,0,0,.7),inset 0 4px 0 rgba(255,255,255,.5)}
-#buzzer:active .face,#buzzer.last:active .face{transform:translateY(15px);box-shadow:0 3px 0 #8C0420,inset 0 4px 0 rgba(255,255,255,.3)}
-#buzzer .hand{position:absolute;right:6px;bottom:-14px;width:84px;height:84px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
-#buzzer .tip{left:-60px;right:-60px;top:calc(100% + 22px);font:700 20px/1.15 'Baloo 2',sans-serif;color:#fff;text-align:center;pointer-events:none}
+/* buzzer « bloc » : bouton épais, anneau de blocs */
+.st-buzz #buzzer{margin:30px auto 66px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#buzzer .ring3{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#buzzer .ring3 path{fill:var(--c);transition:fill .3s}#buzzer .ring3 path.off{fill:#26262D}
+#buzzer .face{inset:27px 34px 41px;background:linear-gradient(135deg,#FF1F6E,#8A2BE2);box-shadow:0 15px 0 #4A1391}
+#buzzer .face b{font-size:52px;line-height:.95}
+#buzzer .face em{font-size:76px;line-height:.86;letter-spacing:1px;margin:0}
+#buzzer.last .face{background:linear-gradient(135deg,#FFB000,#F0202E);box-shadow:0 15px 0 #8C0A1E}
+#buzzer:active .face{transform:translateY(12px);box-shadow:0 3px 0 #4A1391}
+#buzzer.last:active .face{transform:translateY(12px);box-shadow:0 3px 0 #8C0A1E}
+#buzzer .tip{left:-60px;right:-60px;top:calc(100% + 18px);font:700 20px/1.15 'Baloo 2',sans-serif;color:#fff;text-align:center;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
-  .st-buzz .snd #buzzer:not(:active) .face{animation:bzpress 1.6s ease-in-out infinite}
+  .st-buzz .snd #buzzer:not(:active) .face{animation:bzpress 1.8s ease-in-out infinite}
   .st-buzz .snd #buzzer.last:not(:active) .face{animation-duration:.7s}
-  .st-buzz .snd #buzzer .hand{animation:bztap 1.6s ease-in-out infinite}
-  .st-buzz .snd #buzzer.last .hand{animation-duration:.7s}
 }
-@keyframes bzpress{0%,45%,100%{transform:translateY(0)}62%{transform:translateY(9px)}}
-@keyframes bztap{0%,100%{transform:translate(14px,16px) rotate(6deg)}45%{transform:translate(6px,8px)}62%{transform:translate(-8px,-4px) scale(.93)}}
+@keyframes bzpress{0%,50%,100%{transform:translateY(0)}64%{transform:translateY(7px)}}
+
+/* ce qui est déjà trouvé */
+#found:not([hidden]){justify-self:center;width:fit-content;max-width:100%;margin:14px auto 0;padding:6px 16px;border-radius:99px;background:#12A150;color:#fff;font:700 19px/1.25 'Baloo 2',sans-serif;overflow-wrap:anywhere;text-align:center;position:relative;z-index:1}
+.st-buzz #found:not([hidden]) ~ #clue:empty{min-height:14px;margin:0}
 
 /* titres et indice allégés */
 #clue u{text-decoration:none}
@@ -720,7 +723,8 @@ html.st-buzz{background:#0E0E11}
 .st-buzz .reveal .muted{font-size:clamp(15px,4.2vw,20px);margin-top:4px}
 #bzActs.ko{grid-template-columns:repeat(2,minmax(0,1fr))}
 #bzActs.ko button{font-size:18px;padding:8px 6px}
-#bzActs.ko .main:first-child:not(:has(+ .main)),#bzActs.ko button:last-child{grid-column:1/-1}
+#bzActs.ko .main:not(.half){grid-column:1/-1}
+#bzActs.ko .half:first-child ~ .ghost:last-child:nth-child(5){grid-column:1/-1}
 
 /* indice : titre, interprète ou film */
 #clue .ck{display:block;font:700 14px/1.2 Nunito,sans-serif;letter-spacing:0;opacity:.8}
@@ -731,6 +735,16 @@ html.st-buzz{background:#0E0E11}
 .st-buzz #clue .m{display:block;min-width:0}
 .reveal .year{font-weight:800}.st-buzz .reveal .muted.year{color:#FFC400;font-size:clamp(19px,5.4vw,26px)}
 .reveal:not(.st-buzz *) .year{color:#fff}
+
+/* « avait bon ? » sous la réponse */
+#claim:not([hidden]){margin:0 0 16px;padding:14px;border-radius:20px;background:var(--cfield,#fff);text-align:center}
+#claim p{margin:0 0 12px;font:600 17px/1.3 'Baloo 2',sans-serif;overflow-wrap:anywhere}#claim p b{display:block;font-size:22px}
+#claim div{display:flex;gap:10px}#claim button{flex:1;min-height:54px;padding:6px 8px;font:700 17px/1.1 'Baloo 2',sans-serif;border-radius:16px}
+#claim button[data-n="0"]{flex:.6;background:transparent;border:2px solid currentColor;color:inherit}
+
+.st-buzz #buzzer:has(.tip:empty){margin-bottom:40px}
+.st-buzz #eqWrap:has(~ #found:not([hidden])){--eqh:104px}
+.st-buzz body.ingame:not(.rev) .prow.bz>span:first-child::after{display:none}
 
 /* petits écrans : le buzzer reste visible sans défiler */
 @media (orientation:portrait) and (max-height:760px){
@@ -795,6 +809,7 @@ html.st-buzz{background:#0E0E11}
   .st-buzz body.ingame:not(.rev) #scoringCard #navRow{margin:0 0 0 auto!important}
   body.ingame:has(.reveal:not(.hidden)) #scoringCard #navRow{position:fixed;left:auto;right:24px;bottom:12px;margin:0!important}
   .st-buzz body.ingame #buzzer{margin:-34px 0 0;zoom:.92}
+  .st-buzz body.ingame #buzzer:has(.tip:empty){margin:0}
   .st-buzz body.ingame #clue:not(:empty){font-size:clamp(25px,10vh,56px)}
   .st-buzz body.ingame .reveal .t{font-size:clamp(24px,8.6vh,50px)}
   .st-buzz body.ingame .reveal .t.long{font-size:clamp(20px,6.6vh,38px)}
@@ -805,6 +820,12 @@ html.st-buzz{background:#0E0E11}
   .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(56px,22vh)}
   #bzActs.ko{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   #buzzOv .stop.nm{font-size:clamp(34px,16vh,90px)}
+  body.ingame #claim:not([hidden]){margin:0;padding:8px 12px}
+  body.ingame #claim p{font-size:15px;margin-bottom:6px}#claim p b{display:inline;font-size:18px}
+  body.ingame #claim button{min-height:44px;font-size:16px}
+  body.ingame .stage:has(#claim:not([hidden])) .ctrl{display:none}
+  .st-buzz body.ingame #found:not([hidden]){grid-column:1/3;margin:6px auto 0;padding:2px 14px;font-size:16px}
+  .st-buzz body.ingame:has(#found:not([hidden])) #eqWrap{--eqh:max(44px,16vh)!important}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
@@ -1751,7 +1772,7 @@ function startNext(){
 const PEEK_OFF = ['btnReveal','btnBan','btnSkip','btnSkip2'];
 function openPeek(){
   if(!game || !game.cur || !game.prev || peek) return;
-  peek = {wasPlaying: !audio.paused, id:null};
+  closeClaim(); peek = {wasPlaying: !audio.paused, id:null};
   audio.pause();
   fillAnswer('p', game.prev.track);
   $('roundLbl').textContent = 'Chanson précédente';
@@ -1795,7 +1816,7 @@ function drawTimer(){
   const n2 = $('timer').textContent, t2 = $('timer2');
   if(t2.textContent !== n2){ t2.textContent = n2; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t2.animate?.([{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(.93)', offset:.6},{transform:'none'}], {duration:380, easing:'ease-out'}); }
   $('buzzer').style.setProperty('--pc', Math.max(0, remaining / game.clip * 100).toFixed(1)); $('buzzer').classList.toggle('mid', remaining > 5 && remaining <= 10); $('buzzer').classList.toggle('last', remaining <= 5);
-  const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit));
+  const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit)); $('buzzer').querySelectorAll('.ring3 path').forEach((b, i) => b.classList.toggle('off', i >= lit));
   $('buzzer').disabled = !game.cur || !game.cur.started;
   $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
 }
@@ -1810,14 +1831,20 @@ function showSide(){
 }
 /* ---------- Style Buzzer ---------- */
 $('eqBars').innerHTML = [4,7,5,9,6,8,4,7,10,6,8,5,9,7,4,8,6,9,5,7].map(h => '<i style="height:' + h * 10 + '%"></i>').join('');
+// anneau de 20 blocs, dans les couleurs de l'égaliseur
+{ const P = (r, a) => (125 + r * Math.cos(a)).toFixed(1) + ' ' + (125 + r * Math.sin(a)).toFixed(1), S = [[255,196,0],[255,122,47],[255,31,122],[160,43,224],[47,123,255],[0,194,224]];
+  const col = f => { const x = f * (S.length - 1), i = Math.min(S.length - 2, Math.floor(x)); return 'rgb(' + S[i].map((v, j) => Math.round(v + (S[i+1][j] - v) * (x - i))) + ')'; };
+  $('buzzer').querySelector('.ring3').innerHTML = Array.from({length:20}, (_, i) => { const a = -Math.PI/2 + i * Math.PI/10 + .035, b = a + Math.PI/10 - .07; return '<path style="--c:' + col(i / 19) + '" d="M' + P(125, a) + ' A125 125 0 0 1 ' + P(125, b) + ' L' + P(107, b) + ' A107 107 0 0 0 ' + P(107, a) + 'z"/>'; }).join(''); }
 // fond « musique » pendant l'écoute, fond « réponse » ensuite
 function ground(){ document.body.classList.toggle('rev', !!peek || !!(game && game.cur && game.cur.revealed)); BT.bar(); }
 document.querySelector('#buzzOv .ray').innerHTML = $('eqHero').innerHTML;
 function closeBuzz(){ stopVoice(); $('buzzOv').classList.remove('on'); document.body.classList.remove('bzopen'); }
 function act(cls, label, fn){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('click', fn); $('bzActs').appendChild(b); return b; }
-function choices(p){   // pendant que le joueur répond
-  const cur = game.cur; $('bzActs').classList.remove('ko');
-  act('main', 'Voir la réponse', () => { if(p) cur.buzz = p; closeBuzz(); reveal(); renderScoring(); });
+function choices(p, heard, again){   // pendant que le joueur répond, ou si la voix n'a pas été comprise
+  const cur = game.cur, two = partsLeft(cur).length > 1; $('bzActs').classList.add('ko');
+  if(two){ act('main half', 'Vérifier le titre', () => checkPart('t', p)); act('main half', 'Vérifier l’interprète', () => checkPart('a', p)); act('ghost', 'Tout voir', () => showAnswer(p, heard)); }
+  else act('main', 'Voir la réponse', () => showAnswer(p, heard));
+  if(again) act('ghost', 'Redire', () => { $('bzActs').innerHTML = ''; choices(p); listen(p); });
   if(p) act('ghost', 'Raté, on reprend', () => { cur.out.push(p); resumeBuzz(); }); else act('ghost', 'On reprend', resumeBuzz);
 }
 function resumeBuzz(){ closeBuzz(); audio.play().catch(()=>{}); $('buzzer').focus({preventScroll:true}); }
@@ -1831,12 +1858,47 @@ function buzz(){
   $('bzList').className = players.length > 4 ? 'many' : '';
   $('bzList').innerHTML = players.map((p,i) => '<button type="button" data-p="'+i+'"'+(left.includes(p) ? '' : ' disabled')+'><span>'+esc(p)+'</span><span aria-label="'+tot[p]+' points">'+tot[p]+'</span></button>').join('');
   $('bzActs').innerHTML = '';
-  if(!players.length || !left.length) act('main', 'Voir la réponse', () => { closeBuzz(); reveal(); });
-  act('ghost', players.length ? 'Fausse alerte' : 'On reprend', resumeBuzz);
+  if(!players.length) choices(null); else if(!left.length) act('main', 'Voir la réponse', () => { closeBuzz(); reveal(); });
+  if(players.length) act('ghost', 'Fausse alerte', resumeBuzz);
   if(players.length && left.length) act('ghost', 'Voir la réponse', () => { closeBuzz(); reveal(); });
   stopVoice(); $('buzzOv').classList.add('on'); document.body.classList.add('bzopen');
   if(!players.length && voiceOn()) listen(null);
   ($('bzList').querySelector('button:not(:disabled)') || $('bzActs').firstChild).focus({preventScroll:true});
+}
+/* Titre et interprète se gagnent séparément : l'un trouvé, la musique repart pour l'autre */
+const partsLeft = cur => filmOf(cur.track) ? ['f'] : ['t', 'a'].filter(k => !(cur.found || {})[k]);
+const PART = {t:['🎵', 'le titre'], a:['🎤', 'l’interprète']};
+const partText = (k, t) => k === 'a' ? t.artists : t.name;
+const tapTip = () => game && game.idx > 0 ? '' : 'Tape dès que tu as trouvé !';   // consigne au premier tour seulement
+function drawFound(){
+  const cur = game && game.cur, f = cur && cur.found || {}, k = ['t', 'a'].find(x => f[x]);
+  $('found').hidden = !k; $('found').textContent = k ? PART[k][0] + ' ' + partText(k, cur.track) : '';
+  $('buzzTip').textContent = k ? 'Il reste ' + PART[k === 't' ? 'a' : 't'][1] + ' !' : tapTip();
+}
+function gotPart(k, p, ok){
+  const cur = game.cur; cur.found = cur.found || {}; cur.found[k] = true;
+  if(p){ cur.buzz = p; if(ok) cur.pts[p] = Math.min(2, (cur.pts[p] || 0) + 1); }
+  renderScoring(); renderBoard();
+  if(!partsLeft(cur).length){ closeBuzz(); reveal(); renderScoring(); return; }
+  cur.track.hintKind = partsLeft(cur)[0]; $('clue').innerHTML = ''; cur.out = [];
+  remaining = Math.min(game.clip, Math.max(remaining, 8)); drawTimer(); drawFound(); resumeBuzz();   // encore un peu de temps
+}
+function checkPart(k, p){   // montre seulement le titre, ou seulement l'interprète
+  stopVoice(); const t = game.cur.track;
+  $('bzStop').textContent = partText(k, t); $('bzStop').classList.add('nm'); $('bzQ').textContent = p ? p + ' avait bon ?' : 'C’était ça ?';
+  $('bzActs').innerHTML = ''; $('bzActs').classList.remove('ko');
+  act('main', p ? 'Oui +1' : 'Oui', () => gotPart(k, p, true)).focus({preventScroll:true});
+  act('ghost', 'Non', () => gotPart(k, p, false));
+}
+/* On voit la réponse, puis on dit si le joueur avait bon */
+function closeClaim(){ if($('claim').hidden) return; $('claim').hidden = true; $('claim').innerHTML = ''; held = false; if(nextId) nextLeft = game.ans; drawNext(); }
+function showAnswer(p, heard){
+  const cur = game.cur; if(p) cur.buzz = p;
+  closeBuzz(); reveal(); renderScoring(); if(!p) return;
+  const film = partsLeft(cur).length < 2, c = $('claim'), base = cur.pts[p] || 0;
+  c.innerHTML = '<p>' + (heard ? 'J’ai entendu « ' + esc(heard) + ' ». ' : '') + '<b>' + esc(p) + ' avait bon ?</b></p><div>' + (film ? '<button type="button" data-n="1" class="btn-hot">Oui +1</button>' : '<button type="button" data-n="1" class="btn-hot">Un des deux +1</button><button type="button" data-n="2" class="btn-hot">Les deux +2</button>') + '<button type="button" data-n="0">Non</button></div>';
+  c.hidden = false; held = true;   // on attend la réponse avant d'enchaîner
+  c.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { if(game && game.cur === cur) cur.pts[p] = Math.min(2, base + +b.dataset.n); closeClaim(); renderScoring(); renderBoard(); }));
 }
 /* ---------- Réponse à voix haute (reconnaissance vocale du navigateur) ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1875,37 +1937,34 @@ function judge(list, t){
   const base = String(t.name).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s[-–]\s.*$/, '').trim() || t.name;
   if(film) return any(film) || film.split(/\s*[:–]\s+/).some(x => flat(x).length > 4 && any(x)) ? {pts:1, what:'le film'} : {pts:0};
   const ti = any(base), ar = String(t.artists || '').split(/\s*(?:,|·|&|\bfeat\.?|\bft\.?)\s*/i).some(x => x && any(x)) || any(t.artists);
-  return {pts:(ti ? 1 : 0) + (ar ? 1 : 0), what:ti && ar ? 'le titre et l’interprète' : ti ? 'le titre' : 'l’interprète'};
+  const left = partsLeft(game.cur), got = [ti && 't', ar && 'a'].filter(k => k && left.includes(k));
+  return {pts:got.length, got, what:got.length > 1 ? 'le titre et l’interprète' : got[0] ? PART[got[0]][1] : ''};
 }
 function listen(p){
   stopVoice(); const cur = game.cur, t = cur.track, r = rec = new SR(); let heard = [], over = false;
   r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 10; r.continuous = false;
-  $('bzVoice').className = 'on live'; $('bzHeard').textContent = filmOf(t) ? 'Dis le nom du film' : 'Dis le titre et l’interprète';
+  $('bzVoice').className = 'on live'; $('bzHeard').textContent = filmOf(t) ? 'Dis le nom du film' : partsLeft(cur).length > 1 ? 'Dis le titre, l’interprète ou les deux' : 'Dis ' + PART[partsLeft(cur)[0]][1];
   $('bzActs').classList.remove('ko');
   const end = msg => {   // fin d'écoute : on juge, sinon on laisse réessayer
     if(over || rec !== r) return; over = true;
     const j = judge(heard, t);
     if(j.pts){
       rec = null; try{ r.abort(); }catch(e){}
-      if(p){ cur.pts[p] = j.pts; cur.buzz = p; }
-      $('bzVoice').className = 'on ok'; $('bzQ').textContent = 'Bravo !' + (p ? ' +' + j.pts : ''); $('bzHeard').textContent = 'Tu as trouvé ' + j.what; $('bzActs').innerHTML = '';
-      setTimeout(() => { if(game && game.cur === cur && !cur.revealed){ closeBuzz(); reveal(); renderScoring(); renderBoard(); } }, 1500);
+      const more = j.got && j.pts < partsLeft(cur).length;
+      if(p && !more){ cur.pts[p] = Math.min(2, (cur.pts[p] || 0) + j.pts); cur.buzz = p; }
+      $('bzVoice').className = 'on ok'; $('bzQ').textContent = 'Bravo !' + (p ? ' +' + j.pts : ''); $('bzHeard').textContent = more ? 'C’est bien ' + partText(j.got[0], t) + '. Il reste ' + PART[j.got[0] === 't' ? 'a' : 't'][1] + ' !' : 'Tu as trouvé ' + j.what; $('bzActs').innerHTML = '';
+      setTimeout(() => { if(game && game.cur === cur && !cur.revealed){ if(more) return gotPart(j.got[0], p, true); closeBuzz(); reveal(); renderScoring(); renderBoard(); } }, more ? 2200 : 1500);
       return;
     }
     rec = null; $('bzVoice').className = 'on ko'; $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
-    const good = n => { if(p){ cur.pts[p] = n; cur.buzz = p; } closeBuzz(); reveal(); renderScoring(); renderBoard(); };
     $('bzActs').innerHTML = '';
-    if(p){ act('main', 'C’était bon ! +1', () => good(1)); if(!filmOf(t)) act('main', 'Titre et interprète +2', () => good(2)); }
-    act('ghost', 'Redire', () => { $('bzActs').innerHTML = ''; choices(p); listen(p); });
-    if(p) act('ghost', 'Raté, on reprend', () => { cur.out.push(p); resumeBuzz(); }); else act('ghost', 'On reprend', resumeBuzz);
-    act('ghost', 'Voir la réponse', () => { if(p) cur.buzz = p; closeBuzz(); reveal(); renderScoring(); });
-    $('bzActs').classList.add('ko');
+    choices(p, heard[0], true);
   };
   r.onresult = e => {
     if(rec !== r) return;
     let live = '', alts = []; for(const x of e.results){ live += x[0].transcript + ' '; for(const a of x) alts.push(a.transcript); }
     heard = [live.trim(), ...alts]; $('bzHeard').textContent = '« ' + live.trim() + ' »';
-    if(judge(heard, t).pts === (filmOf(t) ? 1 : 2) || e.results[e.results.length - 1].isFinal) end();
+    if(judge(heard, t).pts === partsLeft(cur).length || e.results[e.results.length - 1].isFinal) end();
   };
   r.onerror = e => { if(e.error !== 'aborted') end(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Micro bloqué : autorise-le dans les réglages du navigateur' : e.error === 'network' ? 'Pas de connexion pour reconnaître la voix' : ''); };
   r.onend = () => end();
@@ -1928,7 +1987,7 @@ $('bzList').addEventListener('click', e => {
   if(voiceOn()) listen(p);
 });
 function startRound(){
-  error(''); closeBuzz(); $('clue').innerHTML = ''; closePeek(false); stopNext(); clearInterval(timerId); audio.pause();
+  error(''); closeBuzz(); closeClaim(); $('found').hidden = true; $('buzzTip').textContent = tapTip(); $('clue').innerHTML = ''; closePeek(false); stopNext(); clearInterval(timerId); audio.pause();
   remaining = game.clip; drawTimer();
   const t = current();
   game.cur = {track:t, pts:Object.fromEntries(players.map(p => [p, 0]))};
@@ -2021,6 +2080,7 @@ function renderScoring(){
 $('scoring').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]'); if(!b) return;
   const p = players[+b.dataset.i], v = +b.dataset.v;
+  if(!peek) closeClaim();
   const r = scored(); r.pts[p] = r.pts[p] === v ? 0 : v;
   if(peek) armPeek(); else if(nextId) nextLeft = game.ans;   // laisse le temps de noter
   renderScoring(); renderBoard();
