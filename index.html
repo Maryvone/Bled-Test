@@ -205,9 +205,11 @@ BT.apply();
     <p class="muted">Ajoute des titres populaires des playlists Deezer du thème, en plus de la liste du jeu. Les morceaux déjà joués passent en dernier.</p>
     <h3 class="sub" style="margin-top:20px">Mode de jeu</h3>
     <div class="styles" id="styles">
-      <button type="button" data-style="buzzer"><svg viewBox="0 0 72 48" aria-hidden="true"><rect x="16" y="24" width="40" height="22" rx="5" fill="#1769E0"/><rect x="20" y="31" width="32" height="11" rx="3" fill="#fff"/><path d="M20 25a16 21 0 0 1 32 0z" fill="#EB1C24"/><defs><linearGradient id="vg" x1="0" y1="10" x2="0" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFC400"/><stop offset=".45" stop-color="#FF1F7A"/><stop offset="1" stop-color="#00B4D8"/></linearGradient></defs><g fill="url(#vg)"><path d="M2 40h8v5H2zM2 33h8v5H2zM2 26h8v5H2zM2 19h8v5H2zM62 26h8v5h-8zM62 40h8v5h-8zM62 33h8v5h-8z"/></g></svg>Buzzer<small>On tape pour répondre, la musique s’arrête</small></button>
+      <button type="button" data-style="buzzer"><svg viewBox="0 0 72 48" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EB1560"/><stop offset="1" stop-color="#8A2BE2"/></linearGradient></defs><circle cx="36" cy="24" r="21" fill="none" stroke="#FFC400" stroke-width="4" stroke-dasharray="92 132" transform="rotate(-90 36 24)"/><circle cx="36" cy="24" r="14" fill="url(#vg)"/><path d="M8 14q-6 10 0 20M64 14q6 10 0 20" fill="none" stroke="#00B4D8" stroke-width="3.5" stroke-linecap="round"/></svg>Buzzer<small>On tape pour répondre, la musique s’arrête</small></button>
       <button type="button" data-style="confettis"><svg viewBox="0 0 72 48" aria-hidden="true"><circle cx="36" cy="25" r="15" fill="none" stroke="#D9346F" stroke-width="6"/><circle cx="8" cy="12" r="4" fill="#FFC21A"/><circle cx="62" cy="38" r="4" fill="#FFC21A"/><rect x="58" y="8" width="11" height="5" rx="2.5" fill="#D9346F" transform="rotate(-30 63 10)"/><path d="M4 36q4-6 8 0t8 0" fill="none" stroke="#2E3550" stroke-width="3" stroke-linecap="round"/></svg>Classique<small>On écoute, puis on affiche la réponse</small></button>
     </div>
+    <div id="voiceRow"><label class="row" style="color:var(--ink);font-weight:600;margin-top:16px;flex-wrap:nowrap"><input type="checkbox" id="voice" style="min-height:auto;width:20px;height:20px;flex:none"> Répondre à voix haute</label>
+    <p class="muted" id="voiceNote">Après le buzz, le téléphone écoute la réponse et compte les points. Vous pouvez toujours les corriger avec les boutons +1 et +2.</p></div>
     <div id="colBox"><h3 class="sub" style="margin-top:20px">Couleur des blocs</h3>
     <div class="skins" id="skins"></div></div>
   </details>
@@ -219,7 +221,11 @@ BT.apply();
   <div class="row" style="justify-content:flex-end">
     <button class="btn-hot btn-big" id="btnStart">Lancer la partie</button>
   </div>
-  <details class="card fold" id="statsCard" style="margin-top:16px">
+  <details class="card fold" id="wishCard" style="margin-top:16px">
+    <summary><span class="sumtitle">Coups de cœur</span><span class="muted" id="wishSum"></span></summary>
+    <div id="wishList" style="margin-top:16px"></div>
+  </details>
+  <details class="card fold" id="statsCard">
     <summary><span class="sumtitle">Statistiques</span><span class="muted" id="statsSum"></span></summary>
     <div id="stats" style="margin-top:16px"></div>
   </details>
@@ -273,14 +279,14 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="bb"></span><span class="bp"><b id="timer2">20</b></span><span class="bc"></span><span class="bd"><em>BUZZ !</em></span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="ring2"></span><span class="face"><b id="timer2">20</b><em>BUZZ !</em></span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
-          <img id="cover" alt="">
+          <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
           <div><div class="t" id="tTitle"></div><div class="a" id="tArtist"></div><div class="muted" id="tAlbum"></div></div>
         </div>
         <div id="prevBox" class="reveal hidden">
-          <img id="pCover" alt="">
+          <button type="button" class="heart" id="heartPrev"></button><img id="pCover" alt="">
           <div><div class="t" id="pTitle"></div><div class="a" id="pArtist"></div><div class="muted" id="pAlbum"></div></div>
         </div>
         <div class="row ctrl" style="justify-content:center">
@@ -294,9 +300,9 @@ BT.apply();
         <div id="scoringCard" style="text-align:left;margin-top:22px">
           <p class="muted" style="margin:0 0 4px">+1 titre ou interprète · +2 les deux · toucher à nouveau pour annuler</p>
           <div id="scoring"></div>
-          <div class="row" style="justify-content:flex-end;margin-top:14px">
-            <button id="btnSkip2" class="wide-only">Passer</button>
-            <button id="btnEnd2" class="wide-only">Terminer</button>
+          <div class="row" id="navRow">
+            <button id="btnSkip2">Passer</button>
+            <button id="btnEnd2">Terminer</button>
             <button class="btn-hot btn-big" id="btnNext">Suivant</button>
           </div>
         </div>
@@ -305,7 +311,7 @@ BT.apply();
     <div class="card">
       <h2>Classement</h2>
       <div id="board"></div>
-      <div class="row" style="margin-top:16px">
+      <div class="row" hidden style="display:none">
         <button id="btnSkip">Passer ce morceau</button>
         <button id="btnEnd">Terminer</button>
       </div>
@@ -474,19 +480,13 @@ html.bz-arc{--g:#1B1B20;--s:#E6155F;--strong:#FFC400;--bztxt:#0E0E11;--off:#2626
 .st-buzz .rev #themeLbl{background:var(--ac)!important;color:#2E3550!important}
 .st-buzz .tp,.st-buzz .ring{display:none}
 .st-buzz #eqWrap{display:block;margin-top:22px}
-#eqBars{display:flex;align-items:flex-end;gap:2px;height:160px}
-#eqBars i{flex:1;background:var(--eq) bottom/100% 160px no-repeat;-webkit-mask:repeating-linear-gradient(to top,#000 0 12px,transparent 12px 14px);mask:repeating-linear-gradient(to top,#000 0 12px,transparent 12px 14px)}
+#eqBars{display:flex;align-items:flex-end;gap:2px;height:var(--eqh,160px)}
+#eqBars i{flex:1;background:var(--eq) bottom/100% var(--eqh,160px) no-repeat;-webkit-mask:repeating-linear-gradient(to top,#000 0 12px,transparent 12px 14px);mask:repeating-linear-gradient(to top,#000 0 12px,transparent 12px 14px)}
 #eqBars i.off{background:var(--off)}
 #eqNum{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-weight:700;font-size:17px}
 #eqNum b{font-family:var(--num);font-weight:900;font-size:80px;line-height:.85;color:var(--strong)}
 .st-buzz #clue{margin:10px 0 0;text-align:center}
 .st-buzz #buzzer{position:relative;display:block;width:270px;height:280px;margin:18px auto 30px;padding:0;border:0;background:none;border-radius:26px}
-#buzzer span{position:absolute;display:block}
-#buzzer .bb{inset:auto 0 0;height:148px;border-radius:26px;background:var(--body);box-shadow:0 8px 0 var(--edge)}
-#buzzer .bp{left:18px;right:18px;bottom:18px;height:90px;border-radius:14px;background:#fff;color:var(--bztxt,#D9346F);display:flex;align-items:center;justify-content:center;font:900 68px/1 var(--num);letter-spacing:5px}
-#buzzer .bc{left:14px;right:14px;top:118px;height:40px;border-radius:50%;background:var(--collar)}
-#buzzer .bd{left:26px;right:26px;top:0;height:146px;border-radius:109px/120px 120px 28px 28px;background:radial-gradient(ellipse 56px 24px at 34% 24%,rgba(255,255,255,.72) 0 40%,transparent 42%),linear-gradient(to bottom,var(--d1),var(--d2) 55%,var(--d3));transition:transform .08s}
-#buzzer:active .bd{transform:translateY(16px) scaleY(.88)}
 #buzzer:disabled{background:none!important;opacity:.55}
 .st-buzz .ctrl .ibtn{background:#fff;border-color:#fff;color:#2E3550;border-radius:14px;min-height:54px}
 .st-buzz .ctrl .reveal-btn{background:#2E3550;border-color:#2E3550;color:#fff;box-shadow:none}
@@ -578,7 +578,7 @@ html.st-buzz{background:#0E0E11}
 .st-buzz .seg button.on,.st-buzz .rev .seg button.on{background:var(--mix);color:#fff}
 .st-buzz .game>.card{background:var(--g);color:#fff;--ink:#fff;--mute:#C4C4CC;--field:#2B2B32;--line:#3A3A43;--strong:#FFC400;color-scheme:dark}
 .st-buzz .reveal{background:var(--g);color:#fff}
-.st-buzz .reveal .t,.st-buzz #vEnd h2{width:fit-content;max-width:100%;margin-inline:auto;padding-bottom:.12em;background:var(--txt);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.st-buzz .reveal .t,.st-buzz #vEnd h2{color:#fff;text-shadow:none}
 .st-buzz .reveal .a{color:#fff}
 .st-buzz .reveal .muted,.st-buzz #tAlbum.film,.st-buzz #pAlbum.film{color:#C4C4CC}
 .st-buzz #vEnd{--ink:#fff;--mute:#C4C4CC;--line:#3A3A43;--strong:#FFC400;color:#fff}
@@ -597,37 +597,105 @@ html.st-buzz{background:#0E0E11}
 .st-buzz #btnReveal{display:none}
 .styles small{font-weight:600;font-size:13px;line-height:1.3;color:var(--mute);opacity:.95}
 .st-buzz .ctrl{gap:10px!important}.st-buzz .ctrl .ibtn{flex:0 1 58px}
-#buzzer .bd{display:flex;align-items:center;justify-content:center;overflow:hidden}
-#buzzer .bd em{font:900 54px/1 var(--num);letter-spacing:3px;color:#fff;margin-top:34px;text-shadow:0 3px 0 rgba(120,0,15,.55)}
-#buzzer .bp{letter-spacing:0;overflow:hidden;font-size:84px;color:#1769E0;transition:background-color .2s,color .2s}
-#buzzer .bp b{display:block;line-height:1;font-weight:900}
-#buzzer.mid .bp{color:#8A2BE2}
-#buzzer.last .bp{background:#FFC400;color:#D5121C}
 #buzzer .bh{left:16px;right:16px;top:-10px;bottom:20px;border:5px solid #FF1F7A;border-radius:120px 120px 40px 40px;opacity:0}
 #buzzer .bh:nth-child(2){border-color:#1E8BFF}#buzzer .bh:nth-child(3){border-color:#FFC400}
 #buzzer .bn{position:absolute;width:38px;height:38px;opacity:0;--up:-54px}
 #buzzer .bn1{left:-8px;top:66px}#buzzer .bn2{right:-8px;top:60px}#buzzer .bn3{left:6px;top:24px}#buzzer .bn4{right:4px;top:18px}
 .st-buzz #buzzer{margin-top:34px}
 @media (prefers-reduced-motion:no-preference){
-  .st-buzz .snd #buzzer .bh{animation:bzhalo 2.4s ease-out infinite}
-  .st-buzz .snd #buzzer .bh:nth-child(2){animation-delay:.8s}.st-buzz .snd #buzzer .bh:nth-child(3){animation-delay:1.6s}
+  .st-buzz .snd #buzzer .bh{animation:bzhalo 2.7s linear infinite}
+  .st-buzz .snd #buzzer .bh:nth-child(2){animation-delay:.9s}.st-buzz .snd #buzzer .bh:nth-child(3){animation-delay:1.8s}
   .st-buzz .snd #buzzer .bn{animation:fly 2.8s ease-out infinite}
   .st-buzz .snd #buzzer .bn2{animation-delay:.7s}.st-buzz .snd #buzzer .bn3{animation-delay:1.4s}.st-buzz .snd #buzzer .bn4{animation-delay:2.1s}
-  .st-buzz .snd #buzzer .bd{animation:bzbeat 1s ease-in-out infinite;transform-origin:50% 100%}
-  .st-buzz .snd #buzzer.last .bd{animation-duration:.45s}
   .st-buzz .snd #buzzer.last .bh{animation-duration:1.2s}
-  .st-buzz .snd #buzzer:active .bd{animation:none}
 }
-@keyframes bzhalo{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.2);opacity:0}}
-@keyframes bzbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.035,1.06)}}
+@keyframes bzhalo{0%{transform:scale(.85);opacity:0}12%{opacity:.95}60%{opacity:.4}100%{transform:scale(2.5);opacity:0}}
 #bzActs:has(.ghost+.ghost) button{font-size:18px;padding:8px 6px}
 #bzActs:has(.ghost+.ghost){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* indice : bandeau jaune bien lisible */
+.st-buzz #clue:not(:empty){justify-self:stretch;margin:14px 0 0;padding:9px 16px 11px;background:#FFC400;color:#0E0E11;border-radius:16px;font:900 clamp(30px,9.4vw,40px)/1.1 var(--num);text-align:center}
+.st-buzz #clue.long{font-size:clamp(23px,7vw,30px)}
+.st-buzz #clue .m{letter-spacing:.14em;word-spacing:.18em}
+@media (prefers-reduced-motion:no-preference){.st-buzz #clue:not(:empty){animation:bzclue .4s cubic-bezier(.3,1.5,.5,1)}}
+@keyframes bzclue{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+
+/* buzzer plus petit, ondes larges, écran de décompte */
+@property --pc{syntax:'<number>';inherits:true;initial-value:100}
+.st-buzz #clue{min-height:64px;margin:14px 0 0}
+.st-buzz #clue .m{-webkit-text-stroke:1.6px currentColor}
+.st-buzz #buzzer{zoom:.8;margin:44px auto 48px;z-index:0}
+.st-buzz .stage{overflow:clip;overflow-clip-margin:24px}
+.st-buzz #eqWrap,.st-buzz #clue,.st-buzz .stage>*:not(#hideBox){position:relative;z-index:1}
+#buzzer .bh,#buzzer .bn{pointer-events:none}
+#buzzer .bh{left:15px;right:15px;top:20px;bottom:auto;height:240px;border-radius:50%;border-width:4px}
+#buzzer .bn{width:46px;height:46px;--up:-90px}
+#buzzer .bn1{left:-34px;top:80px}#buzzer .bn2{right:-34px;top:70px}#buzzer .bn3{left:-14px;top:30px}#buzzer .bn4{right:-14px;top:20px}
+
+/* buzzer rond : anneau de temps, décompte au centre */
+.st-buzz #buzzer{width:250px;height:250px;zoom:1;margin:30px auto 44px;border-radius:50%}
+#buzzer span{position:absolute;display:block}
+#buzzer .bh{inset:6px;height:auto;border-radius:50%;border:3px solid #FF1F7A}
+#buzzer .ring2{inset:0;border-radius:50%;transition:--pc .25s linear;background:conic-gradient(#FFC400,#FF7A2F calc(var(--pc)*.2%),#FF1F7A calc(var(--pc)*.42%),#A02BE0 calc(var(--pc)*.64%),#2F7BFF calc(var(--pc)*.84%),#00C2E0 calc(var(--pc)*1%),#2B2B34 0)}
+#buzzer .ring2::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#0E0E11}
+#buzzer .face{inset:22px 22px 30px;border-radius:50%;background:radial-gradient(circle at 50% 18%,#FF5C9E,#EB1560 42%,#8A2BE2 105%);box-shadow:0 9px 0 #4F1590,inset 0 3px 0 rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:transform .08s,box-shadow .08s}
+#buzzer .face b{display:block;font:900 104px/.88 var(--num)}
+#buzzer .face em{font:900 34px/1 var(--num);letter-spacing:3px;margin-top:8px}
+#buzzer:active .face{transform:translateY(8px);box-shadow:0 1px 0 #4F1590,inset 0 3px 0 rgba(255,255,255,.35)}
+.st-buzz #buzzer:active{translate:none}
+#buzzer.last .face{background:radial-gradient(circle at 50% 18%,#FFD23D,#FF7A1F 40%,#E3123C 100%);box-shadow:0 9px 0 #8A0820,inset 0 3px 0 rgba(255,255,255,.45)}
+#buzzer .bn1{left:-40px;top:70px}#buzzer .bn2{right:-40px;top:60px}#buzzer .bn3{left:-18px;top:14px}#buzzer .bn4{right:-18px;top:4px}
+.st-buzz #clue .m{letter-spacing:.09em}
+@media (prefers-reduced-motion:no-preference){
+  .st-buzz .snd #buzzer:not(:active) .face{animation:bzbeat 1s ease-in-out infinite}
+  .st-buzz .snd #buzzer.last:not(:active) .face{animation-duration:.5s}
+}
+@keyframes bzbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.045)}}
+@keyframes bzhalo{0%{transform:scale(.95);opacity:0}10%{opacity:1}55%{opacity:.45}100%{transform:scale(2.1);opacity:0}}
+
+/* réponse à voix haute */
+.st-conf #voiceRow{display:none}
+#bzVoice{display:none}
+#bzVoice.on{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:560px;text-align:center}
+#bzVoice .mic{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--mix);color:#fff}
+#bzVoice .mic svg{width:46px;height:46px}
+#bzVoice.ok .mic{background:#12A150}#bzVoice.ko .mic{background:#3A3A43}
+#bzVoice p{margin:0;font:700 22px/1.25 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+#bzActs .again{grid-column:1/-1}
+@media (prefers-reduced-motion:no-preference){#bzVoice.live .mic{animation:bzmic 1.1s ease-out infinite}}
+@keyframes bzmic{0%{box-shadow:0 0 0 0 rgba(235,21,96,.75)}100%{box-shadow:0 0 0 34px rgba(138,43,226,0)}}
+
+/* coups de cœur (les deux modes) */
+.heart{width:52px;min-width:52px;height:52px;min-height:44px;padding:0;border-radius:50%;border:0;background:rgba(14,14,17,.72);color:#fff;display:grid;place-items:center;flex:none}
+.heart svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.heart[aria-pressed="true"]{color:#FF2E6E}.heart[aria-pressed="true"] svg{fill:currentColor}
+.reveal{position:relative}
+.reveal .heart{position:absolute;top:12px;right:12px;z-index:2}
+.hist .heart{width:44px;min-width:44px;height:44px;background:none;color:inherit;display:inline-grid;vertical-align:middle;margin-right:4px}.hist .heart svg{width:22px;height:22px}
+.hist .heart[aria-pressed="true"]{color:#FF2E6E}.hist{align-items:center}
+.wish{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wish:first-child{border-top:0}
+.wish img{width:56px;height:56px;border-radius:10px;object-fit:cover;display:block}
+.wish b,.wish .muted,.wish a{display:block;overflow-wrap:anywhere}
+.wish a{color:inherit;font-weight:700;font-size:14px;padding:6px 0;text-underline-offset:3px}
+.wish .heart{background:none}
+@media (prefers-reduced-motion:no-preference){.heart[aria-pressed="true"] svg{animation:bzclue .35s cubic-bezier(.3,1.7,.5,1)}}
+
+/* « Suivant » toujours visible quand la réponse est affichée (les deux modes) */
+.ingame .stage{translate:none!important;scale:none!important}
+#navRow{position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0;gap:10px;flex-wrap:nowrap;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);box-shadow:0 -6px 18px rgba(46,53,80,.12)}
+#navRow button{min-height:54px;padding:8px 12px;white-space:nowrap}
+#navRow #btnNext{flex:1;font-size:20px}
+.st-buzz #navRow{background:#0E0E11;box-shadow:0 -1px 0 #2B2B32}
+.st-buzz #navRow button:not(#btnNext){background:#2B2B32;border-color:#2B2B32;color:#fff;border-radius:16px}
+.ingame .wrap{padding-bottom:110px}
+@media (orientation:portrait){.ingame .reveal img{width:min(50vw,230px);height:min(50vw,230px)}.ingame .reveal{gap:12px;padding:16px}}
 
 /* petits écrans : le buzzer reste visible sans défiler */
 @media (orientation:portrait) and (max-height:760px){
   #buzzOv .ray{display:none}
-  .st-buzz #eqWrap{margin-top:14px}.st-buzz #eqBars{height:100px}.st-buzz #eqBars i:not(.off){background-size:100% 100px}
-  .st-buzz #eqNum b{font-size:60px}.st-buzz #buzzer{zoom:.9;margin:32px auto 20px}
+  .st-buzz #eqWrap{margin-top:14px}.st-buzz #eqWrap{--eqh:100px}
+  .st-buzz #eqNum b{font-size:60px}.st-buzz #buzzer{zoom:.78;margin:22px auto 34px}.st-buzz #clue{min-height:52px}
 }
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
@@ -639,10 +707,10 @@ html.st-buzz{background:#0E0E11}
   .st-buzz body.ingame #roundLbl{grid-column:1!important;font-size:clamp(28px,11vh,60px)}
   .st-buzz body.ingame:not(.rev) #themeLbl{grid-column:2!important;justify-self:end;font-size:clamp(17px,6.5vh,34px)}
   .st-buzz body.ingame #eqWrap{grid-column:1/3;align-self:end;margin:6px 0 0;display:flex;align-items:flex-end;gap:18px}
-  .st-buzz body.ingame #eqBars{flex:1;height:max(80px,34vh)}
-  .st-buzz body.ingame #eqBars i:not(.off){background-size:100% max(80px,34vh)}
+  .st-buzz body.ingame #eqWrap{--eqh:max(80px,34vh)}
+  .st-buzz body.ingame #eqBars{flex:1}
   .st-buzz body.ingame #clue{grid-column:1/3;margin:6px 0 0;min-height:1.2em;text-align:left}
-  .st-buzz body.ingame #buzzer{grid-column:3;grid-row:1/-1;align-self:center;justify-self:center;margin:0;zoom:var(--bzz,.95)}
+  .st-buzz body.ingame #buzzer{grid-column:3;grid-row:1/-1;align-self:center;justify-self:center;margin:0;zoom:.78}
   .st-buzz body.ingame:not(.rev) .ctrl{margin-top:6px}
   .st-buzz body.ingame .ctrl .ibtn{min-height:44px!important}
   .st-buzz body.ingame:not(.rev) #scoringCard{grid-column:1/3;grid-row:auto;margin:8px 0 0!important;align-self:end;display:flex;align-items:center;gap:10px}
@@ -650,9 +718,7 @@ html.st-buzz{background:#0E0E11}
   .st-buzz body.ingame:not(.rev) .prow{flex:0 1 auto;display:flex;gap:10px;border:0;background:#fff;color:#2E3550;--ink:#2E3550;border-radius:10px;padding:4px 12px;font-size:16px}
   .st-buzz body.ingame:not(.rev) .prow>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .st-buzz body.ingame:not(.rev) .prow .tot{min-width:0;font-size:26px}
-  .st-buzz body.ingame:not(.rev) .prow small,.st-buzz body.ingame:not(.rev) .seg,.st-buzz body.ingame:not(.rev) #btnNext{display:none}
-  .st-buzz body.ingame:not(.rev) #scoringCard .row{margin:0!important;gap:6px}
-  .st-buzz body.ingame:not(.rev) #scoringCard .row button{background:transparent;border:2px solid var(--cline);color:var(--ink);font-size:14px;padding:4px 10px;min-height:44px}
+  .st-buzz body.ingame:not(.rev) .prow small,.st-buzz body.ingame:not(.rev) .seg{display:none}
   .st-buzz body.rev #themeLbl{display:none}
   .st-buzz body.rev .prow{border:0}
   .st-buzz body.rev .seg button{font-size:22px}
@@ -671,6 +737,22 @@ html.st-buzz{background:#0E0E11}
   .st-buzz body.ingame .reveal .t{margin-inline:0}
   #buzzOv .ray{display:none}
   .st-buzz body.ingame #buzzer{margin:0}
+  .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(60px,25vh)}
+  .st-buzz body.ingame #clue:not(:empty){margin:10px 0 0;padding:4px 16px 6px;font-size:clamp(28px,11.5vh,64px);text-align:center;min-height:0}
+  .st-buzz body.ingame #clue.long{font-size:clamp(20px,7.6vh,42px)}
+  .st-buzz body.ingame #buzzer{margin:0;zoom:.92}
+  .st-buzz body.ingame #clue{min-height:0;margin:0}
+  .st-buzz body.ingame:not(.rev) .stage{grid-template-columns:minmax(0,1fr) fit-content(38%) minmax(230px,30%)}
+  #bzVoice.on{flex-direction:row;gap:18px;text-align:left}#bzVoice .mic{width:64px;height:64px}#bzVoice .mic svg{width:34px;height:34px}
+  body.ingame:has(.reveal:not(.hidden)) #scoringCard{align-self:start;padding-top:6px}
+  body.ingame:has(.reveal:not(.hidden)) #scoring{max-height:calc(100vh - 116px);overflow:auto}
+  body.ingame .reveal .heart{left:18px;right:auto;top:18px}
+  body.ingame .wrap{padding-bottom:8px}
+  body.ingame #scoringCard #navRow{position:static;padding:0;margin:10px 0 0!important;gap:6px;background:none;box-shadow:none;flex-wrap:nowrap}
+  body.ingame #scoringCard #navRow button,body.ingame .stage:has(.reveal:not(.hidden)) #navRow button{display:inline-block!important;min-height:44px;padding:4px 11px;font-size:14px}
+  body.ingame #scoringCard #navRow #btnNext{font-size:16px;padding:4px 14px;border-radius:14px;box-shadow:none}
+  .st-buzz body.ingame:not(.rev) #scoringCard #navRow{margin:0 0 0 auto!important}
+  body.ingame:has(.reveal:not(.hidden)) #scoringCard #navRow{position:fixed;left:auto;right:24px;bottom:12px;margin:0!important}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
@@ -688,7 +770,7 @@ html.st-buzz{background:#0E0E11}
   </div>
 </section>
 
-<div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzList"></div><div id="bzActs"></div></div>
+<div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></span><p id="bzHeard" aria-live="polite"></p></div><div id="bzList"></div><div id="bzActs"></div></div>
 
 <p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
 </div>
@@ -1502,6 +1584,7 @@ $('btnStart').addEventListener('click', async () => {
   audio.src = SILENT; audio.play().catch(()=>{});   // débloque le son sur mobile
   const themes = chosenThemes(); if(!themes.length){ error('Cochez au moins un thème.'); return; }
   const btn = $('btnStart'); btn.disabled = true;
+  if(voiceOn()) await askMic();
   try{
     const banned = new Set(LS.get('banned', []));
     const played = new Set(LS.get('played', []));
@@ -1633,8 +1716,8 @@ function drawTimer(){
   $('gameDisc').classList.toggle('last', remaining > 0 && remaining <= 5);
   $('bar').style.width = Math.max(0, remaining / game.clip * 100) + '%';
   const n2 = $('timer').textContent, t2 = $('timer2');
-  if(t2.textContent !== n2){ t2.textContent = n2; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t2.animate?.([{transform:'scale(1.4)'},{transform:'scale(1)'}], {duration:280, easing:'ease-out'}); }
-  $('buzzer').classList.toggle('mid', remaining > 5 && remaining <= 10); $('buzzer').classList.toggle('last', remaining <= 5);
+  if(t2.textContent !== n2){ t2.textContent = n2; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t2.animate?.([{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(.93)', offset:.6},{transform:'none'}], {duration:380, easing:'ease-out'}); }
+  $('buzzer').style.setProperty('--pc', Math.max(0, remaining / game.clip * 100).toFixed(1)); $('buzzer').classList.toggle('mid', remaining > 5 && remaining <= 10); $('buzzer').classList.toggle('last', remaining <= 5);
   const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit));
   $('buzzer').disabled = !game.cur || !game.cur.started;
   $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
@@ -1653,7 +1736,7 @@ $('eqBars').innerHTML = [4,7,5,9,6,8,4,7,10,6,8,5,9,7,4,8,6,9,5,7].map(h => '<i 
 // fond « musique » pendant l'écoute, fond « réponse » ensuite
 function ground(){ document.body.classList.toggle('rev', !!peek || !!(game && game.cur && game.cur.revealed)); BT.bar(); }
 document.querySelector('#buzzOv .ray').innerHTML = $('eqHero').innerHTML;
-function closeBuzz(){ $('buzzOv').classList.remove('on'); document.body.classList.remove('bzopen'); }
+function closeBuzz(){ stopVoice(); $('buzzOv').classList.remove('on'); document.body.classList.remove('bzopen'); }
 function act(cls, label, fn){ const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('click', fn); $('bzActs').appendChild(b); return b; }
 function resumeBuzz(){ closeBuzz(); audio.play().catch(()=>{}); $('buzzer').focus({preventScroll:true}); }
 function buzz(){
@@ -1669,9 +1752,70 @@ function buzz(){
   if(!players.length || !left.length) act('main', 'Voir la réponse', () => { closeBuzz(); reveal(); });
   act('ghost', players.length ? 'Fausse alerte' : 'On reprend', resumeBuzz);
   if(players.length && left.length) act('ghost', 'Voir la réponse', () => { closeBuzz(); reveal(); });
-  $('buzzOv').classList.add('on'); document.body.classList.add('bzopen');
+  stopVoice(); $('buzzOv').classList.add('on'); document.body.classList.add('bzopen');
+  if(!players.length && voiceOn()) listen(null);
   ($('bzList').querySelector('button:not(:disabled)') || $('bzActs').firstChild).focus({preventScroll:true});
 }
+/* ---------- Réponse à voix haute (reconnaissance vocale du navigateur) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voiceOn = () => !!SR && LS.get('voice', true) && BT.cur.style === 'buzzer';
+let rec = null;
+function stopVoice(){ if(rec){ const r = rec; rec = null; try{ r.abort(); }catch(e){} } $('bzVoice').className = ''; }
+const flat = s => norm(String(s || '').replace(/&/g, ' et ').replace(/['’]/g, ' ')).replace(/\b(the|le|la|les|l|un|une|a|an|et|and|de|du|des|d)\b/g, ' ').replace(/\s+/g, ' ').trim();
+function lev(a, b){
+  let p = Array.from({length:b.length + 1}, (_, i) => i);
+  for(let i = 1; i <= a.length; i++){ const q = [i]; for(let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j-1] + 1, p[j-1] + (a[i-1] !== b[j-1])); p = q; }
+  return p[b.length];
+}
+// vrai si la cible se retrouve, à peu près, dans ce qui a été dit
+function said(heard, target){
+  const h = (flat(heard) || norm(heard)).split(' '), t = flat(target) || norm(target); if(!t || !h[0]) return false;
+  const n = t.split(' ').length, tt = t.replace(/ /g, ''), tol = tt.length <= 3 ? 0 : tt.length <= 5 ? 1 : Math.floor(tt.length * .28);
+  for(let k = Math.max(1, n - 1); k <= n + 2; k++) for(let i = 0; i + k <= h.length; i++) if(lev(h.slice(i, i + k).join(''), tt) <= tol) return true;
+  return false;
+}
+function judge(list, t){
+  const film = filmOf(t), any = x => list.some(h => said(h, x));
+  const base = String(t.name).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s[-–]\s.*$/, '').trim() || t.name;
+  if(film) return any(film) || film.split(/\s*[:–]\s+/).some(x => flat(x).length > 4 && any(x)) ? {pts:1, what:'le film'} : {pts:0};
+  const ti = any(base), ar = String(t.artists || '').split(/\s*(?:,|·|&|\bfeat\.?|\bft\.?)\s*/i).some(x => x && any(x)) || any(t.artists);
+  return {pts:(ti ? 1 : 0) + (ar ? 1 : 0), what:ti && ar ? 'le titre et l’interprète' : ti ? 'le titre' : 'l’interprète'};
+}
+function listen(p){
+  stopVoice(); const cur = game.cur, t = cur.track, r = rec = new SR(); let heard = [], over = false;
+  r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+  $('bzVoice').className = 'on live'; $('bzHeard').textContent = filmOf(t) ? 'Dis le nom du film' : 'Dis le titre et l’interprète';
+  const again = $('bzActs').querySelector('.again'); if(again) again.remove();
+  const end = msg => {   // fin d'écoute : on juge, sinon on laisse réessayer
+    if(over || rec !== r) return; over = true;
+    const j = judge(heard, t);
+    if(j.pts){
+      rec = null; try{ r.abort(); }catch(e){}
+      if(p){ cur.pts[p] = j.pts; cur.buzz = p; }
+      $('bzVoice').className = 'on ok'; $('bzQ').textContent = 'Bravo !' + (p ? ' +' + j.pts : ''); $('bzHeard').textContent = 'Tu as trouvé ' + j.what; $('bzActs').innerHTML = '';
+      setTimeout(() => { if(game && game.cur === cur && !cur.revealed){ closeBuzz(); reveal(); renderScoring(); renderBoard(); } }, 1500);
+      return;
+    }
+    rec = null; $('bzVoice').className = 'on ko'; $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
+    const b = act('ghost again', 'Redire la réponse', () => listen(p)); $('bzActs').prepend(b);
+  };
+  r.onresult = e => {
+    if(rec !== r) return;
+    let live = '', alts = []; for(const x of e.results){ live += x[0].transcript + ' '; for(const a of x) alts.push(a.transcript); }
+    heard = [live.trim(), ...alts]; $('bzHeard').textContent = '« ' + live.trim() + ' »';
+    if(judge(heard, t).pts === (filmOf(t) ? 1 : 2) || e.results[e.results.length - 1].isFinal) end();
+  };
+  r.onerror = e => { if(e.error !== 'aborted') end(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Micro bloqué : autorise-le dans les réglages du navigateur' : e.error === 'network' ? 'Pas de connexion pour reconnaître la voix' : ''); };
+  r.onend = () => end();
+  try{ r.start(); }catch(e){ end('Le micro n’a pas démarré'); }
+}
+$('voice').checked = !!SR && LS.get('voice', true);
+if(!SR){ $('voice').disabled = true; $('voiceNote').textContent = 'Ce navigateur ne sait pas reconnaître la voix. Ouvrez le jeu dans Chrome.'; }
+async function askMic(){   // demande le micro avant la partie, pas en plein jeu
+  try{ const s = await navigator.mediaDevices.getUserMedia({audio:true}); s.getTracks().forEach(x => x.stop()); return true; }
+  catch(e){ $('voice').checked = false; LS.set('voice', false); $('voiceNote').textContent = 'Micro refusé : on joue avec les boutons +1 et +2. Pour la voix, autorisez le micro pour ce site puis recochez.'; return false; }
+}
+$('voice').addEventListener('change', () => { LS.set('voice', $('voice').checked); if($('voice').checked) askMic(); });
 $('buzzer').addEventListener('click', buzz);
 $('bzList').addEventListener('click', e => {
   const b = e.target.closest('button[data-p]'); if(!b || !game || !game.cur) return;
@@ -1680,6 +1824,7 @@ $('bzList').addEventListener('click', e => {
   $('bzList').innerHTML = ''; $('bzActs').innerHTML = '';
   act('main', 'Voir la réponse', () => { cur.buzz = p; closeBuzz(); reveal(); renderScoring(); }).focus({preventScroll:true});
   act('ghost', 'Raté, on reprend', () => { cur.out.push(p); resumeBuzz(); });
+  if(voiceOn()) listen(p);
 });
 function startRound(){
   error(''); closeBuzz(); $('clue').innerHTML = ''; closePeek(false); stopNext(); clearInterval(timerId); audio.pause();
@@ -1729,10 +1874,17 @@ function clueOf(t){
   if(film) return '🎬 ' + mask(film);
   return '💡 ' + mask(String(t.name).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').trim() || t.name);
 }
-function showClue(){ if(!$('clue').innerHTML) { $('clue').innerHTML = clueOf(current()); $('clue').classList.toggle('long', $('clue').textContent.length > 22); } }
+function showClue(){ if(!$('clue').innerHTML) { $('clue').innerHTML = clueOf(current()); $('clue').classList.toggle('long', $('clue').textContent.length > 22); fitClue(); } }
+function fitClue(){   // tient sur une ligne si possible
+  const c = $('clue'); c.style.fontSize = ''; if(BT.cur.style !== 'buzzer' || !c.innerHTML) return;
+  const base = parseFloat(getComputedStyle(c).fontSize), one = () => c.clientHeight < parseFloat(getComputedStyle(c).fontSize) * 2.1;
+  for(let z = base; z >= base * .6; z -= 1){ c.style.fontSize = z + 'px'; if(one() && c.scrollWidth <= c.clientWidth) return; }
+}
+window.addEventListener('resize', () => { if(game && game.cur) fitClue(); });
 function fillAnswer(k, t){
   const film = filmOf(t);
   $(k === 'p' ? 'pCover' : 'cover').src = t.img; $(k === 'p' ? 'pCover' : 'cover').alt = 'Pochette de ' + t.album;
+  drawHeart($(k === 'p' ? 'heartPrev' : 'heartNow'), t);
 // thèmes Films et Disney : uniquement le nom du film
   const big = film || t.name;
   $(k + 'Title').textContent = film ? '🎬 ' + film : t.name; $(k + 'Title').classList.toggle('long', big.length > 24);
@@ -1777,6 +1929,29 @@ function rankRows(list){
 }
 function renderBoard(){ $('board').innerHTML = players.length ? rankRows(totals(true)) : '<p class="muted">Partie sans joueurs : pas de points.</p>'; }
 
+/* ---------- Coups de cœur ---------- */
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.400 3.500 9.300A4.700 4.700 0 0 1 12 6.600a4.700 4.700 0 0 1 8.500 2.700c0 6.100-8.500 11.200-8.500 11.200z"/></svg>';
+const wishes = () => LS.get('wish', []);
+const wishId = t => String(t.id || t.key);
+function drawHeart(b, t){ const on = wishes().some(w => w.id === wishId(t)); b.innerHTML = HEART; b.setAttribute('aria-pressed', on); b.title = on ? 'Retirer des coups de cœur' : 'Ajouter aux coups de cœur'; b.setAttribute('aria-label', b.title); }
+function toggleWish(t){
+  const w = wishes(), i = w.findIndex(x => x.id === wishId(t));
+  if(i >= 0) w.splice(i, 1); else w.unshift({id:wishId(t), name:t.name, artists:t.artists, film:filmOf(t) || '', img:t.img || '', link:/^\d+$/.test(String(t.id)) ? 'https://www.deezer.com/track/' + t.id : ''});
+  LS.set('wish', w); renderWish();
+}
+function renderWish(){
+  const w = wishes(); $('wishSum').textContent = w.length ? w.length + (w.length > 1 ? ' titres' : ' titre') : 'Touchez le cœur pendant une partie';
+  $('wishList').innerHTML = w.length ? w.map(x => '<div class="wish">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '<span></span>') + '<div><b>' + esc(x.name) + '</b><span class="muted">' + esc(x.artists) + (x.film ? ' · 🎬 ' + esc(x.film) : '') + '</span>' + (x.link ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">Écouter sur Deezer</a>' : '') + '</div><button type="button" class="heart" data-id="' + esc(x.id) + '" aria-pressed="true" aria-label="Retirer ' + esc(x.name) + ' des coups de cœur">' + HEART + '</button></div>').join('') + '<button type="button" id="wishShare" style="margin-top:14px">Partager la liste</button>' : '<p class="muted" style="margin:0">Quand la réponse s’affiche, touchez le cœur pour garder le titre ici.</p>';
+}
+$('wishList').addEventListener('click', async e => {
+  const b = e.target.closest('.heart'); if(b){ LS.set('wish', wishes().filter(x => x.id !== b.dataset.id)); renderWish(); return; }
+  if(e.target.id !== 'wishShare') return;
+  const text = wishes().map(x => x.name + ' - ' + x.artists + (x.link ? '\n' + x.link : '')).join('\n\n');
+  try{ if(navigator.share) await navigator.share({title:'Mes coups de cœur Bled test', text}); else { await navigator.clipboard.writeText(text); e.target.textContent = 'Liste copiée'; } }catch(err){}
+});
+[['heartNow', () => current()], ['heartPrev', () => game.prev && game.prev.track]].forEach(([id, get]) => $(id).addEventListener('click', () => { const t = game && get(); if(!t) return; toggleWish(t); drawHeart($(id), t); if(peek) armPeek(); else if(nextId) nextLeft = game.ans; }));
+$('hist').addEventListener('click', e => { const b = e.target.closest('.heart'); if(!b || !game) return; const t = game.rounds[+b.dataset.r].track; toggleWish(t); drawHeart(b, t); });
+renderWish();
 $('btnReplay').addEventListener('click', () => { if(peek) return playPrev(true); if(game.cur.revealed) startNext(); playClip(); });
 $('btnPause').addEventListener('click', () => { if(peek) playPrev(false); else if(audio.paused){ held = false; audio.play().catch(()=>{}); } else { held = true; audio.pause(); } });
 $('btnPrev').addEventListener('click', () => peek ? closePeek(true) : openPeek());
@@ -1795,7 +1970,7 @@ $('btnBan').addEventListener('click', () => {
   error(''); $('msg').innerHTML = '<div class="err" style="background:#FFF4CC;border-color:#FFD23D;color:#4A3A00">« '+esc(t.name)+' » ne sera plus proposé.</div>';
   setTimeout(() => { if($('msg').textContent.includes('ne sera plus')) $('msg').innerHTML = ''; }, 3000);
 });
-$('btnSkip2').addEventListener('click', () => $('btnSkip').click());
+$('btnSkip2').addEventListener('click', () => { if(game && game.cur && Object.values(game.cur.pts).some(Boolean)) nextRound(); else $('btnSkip').click(); });   // des points donnés ne se perdent pas
 $('btnEnd2').addEventListener('click', () => $('btnEnd').click());
 $('btnSkip').addEventListener('click', () => { game.prev = game.cur; game.idx++; if(game.idx >= game.tracks.length) return finish(); startRound(); });
 $('btnEnd').addEventListener('click', () => { if(game.cur && Object.values(game.cur.pts).some(Boolean)) game.rounds.push(game.cur); finish(); });
@@ -1815,8 +1990,9 @@ function finish(){
   $('podium').classList.toggle('hidden', !players.length); closeBuzz(); document.body.classList.remove('rev');
   $('finalBoard').innerHTML = players.length ? rankRows(list) : '<p class="muted" style="text-align:center">Partie sans joueurs. Les morceaux joués sont ci-dessous.</p>';
   if(!players.length) $('hist').closest('details').open = true;
-  $('hist').innerHTML = game.rounds.map((r,i) => '<span>'+(i+1)+'. <b>'+(filmOf(r.track) ? '🎬 '+esc(filmOf(r.track)) : esc(r.track.name)+'</b> — '+esc(r.track.artists)+'<b>')+'</b></span><span class="muted">'+
+  $('hist').innerHTML = game.rounds.map((r,i) => '<span><button type="button" class="heart" data-r="'+i+'"></button>'+(i+1)+'. <b>'+(filmOf(r.track) ? '🎬 '+esc(filmOf(r.track)) : esc(r.track.name)+'</b> — '+esc(r.track.artists)+'<b>')+'</b></span><span class="muted">'+
     players.filter(p => r.pts[p]).map(p => esc(p)+' +'+r.pts[p]).join(', ')+'</span>').join('') || '<span class="muted">Aucun tour joué.</span>';
+  $('hist').querySelectorAll('.heart').forEach(b => drawHeart(b, game.rounds[+b.dataset.r].track));
   show('vEnd');
 }
 $('btnAgain').addEventListener('click', () => { game = null; renderStats(); show('vLobby'); });
