@@ -466,10 +466,10 @@ html.bz-arc{--g:#1B1B20;--s:#E6155F;--strong:#FFC400;--bztxt:#0E0E11;--off:#2626
 .st-buzz body.ingame .hero{display:none}
 
 /* écoute */
-.st-buzz .stage{background:transparent!important;padding:6px 0 0;margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) fit-content(58%);align-items:center;gap:0 12px}
+.st-buzz .stage{background:transparent!important;padding:6px 0 0;margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) fit-content(50%);align-items:center;gap:0 12px}
 .st-buzz .stage>*{grid-column:1/-1}
 .st-buzz .rev .stage{--ink:var(--si);--mute:var(--si);--line:rgba(255,255,255,.28);--strong:var(--ac);--hotink:var(--ac)}
-.st-buzz #roundLbl{grid-column:1;text-align:left;font-family:var(--num);font-weight:900;font-size:clamp(28px,9.6vw,42px);line-height:1;text-transform:uppercase}
+.st-buzz #roundLbl{grid-column:1;text-align:left;font-family:var(--num);font-weight:900;font-size:clamp(26px,8.8vw,40px);line-height:1;text-transform:uppercase}
 .st-buzz #themeLbl{grid-column:2;margin:0;background:var(--s)!important;color:var(--si)!important;font-family:var(--num);font-weight:900;font-size:clamp(18px,6vw,27px);line-height:1.05;padding:8px 13px;border-radius:10px;rotate:2deg}
 .st-buzz .rev #themeLbl{background:var(--ac)!important;color:#2E3550!important}
 .st-buzz .tp,.st-buzz .ring{display:none}
@@ -1610,7 +1610,7 @@ function drawTimer(){
   $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
 }
 function roundHead(){
-  $('roundLbl').textContent = 'Tour ' + (game.rounds.length + 1) + ' / ' + game.total;
+  $('roundLbl').textContent = 'Tour\u00a0' + (game.rounds.length + 1) + '\u00a0/\u00a0' + game.total;
   $('themeLbl').innerHTML = '<span class="tp">Thème : </span>' + esc(tname(current().theme));
 }
 function showSide(){
@@ -1702,11 +1702,11 @@ function showClue(){ if(!$('clue').innerHTML) { $('clue').innerHTML = clueOf(cur
 function fillAnswer(k, t){
   const film = filmOf(t);
   $(k === 'p' ? 'pCover' : 'cover').src = t.img; $(k === 'p' ? 'pCover' : 'cover').alt = 'Pochette de ' + t.album;
-// thèmes Films et Disney : le film en grand, puis le titre et l'interprète
+// thèmes Films et Disney : uniquement le nom du film
   const big = film || t.name;
   $(k + 'Title').textContent = film ? '🎬 ' + film : t.name; $(k + 'Title').classList.toggle('long', big.length > 24);
-  $(k + 'Artist').textContent = film ? t.name : t.artists;
-  $(k + 'Album').textContent = film ? t.artists : t.album;
+  $(k + 'Artist').textContent = film ? '' : t.artists; $(k + 'Artist').classList.toggle('hidden', !!film);
+  $(k + 'Album').textContent = film ? '' : t.album; $(k + 'Album').classList.toggle('hidden', !!film);
 }
 function reveal(){
   if(!game || !game.cur || game.cur.revealed) return;
@@ -1784,7 +1784,7 @@ function finish(){
   $('podium').classList.toggle('hidden', !players.length); closeBuzz(); document.body.classList.remove('rev');
   $('finalBoard').innerHTML = players.length ? rankRows(list) : '<p class="muted" style="text-align:center">Partie sans joueurs. Les morceaux joués sont ci-dessous.</p>';
   if(!players.length) $('hist').closest('details').open = true;
-  $('hist').innerHTML = game.rounds.map((r,i) => '<span>'+(i+1)+'. <b>'+esc(r.track.name)+'</b> — '+esc(r.track.artists)+'</span><span class="muted">'+
+  $('hist').innerHTML = game.rounds.map((r,i) => '<span>'+(i+1)+'. <b>'+(filmOf(r.track) ? '🎬 '+esc(filmOf(r.track)) : esc(r.track.name)+'</b> — '+esc(r.track.artists)+'<b>')+'</b></span><span class="muted">'+
     players.filter(p => r.pts[p]).map(p => esc(p)+' +'+r.pts[p]).join(', ')+'</span>').join('') || '<span class="muted">Aucun tour joué.</span>';
   show('vEnd');
 }
