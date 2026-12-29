@@ -847,7 +847,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 #buzzer .halos{--t:52px;--l:220px;top:calc(-1*var(--t));left:calc(-1*var(--l));right:-220px;bottom:-220px;pointer-events:none}
 #buzzer .halos .bh{inset:auto;left:var(--l);top:var(--t);width:268px;height:268px;box-sizing:border-box;border-width:3px;opacity:0}
 .st-buzz .snd #buzzer .bh{animation-name:bzring}
-@keyframes bzring{0%{transform:scale(1.03);opacity:0}6%{opacity:.85}20%{opacity:.5}36%{opacity:.24}60%{opacity:.12}100%{transform:scale(var(--fin,2.3));opacity:0}}
+@keyframes bzring{0%{transform:scale(1.03);opacity:0}6%{opacity:var(--o,.85)}20%{opacity:calc(var(--o,.85)*.6)}36%{opacity:calc(var(--o,.85)*.3)}60%{opacity:calc(var(--o,.85)*.14)}100%{transform:scale(var(--fin,2.3));opacity:0}}
 
 /* téléphone : l'anneau est le décompte, l'égaliseur est réservé à la télé */
 @media (orientation:portrait){
@@ -889,15 +889,15 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 }
 @keyframes bznote{0%{transform:scale(.5);opacity:0}9%{opacity:1}30%{opacity:.8}52%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.05);opacity:0}}
 
-/* onde continue : six cercles à vitesse constante, à intervalle régulier */
+/* onde continue : six cercles à la même vitesse, d'épaisseur, d'intensité et d'écart variés */
 @media (prefers-reduced-motion:no-preference){
   .st-buzz .snd #buzzer .halos .bh,.st-buzz .snd #buzzer.last .halos .bh{animation:bzring 5.4s linear infinite}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(1){border-color:#FF1F7A;animation-delay:0.0s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(2){border-color:#A855F7;animation-delay:0.9s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(3){border-color:#2F7BFF;animation-delay:1.8s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(4){border-color:#00C2E0;animation-delay:2.7s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(5){border-color:#FFC400;animation-delay:3.6s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(6){border-color:#FF7A2F;animation-delay:4.5s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(1){border-color:#FF1F7A;border-width:6px;--o:1;animation-delay:0s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(2){border-color:#A855F7;border-width:1.5px;--o:0.7;animation-delay:0.55s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(3){border-color:#2F7BFF;border-width:3.5px;--o:0.85;animation-delay:1.75s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(4){border-color:#00C2E0;border-width:1px;--o:0.6;animation-delay:2.3s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(5){border-color:#FFC400;border-width:5px;--o:0.95;animation-delay:3.35s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(6){border-color:#FF7A2F;border-width:2px;--o:0.65;animation-delay:4.55s}
 }
 
 /* téléphone à l'horizontale, casté sur la télé */
@@ -2262,7 +2262,7 @@ function rankRows(list){
   let rank = 0, prev = null;
   return list.map((x,i) => { if(x.s !== prev){ rank = i+1; prev = x.s; } return '<div class="score"><span class="r">'+rank+'</span><span>'+esc(x.p)+'</span><span class="n">'+x.s+'</span></div>'; }).join('');
 }
-function renderBoard(){ $('board').innerHTML = players.length ? rankRows(totals(true)) : '<p class="muted">Partie sans joueurs : pas de points.</p>'; }
+function renderBoard(){ $('board').closest('.card').classList.toggle('hidden', !players.length); $('board').innerHTML = players.length ? rankRows(totals(true)) : '<p class="muted">Partie sans joueurs : pas de points.</p>'; }
 
 /* ---------- Coups de cœur ---------- */
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.400 3.500 9.300A4.700 4.700 0 0 1 12 6.600a4.700 4.700 0 0 1 8.500 2.700c0 6.100-8.500 11.200-8.500 11.200z"/></svg>';
