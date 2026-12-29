@@ -847,7 +847,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 #buzzer .halos{--t:52px;--l:220px;top:calc(-1*var(--t));left:calc(-1*var(--l));right:-220px;bottom:-220px;pointer-events:none}
 #buzzer .halos .bh{inset:auto;left:var(--l);top:var(--t);width:268px;height:268px;box-sizing:border-box;border-width:3px;opacity:0}
 .st-buzz .snd #buzzer .bh{animation-name:bzring}
-@keyframes bzring{0%{transform:scale(1.03);opacity:0}6%{opacity:var(--o,.85)}20%{opacity:calc(var(--o,.85)*.6)}36%{opacity:calc(var(--o,.85)*.3)}60%{opacity:calc(var(--o,.85)*.14)}100%{transform:scale(var(--fin,2.3));opacity:0}}
+@keyframes bzring{0%{transform:scale(var(--deb,1.17));opacity:0}10%{opacity:var(--o,.85)}20%{opacity:calc(var(--o,.85)*.6)}36%{opacity:calc(var(--o,.85)*.3)}60%{opacity:calc(var(--o,.85)*.14)}100%{transform:scale(var(--fin,2.3));opacity:0}}
 
 /* téléphone : l'anneau est le décompte, l'égaliseur est réservé à la télé */
 @media (orientation:portrait){
@@ -981,7 +981,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #clue:not(:empty){flex-direction:row;align-items:baseline;gap:14px;margin:10px auto 0;padding:3px 16px 5px;font-size:clamp(23px,8.4vh,46px)}
   .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(70px,28vh)}
   .st-buzz body.ingame #buzzer{margin:-34px 0 0}.st-buzz body.ingame #buzzer:has(.tip:empty){margin:0}
-  #buzzer .halos{--fin:1.6}
+  #buzzer .halos{--fin:1.65;--deb:1.12}
   #bzActs.ko:not(:has(.half)){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
