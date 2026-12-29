@@ -865,6 +865,8 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #buzzer:has(.tip:empty){margin-bottom:40px}
 }
 /* boutons de lecture en bas, juste au-dessus de la barre */
+/* réponse centrée en hauteur ; les boutons restent en bas, comme pendant l'écoute */
+@media (orientation:portrait){.st-buzz body.rev .stage{min-height:calc(100dvh - 88px);grid-template-rows:auto minmax(min-content,1fr);margin-bottom:0}.st-buzz body.rev .stage:has(#scoring .prow){min-height:calc(100dvh - 116px)}.st-buzz body.rev .stage>.reveal{align-self:center}}
 @media (orientation:portrait){.st-buzz body.ingame #hideBox:not(.hidden){min-height:calc(100dvh - 236px)}.st-buzz body.ingame:not(.rev) #scoringCard>p{display:none}}
 /* buzzer centré en hauteur entre l'en-tête et les boutons */
 @media (orientation:portrait){
@@ -877,6 +879,14 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame:not(.rev) #scoringCard{margin-top:64px!important}
 }
 @media (orientation:portrait) and (max-height:680px){.st-buzz body.ingame #clue{margin-bottom:16px!important}}
+/* indice : une carte de la largeur de la page, comme la réponse ; le buzzer se recentre dans la place qui reste */
+@media (orientation:portrait){
+  .st-buzz body.ingame #hideBox::after{height:46px}
+  .st-buzz body.ingame #hideBox>#clue:empty{min-height:0;margin:0!important}
+  .st-buzz body.ingame #hideBox>#clue:not(:empty){align-self:stretch;width:auto;flex-direction:column;align-items:center;gap:2px;margin:16px 0 0!important;padding:12px 16px 14px;background:#1D1D21;color:#fff;border-radius:24px}
+  .st-buzz body.ingame #clue .ck{color:#FFC400;font-size:16px}
+}
+@media (orientation:portrait) and (max-height:680px){.st-buzz body.ingame #hideBox>#clue:not(:empty){margin:8px 0 0!important;padding:7px 14px 9px;border-radius:18px}}
 /* quelques notes s'échappent de l'anneau et s'effacent */
 #buzzer .bn{position:absolute;width:38px;height:38px;opacity:0;pointer-events:none;z-index:1}
 #buzzer .bn1{left:2px;top:52px;right:auto;--x:-34px;--y:-52px;--r:-18deg}
@@ -2266,7 +2276,14 @@ function clueOf(t){
   if(t.hintKind === 'a') return lab('🎤', 'Interprète', String(t.artists));
   return lab('🎵', 'Titre', String(t.name).replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').trim() || t.name);
 }
-function showClue(){ if(!$('clue').innerHTML) { $('clue').innerHTML = clueOf(current()).replace(/_+/g, m => '<u>' + m + '</u>'); $('clue').classList.toggle('long', ($('clue').querySelector('.m') || $('clue')).textContent.length > 20); fitClue(); } }
+function showClue(){
+  if($('clue').innerHTML) return;
+  const bz = $('buzzer'), y = bz.getBoundingClientRect().top;
+  $('clue').innerHTML = clueOf(current()).replace(/_+/g, m => '<u>' + m + '</u>'); $('clue').classList.toggle('long', ($('clue').querySelector('.m') || $('clue')).textContent.length > 20); fitClue();
+  // le buzzer glisse à sa nouvelle place au lieu de sauter
+  const d = y - bz.getBoundingClientRect().top;
+  if(Math.abs(d) > 1 && bz.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) bz.animate([{translate:'0 ' + d / (parseFloat(getComputedStyle(bz).zoom) || 1) + 'px'}, {translate:'0 0'}], {duration:400, easing:'cubic-bezier(.3,1,.4,1)'});
+}
 function fitClue(){   // tient sur une ligne si possible
   const c = $('clue'); c.style.fontSize = ''; if(BT.cur.style !== 'buzzer' || !c.innerHTML) return;
   const base = parseFloat(getComputedStyle(c).fontSize), m = c.querySelector('.m'), one = () => m.offsetHeight < parseFloat(getComputedStyle(c).fontSize) * 1.8;
