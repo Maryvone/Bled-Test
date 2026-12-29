@@ -819,6 +819,14 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 .st-buzz #clue .ck{position:static;background:none;border:0;padding:0;color:#0E0E11;font:800 15px/1.2 Nunito,sans-serif}
 .st-buzz #clue .m{line-height:1.08;text-align:center;margin-right:-.09em}
 
+/* micro : on le touche pour réessayer */
+#bzVoice .mic{border:0;padding:0;min-height:0;flex:none;opacity:1}
+#bzVoice .mic:disabled{background:var(--mix)!important;color:#fff!important;opacity:1}
+#bzVoice.ok .mic:disabled{background:#12A150!important}
+#bzVoice.ko .mic{background:var(--mix);box-shadow:0 0 0 5px #0E0E11,0 0 0 8px #EB1560;cursor:pointer}
+#bzVoice.ko .mic:active{transform:scale(.94)}
+#bzHint{display:block;font:600 16px/1.3 Nunito,sans-serif;color:#C4C4CC;margin-top:4px}#bzHint:empty{display:none}
+
 /* petits écrans : le buzzer reste visible sans défiler */
 @media (orientation:portrait) and (max-height:760px){
   #buzzOv .ray{display:none}
@@ -884,12 +892,12 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 /* onde continue : six cercles à vitesse constante, à intervalle régulier */
 @media (prefers-reduced-motion:no-preference){
   .st-buzz .snd #buzzer .halos .bh,.st-buzz .snd #buzzer.last .halos .bh{animation:bzring 5.4s linear infinite}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(1){border-color:#FF1F7A;animation-delay:-0.0s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(2){border-color:#A855F7;animation-delay:-0.9s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(3){border-color:#2F7BFF;animation-delay:-1.8s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(4){border-color:#00C2E0;animation-delay:-2.7s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(5){border-color:#FFC400;animation-delay:-3.6s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(6){border-color:#FF7A2F;animation-delay:-4.5s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(1){border-color:#FF1F7A;animation-delay:0.0s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(2){border-color:#A855F7;animation-delay:0.9s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(3){border-color:#2F7BFF;animation-delay:1.8s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(4){border-color:#00C2E0;animation-delay:2.7s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(5){border-color:#FFC400;animation-delay:3.6s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(6){border-color:#FF7A2F;animation-delay:4.5s}
 }
 
 /* téléphone à l'horizontale, casté sur la télé */
@@ -958,7 +966,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   #bzActs.ko button{font-size:15px;grid-column:auto!important}
   .st-buzz body.ingame #clue:not(:empty){margin-top:16px}
   .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(56px,22vh)}
-  #bzActs.ko{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #bzActs.ko{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   #buzzOv .stop.nm{font-size:clamp(34px,16vh,90px)}
   body.ingame #claim:not([hidden]){margin:0;padding:8px 12px}
   body.ingame #claim p{font-size:15px;margin-bottom:6px}#claim p b{display:inline;font-size:18px}
@@ -974,6 +982,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(70px,28vh)}
   .st-buzz body.ingame #buzzer{margin:-34px 0 0}.st-buzz body.ingame #buzzer:has(.tip:empty){margin:0}
   #buzzer .halos{--fin:1.6}
+  #bzActs.ko:not(:has(.half)){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
@@ -992,7 +1001,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 </section>
 
 <div id="roomBig" role="dialog" aria-modal="true" aria-label="Rejoindre la partie" hidden><div id="bigQr"></div><div><h2>Prends ton téléphone</h2><p>Scanne le QR code,<br>ou va sur <b id="bigUrl"></b>, touche « Rejoindre une partie » et tape</p><div id="bigCode"></div><p id="bigWho" aria-live="polite"></p><button type="button" class="btn-hot" id="bigClose">C’est bon</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><label for="joinName">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" disabled><span class="base"></span><span class="face"><em>BUZZ</em></span></button><div class="jm" aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div></div></section>
-<div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></span><p id="bzHeard" aria-live="polite"></p></div><div id="bzList"></div><div id="bzActs"></div></div>
+<div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><button type="button" class="mic" id="bzMic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><div><p id="bzHeard" aria-live="polite"></p><span id="bzHint"></span></div></div><div id="bzList"></div><div id="bzActs"></div></div>
 
 <p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
 </div>
@@ -1998,7 +2007,6 @@ function choices(p, heard, again){   // pendant que le joueur répond, ou si la 
   const cur = game.cur, two = partsLeft(cur).length > 1; $('bzActs').classList.add('ko');
   if(two){ act('main half', 'Vérifier le titre', () => checkPart('t', p)); act('main half', 'Vérifier l’interprète', () => checkPart('a', p)); act('ghost', 'Tout voir', () => showAnswer(p, heard)); }
   else act('main', 'Voir la réponse', () => showAnswer(p, heard));
-  if(again) act('ghost', 'Redire', () => { $('bzActs').innerHTML = ''; choices(p); listen(p); });
   if(p) act('ghost', 'Raté, on reprend', () => { cur.out.push(p); resumeBuzz(); }); else act('ghost', 'On reprend', resumeBuzz);
 }
 function resumeBuzz(){ closeBuzz(); audio.play().catch(()=>{}); $('buzzer').focus({preventScroll:true}); }
@@ -2098,6 +2106,7 @@ function judge(list, t){
 function listen(p){
   stopVoice(); const cur = game.cur, t = cur.track, r = rec = new SR(); let heard = [], over = false;
   r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 10; r.continuous = false;
+  $('bzMic').disabled = true; $('bzMic').onclick = null; $('bzMic').setAttribute('aria-label', 'Micro en écoute'); $('bzHint').textContent = '';
   $('bzVoice').className = 'on live'; $('bzHeard').textContent = filmOf(t) ? 'Dis le nom du film' : partsLeft(cur).length > 1 ? 'Dis le titre, l’interprète ou les deux' : 'Dis ' + PART[partsLeft(cur)[0]][1];
   $('bzActs').classList.remove('ko');
   const end = msg => {   // fin d'écoute : on juge, sinon on laisse réessayer
@@ -2113,7 +2122,9 @@ function listen(p){
     }
     rec = null; $('bzVoice').className = 'on ko'; $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
     $('bzActs').innerHTML = '';
-    choices(p, heard[0], true);
+    choices(p, heard[0]);
+    $('bzMic').disabled = false; $('bzMic').setAttribute('aria-label', 'Réessayer de répondre'); $('bzHint').textContent = 'Touche le micro pour réessayer';
+    $('bzMic').onclick = () => { $('bzActs').innerHTML = ''; choices(p); listen(p); };
   };
   r.onresult = e => {
     if(rec !== r) return;
@@ -2147,6 +2158,7 @@ function startRound(){
   const t = current();
   game.cur = {track:t, pts:Object.fromEntries(players.map(p => [p, 0]))};
   markPlayed(t);
+  document.body.classList.remove('snd'); void $('buzzer').offsetWidth;   // l'onde repart d'un seul cercle à chaque morceau
   roundHead(); showSide(); $('btnPrev').disabled = !game.prev;
   renderScoring(); renderBoard(); playClip();
   const nx = game.tracks[game.idx + 1]; if(nx && nx.gain === undefined) trackInfo(nx);   // prépare le suivant
