@@ -1709,7 +1709,7 @@ async function findTrack(c){
 }
 function trackInfo(t){   // niveau sonore (gain, en dB) et lien d'extrait à jour
   return t.info = t.info || dz('track/' + t.id).then(j => {
-    t.gain = +j.gain || null;
+    t.gain = +j.gain || null; t.bpm = +j.bpm || 0;
     if(j.preview){ t.preview = j.preview; t.at = Date.now(); }
   }).catch(() => {}).finally(() => { t.info = null; });
 }
@@ -1889,7 +1889,7 @@ async function playClip(again){
     const url = await freshPreview(t);
     if(!game || game.cur !== cur || peek) return;
     if(audio.src !== url || again === true) audio.src = url;
-    audio.volume = levelOf(t);
+    audio.volume = levelOf(t); loadBeats(t);
     audio.currentTime = 0;
     await audio.play();
     if(!game || game.cur !== cur || cur.revealed || peek) return;
@@ -1989,23 +1989,66 @@ $('eqBars').innerHTML = [4,7,5,9,6,8,4,7,10,6,8,5,9,7,4,8,6,9,5,7].map(h => '<i 
 { const P = (r, a) => (125 + r * Math.cos(a)).toFixed(1) + ' ' + (125 + r * Math.sin(a)).toFixed(1), S = [[255,196,0],[255,122,47],[255,31,122],[160,43,224],[47,123,255],[0,194,224]];
   const col = f => { const x = f * (S.length - 1), i = Math.min(S.length - 2, Math.floor(x)); return 'rgb(' + S[i].map((v, j) => Math.round(v + (S[i+1][j] - v) * (x - i))) + ')'; };
   $('buzzer').querySelector('.ring3').innerHTML = Array.from({length:20}, (_, i) => { const a = -Math.PI/2 + i * Math.PI/10 + .035, b = a + Math.PI/10 - .07; return '<path fill="' + col(i / 19) + '" d="M' + P(125, a) + ' A125 125 0 0 1 ' + P(125, b) + ' L' + P(109, b) + ' A109 109 0 0 0 ' + P(109, a) + 'z"/>'; }).join(''); }
-/* ---------- Ondes : un caillou qui ricoche sur l'eau ---------- */
+/* ---------- Rythme : repère les temps de l'extrait, sans toucher à la lecture ---------- */
+// rend [[instant, intensité 0..1], ...] ; vide si le morceau n'a pas de pulsation repérable
+function findBeats(x, sr){
+  const H = Math.round(sr / 100), F = sr / H, n = Math.floor(x.length / H); if(n < 300) return [];
+  // attaques : hausse d'énergie, dans les graves (grosse caisse, basse) et sur tout le son
+  const k = 1 - Math.exp(-2 * Math.PI * 150 / sr), lo = new Float32Array(n), al = new Float32Array(n); let y1 = 0, y2 = 0;
+  for(let i = 0; i < n; i++){ let a = 0, b = 0; for(let j = i * H, e = j + H; j < e; j++){ const v = x[j]; y1 += k * (v - y1); y2 += k * (y1 - y2); a += y2 * y2; b += v * v; } lo[i] = Math.log(1 + 3e3 * a / H); al[i] = Math.log(1 + 3e3 * b / H); }
+  const o = new Float32Array(n); for(let i = 2; i < n; i++) o[i] = Math.max(0, lo[i] - lo[i-2]) + .7 * Math.max(0, al[i] - al[i-2]);
+  const w = Math.round(F * .75), c = new Float64Array(n + 1), e = new Float32Array(n); for(let i = 0; i < n; i++) c[i+1] = c[i] + o[i];
+  let sd = 0; for(let i = 0; i < n; i++){ const p = Math.max(0, i - w), q = Math.min(n, i + w); e[i] = Math.max(0, o[i] - (c[q] - c[p]) / (q - p)); sd += e[i] * e[i]; }
+  sd = Math.sqrt(sd / n); if(sd < 1e-3) return []; for(let i = 0; i < n; i++) e[i] /= sd;
+  // tempo : le décalage qui superpose le mieux les attaques, de 60 à 170 battements par minute
+  const ac = l => { let r = 0; for(let i = l; i < n; i++) r += e[i] * e[i-l]; return r / (n - l); };
+  let per = 0, best = 0;
+  for(let l = Math.round(F * 60 / 170); l <= F; l++){ const v = (ac(l) + .5 * Math.max(ac(2*l-1), ac(2*l), ac(2*l+1))) * Math.exp(-.5 * Math.pow(Math.log2(l / F * 110 / 60) / .8, 2)); if(v > best){ best = v; per = l; } }
+  if(!per) return [];
+  // suite de temps réguliers passant par les plus fortes attaques
+  const S = new Float32Array(n), P = new Int32Array(n).fill(-1);
+  for(let i = 0; i < n; i++){ let m = 0; for(let j = Math.max(0, i - 2 * per); j <= i - (per >> 1); j++){ const g = Math.log((i - j) / per), v = S[j] - 100 * g * g; if(v > m){ m = v; P[i] = j; } } S[i] = e[i] + m; }
+  let i = n - 1; for(let j = n - per; j < n; j++) if(S[j] > S[i]) i = j;
+  const T = []; for(; i >= 0; i = P[i]) T.push(i); T.reverse();
+  const f = T.map(t => Math.max(...e.slice(Math.max(0, t - 3), t + 4))), ref = [...f].sort((a, b) => a - b)[Math.floor(f.length * .8)] || 1;
+  return T.map((t, i) => [t / F, Math.min(1, f[i] / ref)]);
+}
+function loadBeats(t){   // une seule analyse par morceau ; en cas d'échec, l'onde garde son rythme à elle
+  if(!t || !t.preview || t.beats || (t.tries || 0) > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  t.beats = []; t.tries = (t.tries || 0) + 1;
+  fetch(t.preview).then(r => { if(!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(b => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 22050).decodeAudioData(b))
+    .then(b => { t.beats = findBeats(b.getChannelData(0), b.sampleRate); }).catch(() => { t.beats = null; });
+}
+/* ---------- Ondes : un caillou qui ricoche sur l'eau, au rythme de la musique ---------- */
 {
   const cv = $('onde'), S = 640, K = 1.5, cx = cv.getContext('2d'); cv.width = cv.height = S * K;
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), tv = matchMedia('(orientation:landscape)');
-  // rebonds : [instant, force, couleur] ; de plus en plus rapprochés et faibles, puis le caillou repart
-  const CYCLE = 6.4, HITS = [[0, 1, '255,31,122'], [2, .8, '47,123,255'], [3.6, .6, '255,196,0'], [4.8, .42, '0,194,224']];
+  const COL = ['255,31,122', '47,123,255', '255,196,0', '0,194,224'], FORCE = [1, .8, .6, .42];   // quatre rebonds, de plus en plus faibles
+  // sans rythme connu : [instant, force, couleur], de plus en plus rapprochés, puis le caillou repart
+  const CYCLE = 6.4, HITS = [0, 2, 3.6, 4.8].map((h, i) => [h, FORCE[i], COL[i]]);
   const TRAIN = [[0, 1], [.34, .55], [.7, .3]];   // chaque rebond : un cercle net, puis deux échos
-  const LIFE = 4.4;
+  const LIFE = 4.4, LIFE_B = 2.6;
   let t0 = 0, raf = 0;
+  function ring(u, f, col, r1){
+    if(u <= 0 || u >= 1) return;
+    const r = 143 + (r1 - 143) * (1 - Math.pow(1 - u, 1.9));                       // part vite, ralentit
+    const a = f * Math.min(1, u / .04) * Math.pow(1 - u, 1.7);                     // s'efface en s'éloignant
+    cx.beginPath(); cx.arc(S / 2, S / 2, r, 0, 7); cx.lineWidth = .8 + 2.6 * f * Math.sin(Math.PI * Math.min(1, u * 1.15)); cx.strokeStyle = 'rgba(' + col + ',' + (a * .95).toFixed(3) + ')'; cx.stroke();
+  }
   function draw(now){
-    const t = (now - t0) / 1000, r0 = 143, r1 = tv.matches ? 215 : 305;
+    const r1 = tv.matches ? 215 : 305, tr = game && game.cur && game.cur.track;
+    let B = tr && tr.beats; const m = audio.currentTime;
+    if((!B || !B.length) && tr && tr.bpm >= 50 && tr.bpm <= 200) B = tr.pulse = tr.pulse || Array.from({length:Math.floor(tr.bpm / 2)}, (_, i) => [i * 60 / tr.bpm, .8]);   // au moins le bon tempo
     cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, S, S);
-    for(let c = Math.max(0, Math.floor((t - LIFE - 6) / CYCLE)); c * CYCLE <= t; c++) for(const [h, force, col] of HITS) for(const [d, echo] of TRAIN){
-      const u = (t - c * CYCLE - h - d) / LIFE; if(u <= 0 || u >= 1) continue;
-      const r = r0 + (r1 - r0) * (1 - Math.pow(1 - u, 1.9));                       // part vite, ralentit
-      const a = force * echo * Math.min(1, u / .07) * Math.pow(1 - u, 1.7);        // s'efface en s'éloignant
-      cx.beginPath(); cx.arc(S / 2, S / 2, r, 0, 7); cx.lineWidth = .8 + 2.6 * force * echo * Math.sin(Math.PI * Math.min(1, u * 1.15)); cx.strokeStyle = 'rgba(' + col + ',' + (a * .95).toFixed(3) + ')'; cx.stroke();
+    if(B && B.length) B.forEach(([h, v], i) => {   // calé sur la position de lecture : pause et reprise restent justes
+      const d = m - h; if(d <= 0 || d >= LIFE_B + .2) return;
+      const f = FORCE[i % 4] * (.35 + .65 * v), col = COL[i % 4];
+      ring(d / LIFE_B, f, col, r1); if(i % 4 === 0) ring((d - .16) / LIFE_B, f * .45, col, r1);
+    });
+    else {
+      const t = (now - t0) / 1000;
+      for(let c = Math.max(0, Math.floor((t - LIFE - 6) / CYCLE)); c * CYCLE <= t; c++) for(const [h, force, col] of HITS) for(const [d, echo] of TRAIN) ring((t - c * CYCLE - h - d) / LIFE, force * echo, col, r1);
     }
     raf = document.body.classList.contains('snd') ? requestAnimationFrame(draw) : (cx.clearRect(0, 0, S, S), 0);
   }
@@ -2176,7 +2219,7 @@ function startRound(){
   document.body.classList.remove('snd'); void $('buzzer').offsetWidth; ondeStart();   // l'onde repart d'un seul cercle à chaque morceau
   roundHead(); showSide(); $('btnPrev').disabled = !game.prev;
   renderScoring(); renderBoard(); playClip();
-  const nx = game.tracks[game.idx + 1]; if(nx && nx.gain === undefined) trackInfo(nx);   // prépare le suivant
+  const nx = game.tracks[game.idx + 1]; if(nx) freshPreview(nx).then(() => loadBeats(nx));   // prépare le suivant
 }
 const FILMS = {"Ghostbusters|Ray Parker Jr.": "SOS Fantômes", "(I've Had) The Time of My Life|Bill Medley": "Dirty Dancing", "Danger Zone|Kenny Loggins": "Top Gun", "Skyfall|Adele": "Skyfall", "Shallow|Lady Gaga": "A Star Is Born", "He's a Pirate|Klaus Badelt": "Pirates des Caraïbes", "Time|Hans Zimmer": "Inception", "Mission: Impossible Theme|Lalo Schifrin": "Mission : Impossible", "Comptine d'un autre été, l'après-midi|Yann Tiersen": "Le Fabuleux Destin d'Amélie Poulain", "Misirlou|Dick Dale": "Pulp Fiction", "I Don't Want to Miss a Thing|Aerosmith": "Armageddon", "Everybody Needs Somebody to Love|The Blues Brothers": "The Blues Brothers", "Oh, Pretty Woman|Roy Orbison": "Pretty Woman", "Unchained Melody|The Righteous Brothers": "Ghost", "Can't Stop the Feeling!|Justin Timberlake": "Les Trolls", "Kiss from a Rose|Seal": "Batman Forever", "Can You Feel the Love Tonight|Elton John": "Le Roi lion", "Il buono, il brutto, il cattivo|Ennio Morricone": "Le Bon, la Brute et le Truand", "Goldfinger|Shirley Bassey": "Goldfinger", "Writing's on the Wall|Sam Smith": "007 Spectre", "Hedwig's Theme|John Williams": "Harry Potter à l'école des sorciers"};
 const DISNEY = {"La Reine des neiges": "Let It Go;Libérée, délivrée;Do You Want to Build a Snowman?;Je voudrais un bonhomme de neige;For the First Time in Forever;Le renouveau;Love Is an Open Door;L'amour est un cadeau;In Summer;En été;Fixer Upper;Frozen Heart;Vuelie", "La Reine des neiges 2": "Into the Unknown;Dans un autre monde;Show Yourself;Je te cherche;Lost in the Woods;Some Things Never Change;The Next Right Thing;All Is Found;When I Am Older", "Vaiana": "How Far I'll Go;Le bleu lumière;You're Welcome;Pour les hommes;We Know the Way;L'explorateur;Shiny;Bling-Bling;Where You Are;Notre terre;I Am Moana;Je suis Vaiana;Know Who You Are", "Vaiana 2": "Beyond;Get Lost;Can I Get a Chee Hoo?;We're Back", "La Petite Sirène": "Under the Sea;Sous l'océan;Part of Your World;Partir là-bas;Kiss the Girl;Embrasse-la;Poor Unfortunate Souls;Pauvres âmes en perdition", "Le Roi lion": "Hakuna Matata;Circle of Life;L'histoire de la vie;Can You Feel the Love Tonight;L'amour brille sous les étoiles;I Just Can't Wait to Be King;Je voudrais déjà être roi;Be Prepared;Soyez prêtes", "Le Roi lion 2": "He Lives in You;We Are One;L'un des nôtres", "Toy Story": "You've Got a Friend in Me;Je suis ton ami;Strange Things", "Toy Story 2": "When She Loved Me", "Le Livre de la jungle": "The Bare Necessities;Bare Necessities;Il en faut peu pour être heureux;I Wan'na Be Like You;I Wanna Be Like You;Être un homme comme vous;Trust in Me;Aie confiance;Colonel Hathi's March;La marche des éléphants", "Aladdin": "A Whole New World;Ce rêve bleu;Friend Like Me;Je suis ton meilleur ami;Prince Ali;Arabian Nights;Nuits d'Arabie;One Jump Ahead;Speechless;Parler", "La Belle et la Bête": "Beauty and the Beast;Tale as Old as Time;Histoire éternelle;Be Our Guest;C'est la fête;Belle;Gaston;Something There;Evermore", "Zootopie": "Try Everything", "Shrek": "All Star;I'm a Believer", "Encanto": "Surface Pressure;Sous les apparences;We Don't Talk About Bruno;Ne parlons pas de Bruno;The Family Madrigal;La famille Madrigal;What Else Can I Do?;Dos Oruguitas;All of You", "Cars": "Real Gone;Life Is a Highway;Our Town", "Coco": "Remember Me;Ne m'oublie pas;Un Poco Loco;La Llorona;Proud Corazón;The World Es Mi Familia", "Mulan": "Reflection;Réflexion;I'll Make a Man Out of You;Comme un homme;Honor to Us All;Honneur à tous;A Girl Worth Fighting For", "Pocahontas": "Colors of the Wind;L'air du vent;Just Around the Riverbend;Au détour de la rivière", "Hercule": "Go the Distance;Le monde qui est le mien;Zero to Hero;De zéro en héros;I Won't Say (I'm in Love);I Won't Say;Jamais je n'avouerai", "Tarzan": "You'll Be in My Heart;Toujours dans mon cœur;Strangers Like Me;Two Worlds;Son of Man;Je veux savoir;Enfant de l'homme;Trashin' the Camp", "Raiponce": "I See the Light;Je veux y croire;When Will My Life Begin?;Où est la vraie vie?;I've Got a Dream;J'ai un rêve;Mother Knows Best", "Les Aristochats": "Everybody Wants to Be a Cat;Ev'rybody Wants to Be a Cat;Tout le monde veut devenir un cat;Des gammes et des arpèges;Thomas O'Malley", "Mary Poppins": "Supercalifragilisticexpialidocious;Supercalifragilisticexpidélilicieux;A Spoonful of Sugar;Un morceau de sucre;Chim Chim Cher-ee;Chem cheminée;Feed the Birds;Let's Go Fly a Kite", "Blanche-Neige et les Sept Nains": "Heigh-Ho;Heigh Ho;Whistle While You Work;Sifflez en travaillant;Someday My Prince Will Come;Un jour mon prince viendra", "Cendrillon": "Bibbidi-Bobbidi-Boo;A Dream Is a Wish Your Heart Makes;Tendre rêve", "Pinocchio": "When You Wish Upon a Star;Quand on prie la bonne étoile;I've Got No Strings;Sans aucun lien", "La Belle au bois dormant": "Once Upon a Dream;J'en ai rêvé", "Robin des Bois": "Oo-De-Lally;Not in Nottingham;Quel beau jour vraiment", "La Princesse et la Grenouille": "Almost There;Down in New Orleans;Friends on the Other Side;Au bout du rêve", "Le Bossu de Notre-Dame": "Hellfire;Infernal;God Help the Outcasts;Out There;Rien qu'un jour", "Frère des ours": "On My Way;Look Through My Eyes", "Lilo & Stitch": "Hawaiian Roller Coaster Ride;He Mele No Lilo", "Les 101 Dalmatiens": "Cruella De Vil;Cruella d'Enfer", "Peter Pan": "You Can Fly!;Tu t'envoles;Following the Leader", "La Belle et le Clochard": "Bella Notte;Belle nuit;He's a Tramp;We Are Siamese", "L'Étrange Noël de monsieur Jack": "This Is Halloween;Bienvenue à Halloween;What's This?;Jack's Lament", "Rebelle": "Touch the Sky;Learn Me Right", "Les Mondes de Ralph": "When Can I See You Again?", "Wish : Asha et la bonne étoile": "This Wish", "Camp Rock": "This Is Me", "High School Musical": "Breaking Free;We're All in This Together", "Descendants": "Rotten to the Core", "Là-haut": "Married Life", "Moi, moche et méchant 2": "Happy", "Le Prince d'Égypte": "When You Believe", "Anastasia": "Once Upon a December;Loin du froid de décembre;Journey to the Past", "KPop Demon Hunters": "Golden;Soda Pop;Your Idol;How It's Done;Takedown"};
