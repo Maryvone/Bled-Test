@@ -886,7 +886,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 #buzzOv>#bzClose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:2;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:#1D1D21;color:#fff}
 #buzzOv>#bzClose[hidden]{display:none}
 #bzActs.ko .half:first-child ~ .ghost:last-child:nth-child(3){grid-column:1/-1}
-#buzzOv:has(#bzVoice.ko:not(.no)) h2{display:none}#buzzOv:has(#bzVoice.no) h2{max-width:560px;text-wrap:balance}#buzzOv:has(#bzVoice.no) .stop{color:#FFC400;font-size:clamp(60px,20vw,110px)}
+@media (orientation:portrait){#bzActs.ko .main:not(.half) + .ghost:last-child{grid-column:1/-1}}#buzzOv:has(#bzVoice.ko:not(.no)) h2{display:none}#buzzOv:has(#bzVoice.no) h2{max-width:560px;text-wrap:balance}#buzzOv:has(#bzVoice.no) .stop{color:#FFC400;font-size:clamp(60px,20vw,110px)}
 @media (orientation:landscape){#bzActs.ko:has(>.half):not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}#bzActs.ko .half:first-child ~ .ghost:last-child:nth-child(3){grid-column:auto!important}#bzActs.ko button:only-child{grid-column:1/-1!important}}
 /* petits dessins qui s'échappent du buzzer et s'effacent */
 #buzzer .tip{z-index:2}#buzzer .bn{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;opacity:0;pointer-events:none;z-index:-1}
@@ -2052,11 +2052,11 @@ function loadBeats(t){   // une seule analyse par morceau ; en cas d'échec, l'o
   function ring(u, f, col, r1){
     if(u <= 0 || u >= 1) return;
     const r = 143 + (r1 - 143) * (1 - Math.pow(1 - u, 1.9));                       // part vite, ralentit
-    const a = f * Math.min(1, u / .04) * Math.pow(1 - u, 1.7);                     // s'efface en s'éloignant
+    const a = f * Math.min(1, u / .04) * Math.pow(1 - u, 3.6);                     // s'efface en s'éloignant
     cx.beginPath(); cx.arc(S / 2, S / 2, r, 0, 7); cx.lineWidth = .8 + 2.6 * f * Math.sin(Math.PI * Math.min(1, u * 1.15)); cx.strokeStyle = 'rgba(' + col + ',' + (a * .95).toFixed(3) + ')'; cx.stroke();
   }
   function draw(now){
-    const r1 = tv.matches ? 215 : 305, tr = game && game.cur && game.cur.track;
+    const r1 = tv.matches ? 215 : 250, tr = game && game.cur && game.cur.track;
     let B = tr && tr.beats; const m = audio.currentTime;
     if((!B || !B.length) && tr && tr.bpm >= 50 && tr.bpm <= 200) B = tr.pulse = tr.pulse || Array.from({length:Math.floor(tr.bpm / 2)}, (_, i) => [i * 60 / tr.bpm, .8]);   // au moins le bon tempo
     cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, S, S);
@@ -2235,7 +2235,7 @@ function listen(p, tries = 0){
     }
     rec = null; try{ r.abort(); }catch(e){} const no = !msg && !!heard[0]; $('bzVoice').className = 'on ko' + (no ? ' no' : ''); if(no){ $('bzStop').textContent = NOPE[nope % NOPE.length]; $('bzQ').textContent = VANNES[nope++ % VANNES.length]; $('bzStop').classList.remove('nm'); } $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
     $('bzActs').innerHTML = '';
-    choices(p, heard[0]);
+    choices(p, heard[0]); if(!p) act('ghost', 'Reprendre le jeu', resumeBuzz);
     $('bzMic').disabled = false; $('bzMic').setAttribute('aria-label', 'Réessayer de répondre'); $('bzHint').textContent = 'Touche le micro pour réessayer';
     $('bzMic').onclick = () => { $('bzActs').innerHTML = ''; choices(p); listen(p); };
   };
