@@ -179,6 +179,7 @@ BT.apply();
   
 </header>
 
+<button type="button" id="maj" hidden>Nouvelle version du jeu : touche ici pour mettre à jour</button>
 <div id="msg"></div>
 
 <section id="vLobby">
@@ -768,11 +769,13 @@ body.joining>.wrap{padding:0;max-width:none}body.joining>.wrap>*:not(#vJoin){dis
 #joinBuzz .face{inset:8% 12% 19%;background:linear-gradient(#FF3B3F,#E0142A);box-shadow:0 20px 0 #8E0A1C;color:#fff}
 #joinBuzz .face em{font:900 clamp(44px,15vw,72px)/1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:2px}
 #joinBuzz:active:not(:disabled) .face{transform:translateY(16px);box-shadow:0 4px 0 #8E0A1C}
-.jm{min-height:92px;text-align:center}.jm b,.jm span{display:block;overflow-wrap:anywhere}.jm b{font:700 34px/1.1 'Baloo 2',sans-serif}.jm span{font-size:18px;font-weight:600;margin-top:4px}
+.jm{min-height:92px;text-align:center;width:100%;max-width:560px}.jm b,.jm span{display:block;overflow-wrap:anywhere}.jm b{font:700 34px/1.1 'Baloo 2',sans-serif}.jm span{font-size:18px;font-weight:600;margin-top:4px}
 body[data-js="me"] #vJoin{background:#0E7A3C}body[data-js="me"] #joinBuzz{opacity:1}
 body[data-js="stop"] #vJoin{background:#4A0F1D}
 @media (orientation:landscape) and (max-height:620px){#joinPad:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr}#joinBuzz{width:78dvh;grid-row:1/3}}
 
+.moved{position:fixed;inset:0;z-index:99;background:#0E0E11;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;font-size:20px;font-weight:700}.moved p{margin:0}.moved button{min-height:56px;padding:8px 26px;border:0;border-radius:16px;background:linear-gradient(100deg,#EB1560,#8A2BE2);color:#fff;font-size:18px;font-weight:700}.moved small{font-size:14px;font-weight:400;color:#C4C4CC}
+#maj{display:block;width:100%;min-height:56px;margin:0 0 14px;border:0;border-radius:16px;background:#FFC400;color:#0E0E11;font-size:17px;font-weight:700}#maj[hidden]{display:none}body.ingame #maj{display:none}
 /* salle d'attente */
 #roomBig:not([hidden]){justify-content:flex-start}#roomBig>:first-child{margin-top:auto}#roomBig>:last-child{margin-bottom:auto}#roomBig #bigQr{width:min(50vw,25dvh);padding:12px}#roomBig .wr{width:min(100%,420px)}#roomBig #bigCode{font-size:58px}#roomBig h2{font-size:36px}
 #waitList{display:grid;gap:8px;margin:0 0 16px}.wp{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 8px 8px 16px;border-radius:16px;background:#1F1F25;text-align:left;font-weight:700;font-size:18px;color:#fff}
@@ -780,13 +783,13 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 .wp>span{flex:1;min-width:0;overflow-wrap:anywhere}.wp small{display:block;font-size:14px;font-weight:400;color:#C4C4CC}.wp.on small{color:#5BE39B}.wp button{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid #4A4A55;background:transparent;color:#fff;font-size:14px;flex:none}
 .wp.me::before{background:#1FC46A;border-color:#1FC46A}.wp.me small{color:#5BE39B}.wb{display:flex;gap:8px;flex:none}.wp.two{flex-wrap:wrap;padding:12px 12px 12px 16px}.wp.two>span{flex:1 0 calc(100% - 26px)}.wp.two .wb{width:100%}.wb button{flex:1}.wp .moi{background:linear-gradient(100deg,#EB1560,#8A2BE2);border-color:transparent;background-origin:border-box}
 #roomBig #bigShare{width:100%;min-height:52px;margin:4px 0 12px;border-radius:18px;font-size:17px;font-weight:700;background:#fff;color:#0E0E11;border:0}#roomBig #shareMsg{margin:-2px 0 12px;font-size:15px;color:#FFC400;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#shareMsg:empty{display:none}
-#roomBig #waitNote{margin:8px 0 2px;font-size:14px;color:#C4C4CC}#waitNote[hidden]{display:none}
+#roomBig #waitAsk{margin:0 0 14px;font-size:16px;font-weight:700;color:#FFC400}#waitAsk:empty{display:none}#roomBig #waitKeep{margin:0 0 14px;font-size:14px;color:#C4C4CC}#roomBig #waitNote{margin:8px 0 2px;font-size:14px;color:#C4C4CC}#waitNote[hidden]{display:none}
 #waitGo,#roomBig #bigClose{width:100%;min-height:58px;font-size:19px;border-radius:18px}#roomBig #waitGo:disabled{opacity:1;background:#2B2B32!important;color:#C4C4CC!important;box-shadow:none}@media (orientation:landscape){#roomBig #bigQr{width:min(40vw,76dvh)}}#roomBig #bigClose{margin-top:10px;background:transparent;border:2px solid #3A3A43;color:#fff;font-size:16px;min-height:50px}
 #roomOpen #roomClose{grid-column:1/-1;min-height:46px;font-size:14px;background:transparent}
 #roomLive{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#FFC400;color:#0E0E11;font-weight:700;text-align:center}#roomLive[hidden]{display:none}
 .score .r+span.off::after{content:" · déconnecté";font-size:.75em;font-weight:600;opacity:.75}
 #joinNet{margin:0;color:#C4C4CC;text-align:center}#joinNet:empty{display:none}.jq{margin:0 0 10px;font-size:20px;font-weight:700}#joinNames{display:grid;gap:10px}
-#joinForm #joinNames button{min-height:58px;font-size:20px;background:#2B2B32;border:2px solid #EB1560;box-shadow:none;color:#fff;overflow-wrap:anywhere}#joinForm #joinNames button:disabled{border-color:#3A3A43;color:#A0A0AC;opacity:1;font-size:17px}
+#joinForm #joinNames button{min-height:58px;font-size:20px;background:#2B2B32;border:2px solid #EB1560;box-shadow:none;color:#fff;overflow-wrap:anywhere}#joinForm #joinNames button:disabled{background:#1B1B20!important;border-color:#3A3A43;color:#A0A0AC;opacity:1;font-size:17px}
 #joinWait:not([hidden]){width:100%;max-width:420px;display:grid;gap:8px}
 @media (orientation:landscape) and (max-height:620px){#joinPad #joinWait{grid-row:1/4;grid-column:1!important;width:46vw}#roomBig>:first-child,#roomBig>:last-child{margin:auto 0}}
 /* réponse sur le téléphone du joueur */
@@ -1044,10 +1047,10 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   </div>
 </section>
 
-<div id="roomBig" role="dialog" aria-modal="true" aria-label="Salle d’attente" hidden><div id="bigQr"></div><div class="wr"><h2>Salle d’attente</h2><p>Scanne le QR code, ou va sur <b id="bigUrl"></b> et tape le code</p><div id="bigCode"></div><button type="button" id="bigShare">Envoyer le lien</button><p id="shareMsg" role="status"></p><p id="bigWho" aria-live="polite"></p><div id="waitList"></div><button type="button" class="btn-hot" id="waitGo">Lancer la partie</button><p id="waitNote" hidden>Les absents pourront rejoindre en cours de partie.</p><button type="button" id="bigClose">Retour aux réglages</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><p id="joinNet" role="status"></p><label class="jf"><input type="checkbox" id="joinFar"><span>Je joue à distance<small>La musique sort aussi de ce téléphone. À laisser décoché si tu es dans la même pièce.</small></span></label><div id="joinPick" hidden><p class="jq">Qui es-tu ?</p><div id="joinNames"></div></div><label for="joinName" id="joinNameLbl">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" aria-label="Buzzer" disabled></button><div id="joinWait" hidden></div><div id="joinSay" hidden><button type="button" id="sayMic" aria-label="Répondre au micro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><p id="sayLive" aria-live="polite"></p><form id="sayForm"><input id="sayText" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Ou écris ta réponse" aria-label="Écris ta réponse"><button type="submit">Valider</button></form><div id="sayKo"><button type="button" id="sayRetry">Réessayer</button><button type="button" id="sayPass">Je passe</button></div></div><div id="joinAns" hidden><img id="joinCover" alt=""><b id="joinTitle"></b><span id="joinArtist"></span></div><div class="jm"><div aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div><div id="joinClue"></div></div><button type="button" id="joinSnd" aria-pressed="false"></button></div></section>
+<div id="roomBig" role="dialog" aria-modal="true" aria-label="Salle d’attente" hidden><div id="bigQr"></div><div class="wr"><h2>Salle d’attente</h2><p>Scanne le QR code, ou va sur <b id="bigUrl"></b> et tape le code</p><div id="bigCode"></div><button type="button" id="bigShare">Envoyer le lien</button><p id="shareMsg" role="status"></p><p id="bigWho" aria-live="polite"></p><p id="waitKeep">Garde cet écran affiché : si tu changes d’appli, les joueurs attendent ton retour.</p><div id="waitList"></div><p id="waitAsk" role="status"></p><button type="button" class="btn-hot" id="waitGo">Lancer la partie</button><p id="waitNote" hidden>Les absents pourront rejoindre en cours de partie.</p><button type="button" id="bigClose">Retour aux réglages</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><p id="joinNet" role="status"></p><label class="jf"><input type="checkbox" id="joinFar"><span>Je joue à distance<small>La musique sort aussi de ce téléphone. À laisser décoché si tu es dans la même pièce.</small></span></label><div id="joinPick" hidden><p class="jq">Qui es-tu ?</p><div id="joinNames"></div></div><label for="joinName" id="joinNameLbl">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" aria-label="Buzzer" disabled></button><div id="joinWait" hidden></div><div id="joinSay" hidden><button type="button" id="sayMic" aria-label="Répondre au micro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><p id="sayLive" aria-live="polite"></p><form id="sayForm"><input id="sayText" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Ou écris ta réponse" aria-label="Écris ta réponse"><button type="submit">Valider</button></form><div id="sayKo"><button type="button" id="sayRetry">Réessayer</button><button type="button" id="sayPass">Je passe</button></div></div><div id="joinAns" hidden><img id="joinCover" alt=""><b id="joinTitle"></b><span id="joinArtist"></span></div><div class="jm"><div aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div><div id="joinClue"></div></div><button type="button" id="joinSnd" aria-pressed="false"></button></div></section>
 <div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><button type="button" id="bzClose" aria-label="Fermer et relancer la musique"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><button type="button" class="mic" id="bzMic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><div><p id="bzHeard" aria-live="polite"></p><span id="bzHint"></span></div></div><div id="bzList"></div><div id="bzActs"></div></div>
 
-<p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
+<p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer · <span id="btv"></span></p>
 </div>
 
 <script>
@@ -1882,7 +1885,8 @@ $('btnStart').addEventListener('click', async () => {
     $('themes').before($('msg')); $('msg').scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return;
   }
   $('vLobby').before($('msg')); error('');
-  if(roomOn() && missing().length) return bigRoom(true);   // on attend que tout le monde soit connecté
+  if(roomOn() && !room.go) return bigRoom(true);   // salon ouvert : on passe toujours par la salle d'attente
+  if(room) room.go = false;
   error('');
   audio2.src = SILENT; audio2.play().catch(()=>{});
   audio.src = SILENT; audio.play().catch(()=>{});   // débloque le son sur mobile
@@ -2616,7 +2620,7 @@ const loadLib = k => LIB[k].p = LIB[k].p || loadOne(LIB[k][0], LIB[k][1]).catch(
 const roomId = c => 'bledtest-' + c.toLowerCase();
 const newPeer = (id, token) => { const o = {config:{iceServers:[{urls:['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478']}]}, ...(window.BT_PEER || {}), ...(token ? {token} : {})}; return id ? new Peer(id, o) : new Peer(o); };
 /* Relais par messages (MQTT) : fonctionne même si les téléphones ne peuvent pas se joindre directement */
-function mqtt(url, onMsg, onState){
+function mqtt(url, onMsg, onState, will){   // will : [sujet, message] publié par le serveur si on disparaît
   const te = new TextEncoder(), td = new TextDecoder(), subs = new Set(), q = {ok:false};
   let ws = null, buf = new Uint8Array(0), pid = 1, dead = false, beat = null, last = 0, wait = 1000, timer = null;
   const str = s => { const b = te.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
@@ -2626,12 +2630,12 @@ function mqtt(url, onMsg, onState){
   function frame(h, b){
     const k = h >> 4;
     if(k === 2){ if(b[1]) return down(); q.ok = true; wait = 1000; subs.forEach(sub); onState(true); }
-    if(k === 3){ const n = (b[0] << 8) + b[1], t = td.decode(b.subarray(2, 2 + n)); let m; try{ m = JSON.parse(td.decode(b.subarray(2 + n + ((h >> 1 & 3) ? 2 : 0)))); }catch(e){ return; } onMsg(t, m); }
+    if(k === 3){ const n = (b[0] << 8) + b[1], t = td.decode(b.subarray(2, 2 + n)); const p = b.subarray(2 + n + ((h >> 1 & 3) ? 2 : 0)); let m = null; if(p.length) try{ m = JSON.parse(td.decode(p)); }catch(e){ return; } onMsg(t, m); }
   }
   function up(){
     if(dead || ws) return; buf = new Uint8Array(0); let w; try{ w = ws = new WebSocket(url, 'mqtt'); }catch(e){ ws = null; return; }
     w.binaryType = 'arraybuffer'; last = Date.now();
-    w.onopen = () => send(0x10, [...str('MQTT'), 4, 2, 0, 30, ...str('bt' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => x.toString(16)).join(''))]);
+    w.onopen = () => send(0x10, [...str('MQTT'), 4, will ? 0x26 : 2, 0, 30, ...str('bt' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => x.toString(16)).join('')), ...(will ? [...str(will[0]), ...str(JSON.stringify(will[1]))] : [])]);
     w.onmessage = e => {
       last = Date.now(); const a = new Uint8Array(e.data), c = new Uint8Array(buf.length + a.length); c.set(buf); c.set(a, buf.length); buf = c;
       for(;;){ if(buf.length < 2) return; let n = 0, i = 1, m = 1, d; do{ if(i >= buf.length) return; d = buf[i++]; n += (d & 127) * m; m *= 128; }while(d & 128); if(buf.length < i + n) return; const h = buf[0], b = buf.slice(i, i + n); buf = buf.slice(i + n); frame(h, b); if(ws !== w) return; }
@@ -2641,8 +2645,9 @@ function mqtt(url, onMsg, onState){
   }
   q.sub = t => { subs.add(t); if(q.ok) sub(t); };
   q.pub = (t, m) => send(0x30, [...str(t), ...te.encode(JSON.stringify(m))]);
-  q.wake = () => { if(!ws && !dead){ clearTimeout(timer); up(); } };
-  q.end = () => { dead = true; clearTimeout(timer); down(); };
+  q.keep = (t, m) => send(0x31, [...str(t), ...(m ? te.encode(JSON.stringify(m)) : [])]);   // fiche gardée par le serveur ; vide = effacée
+  q.wake = () => { if(ws && Date.now() - last > 15000) down(); if(!ws && !dead){ clearTimeout(timer); up(); } };
+  q.end = () => { send(0xE0, []); dead = true; clearTimeout(timer); down(); };
   up(); return q;
 }
 /* Deux serveurs publics de messages ; tous les téléphones écoutent les deux, le premier disponible sert */
@@ -2690,7 +2695,7 @@ async function openRoom(tries){
       if(room !== r || !m || typeof m !== 'object') return; const g = topic.split('/').pop(), k = ix + ':' + g, send = x => q.pub(RTOP(code) + '/g/' + g, x);
       let c = r.relays.get(k); if(!c || !c.open){ if(m.t === 'bye') return; if(m.t !== 'hello' && m.t !== 'look') return send({t:'who'}); c = relayConn(send, q); r.relays.set(k, c); }
       c.seen = Date.now(); roomData(c, m);
-    }, ok => { if(ok) ready(); });
+    }, ok => { if(ok){ ready(); r.card = ''; card(); } }, [RTOP(code) + '/info', {t:'info', st:'away', at:Date.now()}]);
     q.sub(RTOP(code) + '/h/+'); return q;
   });
   // chemin 2 : liaison directe, plus rapide quand les téléphones sont sur le même Wi-Fi
@@ -2708,6 +2713,12 @@ async function openRoom(tries){
   if(window.RTCPeerConnection) direct();
   setTimeout(() => { if(room === r && !r.url){ shutRoom(r); $('btnRoom').disabled = false; roomSay('Impossible d’ouvrir le salon. Vérifiez la connexion internet et réessayez.'); } }, 15000);
 }
+/* Fiche du salon : gardée par le relais, donc le salon se trouve même si ce téléphone est en veille */
+function card(){
+  if(!room || !room.nets) return; const st = document.hidden && audio.paused ? 'away' : 'on', list = [...players, ...away].map(p => [p, linked(p) || p === me]), k = JSON.stringify([st, !!game, list, Math.floor(Date.now() / 60000)]);
+  if(k === room.card) return; room.card = k; room.nets.forEach(q => { if(q.ok) q.keep(RTOP(room.code) + '/info', {t:'info', st, on:!!game, list, at:Date.now()}); });
+}
+setInterval(card, 1000); document.addEventListener('visibilitychange', () => setTimeout(card, 0)); window.addEventListener('pagehide', card);
 function shutRoom(r){ if(room === r) room = null; r.nets.forEach(q => q.end()); try{ if(r.peer) r.peer.destroy(); }catch(e){} }
 function roomData(c, m){
   if(!room || !m || typeof m !== 'object') return;
@@ -2756,6 +2767,8 @@ function drawRoom(){
   if(!room) return; const st0 = players.map(statOf), n = st0.filter(x => x === 'on' || x === 'me').length, tot = st0.filter(x => x !== 'solo').length, miss = missing(), cnt = 'Connectés : ' + n + ' sur ' + tot, noMe = !players.includes(me);
   $('roomCount').textContent = !players.length ? 'Aucun joueur' : cnt;
   $('bigWho').textContent = !players.length ? 'En attente des joueurs…' : miss.length ? cnt + ' · on attend ' + andList(miss) : 'Tout le monde est là !';
+  const inc = [...room.look.values()].filter(x => alive(x.conn)).length;   // ont le code, choisissent leur nom
+  $('waitAsk').textContent = inc ? (inc > 1 ? inc + ' joueurs sont en train de rejoindre…' : 'Un joueur est en train de rejoindre…') : players.length && !miss.length ? 'On attend d’autres joueurs ? Ils peuvent encore scanner ou taper le code.' : '';
   const html = players.map((p, i) => { const st = statOf(p); return '<div class="wp ' + st + (noMe && st !== 'on' ? ' two' : '') + '"><span>' + esc(p) + (st === 'me' ? ' (toi)' : '') + '<small>' + (st === 'me' ? 'Tu joues sur ce téléphone' : WS[st]) + '</small></span>' + (st === 'on' ? '' : st === 'me' ? '<button type="button" data-i="' + i + '" data-me="0">Ce n’est pas moi</button>' : '<div class="wb">' + (noMe ? '<button type="button" class="moi" data-i="' + i + '" data-me="1">C’est moi</button>' : '') + '<button type="button" data-i="' + i + '">' + (st === 'solo' ? 'L’attendre' : 'Sans téléphone') + '</button></div>') + '</div>'; }).join('');
   if(room.html !== html){ room.html = html; $('waitList').innerHTML = html; }
   $('waitGo').disabled = players.length <= miss.length; $('waitNote').hidden = !miss.length || $('waitGo').disabled;   // il suffit qu'une personne soit là
@@ -2765,15 +2778,38 @@ function kick(p){   // joueur retiré : son téléphone revient au choix du nom
   if(room) room.byId.forEach((x, id) => { if(x.name !== p) return; room.byId.delete(id); delete x.conn.btId; room.look.set(id, {conn:x.conn, last:'', out:true}); });
 }
 function closeRoom(){
+  if(room) room.nets.forEach(q => q.keep(RTOP(room.code) + '/info', null));
+  LS.set('host', null);
   const q = room; if(!q) return; shutRoom(q); try{ sessionStorage.removeItem('bt_room'); }catch(e){}
   $('roomOpen').hidden = true; $('btnRoom').hidden = false; $('btnRoom').disabled = false; $('roomLive').hidden = true; roomSay(''); renderPlayers();
 }
 $('roomClose').addEventListener('click', closeRoom);
+/* Un seul onglet mène la partie. Ouvrir son propre lien sur le même appareil reprend le salon ici, au lieu d'y entrer comme joueur */
+const tabId = Math.random().toString(36).slice(2), chan = 'BroadcastChannel' in window ? new BroadcastChannel('bledtest') : null;
+const noteRoom = () => { if(!room || !room.url) return; let tok = ''; try{ tok = sessionStorage.getItem('bt_tok') || ''; }catch(e){} LS.set('host', {code:room.code, tok, tab:tabId, at:Date.now(), game:!!game, players:[...players, ...away], themes:chosenThemes()}); };
+setInterval(noteRoom, 3000);
+if(chan) chan.onmessage = e => {
+  const d = e.data || {}; if(d.t !== 'take' || d.tab === tabId || !room || room.code !== d.code) return;
+  try{ audio.pause(); audio2.pause(); }catch(err){} clearInterval(timerId); stopNext(); stopVoice(); shutRoom(room); try{ sessionStorage.removeItem('bt_room'); }catch(err){}
+  const o = document.createElement('div'); o.className = 'moved'; o.innerHTML = '<p>Le salon est maintenant ouvert dans un autre onglet.<br>Tu peux fermer celui-ci.</p>'; document.body.appendChild(o);
+};
+function takeRoom(h){
+  try{ sessionStorage.setItem('bt_room', h.code); sessionStorage.setItem('bt_tok', h.tok); }catch(e){}
+  if(chan) chan.postMessage({t:'take', code:h.code, tab:tabId});
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  players = (h.players || []).filter(p => typeof p === 'string').slice(0, 40); renderPlayers();
+  setTimeout(() => { document.querySelectorAll('#themes input').forEach(x => { x.checked = (h.themes || []).includes(THEMES[+x.value]); }); setupSummary(); }, 0);
+  openRoom();
+}
+function askTake(h){
+  const o = document.createElement('div'); o.className = 'moved'; o.innerHTML = '<p>Cette partie est déjà lancée sur cet appareil, dans un autre onglet.<br>Retourne sur cet onglet pour continuer.</p><button type="button">Tout reprendre ici</button><small>La partie en cours sera arrêtée.</small>';
+  o.querySelector('button').addEventListener('click', () => { o.remove(); takeRoom(h); }); document.body.appendChild(o);
+}
 $('waitList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'), p = b && players[+b.dataset.i]; if(!p) return; if(b.dataset.me) setMe(b.dataset.me === '1' ? p : ''); else { if(!solo.delete(p)) solo.add(p); LS.set('solo', [...solo]); } drawRoom(); });
 $('themes').parentElement.addEventListener('click', () => setTimeout(() => { if($('msg').nextElementSibling === $('themes') && chosenThemes().length) error(''); }, 0));
 $('waitGo').addEventListener('click', () => {   // la partie se lance sans les absents
   const m = missing(); if(!players.length || m.length >= players.length) return drawRoom();
-  away = m; players = players.filter(p => !m.includes(p)); renderPlayers(); bigRoom(false); $('btnStart').click();
+  away = m; players = players.filter(p => !m.includes(p)); renderPlayers(); bigRoom(false); room.go = true; $('btnStart').click();
 });
 function roomState(p){
   const cur = game && game.cur, tot = game ? (totals(true).find(x => x.p === p) || {}).s || 0 : 0, base = {t:'state', name:p, pts:tot};
@@ -2801,7 +2837,7 @@ function farState(){
 }
 function roomTick(){
   if(!room) return; const now = Date.now();
-  const who = players.map(linked).join() + !!game; if(who !== room.who){ room.who = who; renderPlayers(); if(game && game.cur) renderBoard(); }   // quelqu'un arrive ou part
+  const who = players.map(linked).join() + !!game + [...room.look.values()].filter(x => alive(x.conn)).length; if(who !== room.who){ room.who = who; renderPlayers(); if(game && game.cur) renderBoard(); }   // quelqu'un arrive ou part
   room.look.forEach((x, id) => {
     if(!x.conn.open) return room.look.delete(id);
     const o = {t:'names', on:!!game, list:[...players, ...away].map(p => [p, [...room.byId].some(([k, y]) => k !== id && y.name === p && alive(y.conn)) || p === me])}, s = JSON.stringify(o);
@@ -2921,14 +2957,17 @@ function startJoiner(code){
     const a = far && s.ans; $('joinAns').hidden = !a; const mine = s.s === 'stop' && s.who === s.name && s.a; answer(mine || null); $('joinBuzz').hidden = !!a || (!!mine && mine.st !== 'ok');
     if(a){ $('joinTitle').textContent = a.n; $('joinArtist').textContent = a.a; if($('joinCover').getAttribute('src') !== a.i) $('joinCover').src = a.i; if(!s.won) msg('', s.head); }
     const lob = s.s === 'lobby' && Array.isArray(s.w), lw = lob ? s.w : []; $('joinWait').hidden = !lob; if(lob) $('joinBuzz').hidden = true;
-    if(lob){ const off = lw.filter(x => x[1] === 'off').map(x => x[0]); msg('Tu es dans la partie !', off.length ? 'On attend ' + andList(off) : 'Tout le monde est là, ça va commencer');
+    if(lob){ const off = lw.filter(x => x[1] === 'off').map(x => x[0]); msg('Tu es dans la partie !', off.length ? 'On attend ' + andList(off) : 'La musique démarre quand la partie est lancée sur le téléphone principal');
       $('joinWait').innerHTML = lw.map(x => '<div class="wp ' + (x[1] in WS ? x[1] : 'off') + '"><span>' + esc(x[0]) + (x[0] === s.name ? ' (toi)' : '') + '<small>' + esc(WS[x[1]] || '') + '</small></span></div>').join(''); }
     $('joinClue').textContent = far && s.clue || ''; sound(s.m, s.nx); clock(s.z);
   }
   function lost(t){ clock(null); if(!j.name) $('joinNet').textContent = 'Connexion à la partie…'; sound(null); $('joinWait').hidden = true; answer(null); $('joinBuzz').hidden = false; $('joinAns').hidden = true; document.body.dataset.js = 'lost'; $('joinBuzz').disabled = true; msg('Connexion…', t || 'On te reconnecte'); }
   let timer = null, plan = null;
   const retry = ms => { clearTimeout(timer); timer = setTimeout(link, ms); };
-  const why = () => !j.since || Date.now() - j.since < 12000 ? '' : (j.srv ? 'La partie ne répond pas. Vérifie qu’elle est ouverte sur le téléphone principal.' : 'Cet appareil bloque la connexion au jeu.') + ' Sinon, ouvre ' + location.host + ' dans Chrome ou Safari, pas dans une appli de messagerie.';
+  const why = () => {
+    if(j.info) return j.info.st === 'away' ? 'Salon trouvé ! Le téléphone principal a quitté le jeu : remets Bled test à l’écran dessus, tu entreras tout seul.' : Date.now() - j.since > 9000 ? 'Salon trouvé ! On attend la réponse du téléphone principal : garde Bled test affiché dessus.' : '';
+    return !j.since || Date.now() - j.since < 12000 ? '' : j.srv ? '' : 'Cet appareil bloque la connexion au jeu. Ouvre ' + location.host + ' dans Chrome ou Safari, pas dans une appli de messagerie.';
+  };
   const wait = () => { lost(why() || (j.state ? '' : 'Un instant')); if(!j.name && why()) $('joinNet').textContent = why(); };
   const hello = c => c.send(j.name ? {t:'hello', id, name:j.name, far} : {t:'look', id});   // d'abord la liste des joueurs, puis le nom choisi
   function names(m){
@@ -2936,24 +2975,35 @@ function startJoiner(code){
     if(m.out){ j.name = ''; j.state = null; sound(null); answer(null); $('joinPad').hidden = true; $('joinForm').hidden = false; }
     document.body.dataset.js = ''; $('joinCodeBox').hidden = true; $('joinErr').textContent = ''; const l = (Array.isArray(m.list) ? m.list : []).slice(0, 40);
     $('joinNet').textContent = m.out ? 'Tu as été retiré de la partie' : m.on ? 'La partie a déjà commencé, tu peux la rejoindre' : '';
+    pick(l);
+  }
+  function pick(l){
     $('joinPick').hidden = !l.length; $('joinNameLbl').textContent = l.length ? 'Pas dans la liste ? Ton pseudo' : 'Ton pseudo'; if(l.length && document.activeElement !== $('joinName')) $('joinName').value = '';
     $('joinNames').replaceChildren(...l.map(([n, busy]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n + (busy ? ' · déjà connecté' : ''); b.disabled = !!busy; b.addEventListener('click', () => enter(String(n))); return b; }));
+  }
+  function info(m){   // fiche du salon : connue même si le téléphone principal dort
+    if(!m){ j.info = null; return; }   // salon fermé exprès
+    if(m.t !== 'info' || Date.now() - m.at > 6 * 3600e3) return;
+    const old = j.info; if(old && old.at > m.at && old.list && !m.list && m.st !== 'away') return;
+    j.info = {...m, list:m.list || (old && old.list) || []};
+    if(!j.name && !j.seen){ $('joinCodeBox').hidden = true; $('joinErr').textContent = ''; pick(j.info.list.slice(0, 40).filter(Array.isArray)); }
+    if(good()) return; if(m.st === 'on' && (!old || old.st !== 'on' || !j.since)){ j.since = Date.now(); j.tries = 0; link(); } else { wait(); if(!j.since) retry(1000); }
   }
   function got(m){ if(m && m.t === 'names') return names(m); if(m && m.t === 'beats'){ beat = Array.isArray(m.b) ? {k:m.k, b:m.b} : null; return; } if(m && m.t === 'state' && j.name){ clearTimeout(timer); clearTimeout(plan); j.miss = j.since = 0; draw(m); } }
   // je choisis le chemin c ; l'ancien est abandonné
   function use(c){ const o = j.conn; if(o === c) return; j.conn = c; if(o) try{ if(o.relay) o.open = false; else o.close(); }catch(e){} hello(c); }
   function drop(){ const c = j.conn; j.conn = null; clearTimeout(plan); if(c) try{ if(c.relay && c.open) c.send({t:'bye'}); c.close(); }catch(e){} }
   function notFound(){
-    clearTimeout(timer); drop(); j.miss = j.since = 0; j.name = ''; j.seen = false; $('joinNet').textContent = ''; $('joinPick').hidden = true; $('joinPad').hidden = true; $('joinForm').hidden = $('joinCodeBox').hidden = false; $('joinCode').value = code.toUpperCase(); $('joinErr').textContent = 'Partie introuvable. Vérifie que le code est bien celui affiché sur le téléphone principal.';
+    clearTimeout(timer); drop(); j.miss = j.since = 0; j.name = ''; j.seen = false; $('joinNet').textContent = ''; $('joinPick').hidden = true; $('joinPad').hidden = true; $('joinForm').hidden = $('joinCodeBox').hidden = false; $('joinCode').value = code.toUpperCase(); $('joinErr').textContent = 'Aucun salon ouvert avec ce code. Vérifie les 4 lettres sur le téléphone principal : tu entreras dès qu’il sera ouvert.';
   }
   const good = () => j.conn && j.conn.open && (j.state || j.seen) && document.body.dataset.js !== 'lost';
   const gid = Array.from(crypto.getRandomValues(new Uint8Array(8)), x => x.toString(36)).join('');
   function openNets(){
-    if(j.nets && j.netCode === code) return; if(j.nets) j.nets.forEach(q => q.end()); const cd = j.netCode = code;
+    if(j.nets && j.netCode === code) return; if(j.nets) j.nets.forEach(q => q.end()); const cd = j.netCode = code; j.info = null;
     j.nets = RELAYS.map(u => {
-      const q = mqtt(u, (t, m) => { const c = j.conn; if(j.netCode !== cd || !m || !c || !c.relay || c.net !== q) return; c.seen = Date.now(); if(m.t === 'who') hello(c); else got(m); },
+      const q = mqtt(u, (t, m) => { if(j.netCode === cd && /\/info$/.test(t)) return info(m); const c = j.conn; if(j.netCode !== cd || !m || !c || !c.relay || c.net !== q) return; c.seen = Date.now(); if(m.t === 'who') hello(c); else got(m); },
         ok => { if(ok && j.netCode === cd){ j.srv = true; relay(); } });
-      q.sub(RTOP(cd) + '/g/' + gid); return q;
+      q.sub(RTOP(cd) + '/g/' + gid); q.sub(RTOP(cd) + '/info'); return q;
     });
   }
   function relay(){   // passe par le relais tant que la liaison directe n'est pas établie
@@ -2981,14 +3031,14 @@ function startJoiner(code){
   function link(){
     if(!code || good()) return;
     j.since = j.since || Date.now(); j.tries = (j.tries || 0) + 1;
-    if(!j.state && !j.seen && j.srv && Date.now() - j.since > 14000 && (j.nets || []).some(q => q.ok)) return notFound();
+    if(!j.info && !j.state && !j.seen && j.srv && Date.now() - j.since > 14000 && (j.nets || []).some(q => q.ok)) return notFound();
     wait(); openNets(); openPeer();
     if(j.conn && j.conn.open){ if(j.conn.relay && j.tries % 2){ j.turn = (j.turn || 0) + 1; j.conn.open = false; relay(); } else hello(j.conn); } else relay();   // sans réponse : on redemande, puis on essaie l'autre relais
     direct(); retry(3000);
   }
   setInterval(() => {
     const c = j.conn; if(!c || !c.open) return;
-    if(Date.now() - c.seen > 16000){ drop(); lost(); j.since = Date.now(); return retry(100); }
+    if(Date.now() - c.seen > 12000){ drop(); j.since = Date.now(); wait(); return retry(100); }
     c.send({t:'ping'});
   }, 5000);
   window.addEventListener('pagehide', () => { try{ if(j.conn && j.conn.open) j.conn.send({t:'bye'}); }catch(e){} });
@@ -3015,7 +3065,11 @@ function startJoiner(code){
 }
 // page principale rechargée : le salon se rouvre tout seul avec le même code
 if(!new URLSearchParams(location.search).has('salon')) try{ if(sessionStorage.getItem('bt_room')) openRoom(); }catch(e){}
-{ const c = (new URLSearchParams(location.search).get('salon') || '').toLowerCase(); if(/^[a-z0-9]{4,10}$/.test(c)) startJoiner(c); }
+{ const c = (new URLSearchParams(location.search).get('salon') || '').toLowerCase(); if(/^[a-z0-9]{4,10}$/.test(c)){
+    const h = LS.get('host', null);
+    if(h && h.code === c && Date.now() - h.at < 6 * 3600e3){ if(h.game && Date.now() - h.at < 90e3) askTake(h); else takeRoom(h); }
+    else startJoiner(c);
+  } }
 $('btnJoin').addEventListener('click', () => { closeRoom(); startJoiner(''); window.scrollTo(0, 0); $('joinCode').focus(); });
 Object.keys(NUMS).forEach(id => { $(id).value = LS.get(id, $(id).defaultValue); });
 $('useDz').checked = LS.get('useDz', true);
@@ -3060,6 +3114,21 @@ if(!LS.get('seen', false) && !joiner){ $('setup').open = true; LS.set('seen', tr
   draw();
 })();
 window.BT_OK = true;
+/* Mise à jour : une page restée ouverte repère qu'une version plus récente est en ligne */
+(function(){
+  var V = 19, el = document.getElementById('btv'), maj = document.getElementById('maj'), t0 = Date.now(), last = 0; el.textContent = 'version ' + V;
+  function go(){ location.replace(location.pathname + '?maj=' + Date.now() + (/[?&]salon=([a-z0-9]+)/i.test(location.search) ? '&salon=' + RegExp.$1 : '')); }
+  function check(){
+    if(Date.now() - last < 20000) return; last = Date.now();
+    fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(x){
+      var m = x.match(/var V = (\d+), el/); if(!m || +m[1] <= V) return;
+      if(Date.now() - t0 < 6000 && !/[?&]maj=/.test(location.search)) return go();   // page tout juste ouverte : on recharge sans rien demander
+      maj.hidden = false;
+    }).catch(function(){});
+  }
+  maj.addEventListener('click', go); check(); setInterval(function(){ if(!document.hidden) check(); }, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) check(); });
+})();
 </script>
 <script>
 if(!window.BT_OK){ var bto = document.createElement('div'); bto.setAttribute('style', 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:999;background:#0E0E11;color:#fff;padding:60px 24px;font:20px/1.4 sans-serif;text-align:center'); bto.textContent = 'Le jeu ne peut pas s\u2019ouvrir ici : ce navigateur est trop ancien. Ouvre ' + location.host + ' dans Chrome, ou mets la tablette \u00e0 jour.'; document.body.appendChild(bto); }
