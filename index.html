@@ -777,6 +777,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 #waitList{display:grid;gap:8px;margin:0 0 16px}.wp{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 8px 8px 16px;border-radius:16px;background:#1F1F25;text-align:left;font-weight:700;font-size:18px;color:#fff}
 .wp::before{content:"";width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #8A8A96;box-sizing:border-box}.wp.on::before{background:#1FC46A;border-color:#1FC46A}.wp.solo::before{background:#8A8A96}
 .wp>span{flex:1;min-width:0;overflow-wrap:anywhere}.wp small{display:block;font-size:14px;font-weight:400;color:#C4C4CC}.wp.on small{color:#5BE39B}.wp button{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid #4A4A55;background:transparent;color:#fff;font-size:14px;flex:none}
+.wp.me::before{background:#1FC46A;border-color:#1FC46A}.wp.me small{color:#5BE39B}.wb{display:flex;gap:8px;flex:none}.wp.two{flex-wrap:wrap;padding:12px 12px 12px 16px}.wp.two>span{flex:1 0 calc(100% - 26px)}.wp.two .wb{width:100%}.wb button{flex:1}.wp .moi{background:linear-gradient(100deg,#EB1560,#8A2BE2);border-color:transparent;background-origin:border-box}
 #waitGo,#roomBig #bigClose{width:100%;min-height:58px;font-size:19px;border-radius:18px}#roomBig #waitGo:disabled{opacity:1;background:#2B2B32!important;color:#C4C4CC!important;box-shadow:none}@media (orientation:landscape){#roomBig #bigQr{width:min(40vw,76dvh)}}#roomBig #bigClose{margin-top:10px;background:transparent;border:2px solid #3A3A43;color:#fff;font-size:16px;min-height:50px}
 #roomOpen #roomClose{grid-column:1/-1;min-height:46px;font-size:14px;background:transparent}
 #roomLive{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#FFC400;color:#0E0E11;font-weight:700;text-align:center}#roomLive[hidden]{display:none}
@@ -2302,7 +2303,12 @@ async function askMic(){   // demande le micro avant la partie, pas en plein jeu
   catch(e){ $('voice').checked = false; LS.set('voice', false); $('voiceNote').textContent = 'Micro refusé : on joue avec les boutons +1 et +2. Pour la voix, autorisez le micro pour ce site puis recochez.'; return false; }
 }
 $('voice').addEventListener('change', () => { LS.set('voice', $('voice').checked); if($('voice').checked) askMic(); });
-$('buzzer').addEventListener('click', buzz);
+$('buzzer').addEventListener('click', () => {
+  const cur = game && game.cur; if(!cur || !roomOn() || !players.includes(me) || linked(me) || !players.every(p => p === me || linked(p))) return buzz();
+  if((cur.out || []).includes(me)){ $('buzzTip').textContent = 'Raté pour toi, attends la prochaine chanson'; return; }
+  if(audio.paused){ if(cur.started && !cur.revealed && !peek){ buzz(); pickPlayer(me); } return; }
+  remoteBuzz(me, null);
+});
 $('bzClose').addEventListener('click', resumeBuzz);
 $('bzList').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(b && game && game.cur) pickPlayer(players[+b.dataset.p]); });
 function pickPlayer(p){
@@ -2597,8 +2603,10 @@ let room = null, joiner = null;   // room : {code, peer, byId: Map(identifiant d
 const alive = c => !!c && c.open && Date.now() - (c.seen || 0) < 14000;   // chaque téléphone se signale toutes les 5 s
 const linked = p => !!room && [...room.byId.values()].some(x => x.name === p && alive(x.conn));
 const solo = new Set(LS.get('solo', []));   // joueurs sans téléphone : on ne les attend pas
+let me = LS.get('me', '');   // celui qui joue sur le téléphone principal : il n'a rien à scanner
+const setMe = p => { me = p; LS.set('me', p); if(solo.delete(p)) LS.set('solo', [...solo]); };
 const roomOn = () => !!room && !$('roomOpen').hidden && BT.cur.style === 'buzzer';
-const statOf = p => linked(p) ? 'on' : solo.has(p) ? 'solo' : 'off';
+const statOf = p => linked(p) ? 'on' : p === me ? 'me' : solo.has(p) ? 'solo' : 'off';
 const missing = () => players.length ? players.filter(p => statOf(p) === 'off') : [''];
 const gone = p => !!room && !linked(p) && [...room.byId.values()].some(x => x.name === p);
 const andList = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l[0] || '';
@@ -2643,7 +2651,7 @@ function roomData(c, m){
     if(old && old.conn !== c) try{ old.conn.close(); }catch(e){}
     if(old && old.name !== name){ if(!game){ if(old.made) players = players.filter(p => p !== old.name); } else if(!players.includes(name)) name = old.name; }   // on garde son score pendant la partie
     const made = old && old.name === name ? old.made : !players.includes(name);
-    room.byId.set(id, {name, conn:c, far:!!m.far, made}); room.look.delete(id); c.btId = id; room.last[id] = ''; if(solo.delete(name)) LS.set('solo', [...solo]);
+    room.byId.set(id, {name, conn:c, far:!!m.far, made}); room.look.delete(id); c.btId = id; room.last[id] = ''; if(name === me) setMe(''); if(solo.delete(name)) LS.set('solo', [...solo]);
     if(!players.includes(name)){ players.push(name); if(game && game.cur) game.cur.pts[name] = 0; }
     if(game && game.cur){ renderScoring(); renderBoard(); }
     renderPlayers(); roomTick();
@@ -2672,12 +2680,12 @@ function remoteBuzz(p, at, k){
   setTimeout(() => { if(duel === d) duel = null; if(game && game.cur === cur && !cur.revealed && !cur.asking && $('buzzOv').classList.contains('on')){ pickPlayer(d.p); roomTick(); } }, 500);
 }
 /* Salle d'attente : qui est là, qui manque */
-const WS = {on:'Connecté', solo:'Joue sans téléphone', off:'Pas encore connecté'};
+const WS = {on:'Connecté', me:'Sur le téléphone principal', solo:'Joue sans téléphone', off:'Pas encore connecté'};
 function drawRoom(){
-  if(!room) return; const n = players.filter(linked).length, miss = missing();
-  $('roomCount').textContent = !players.length ? 'Aucun joueur' : n + ' sur ' + players.length + (n > 1 ? ' connectés' : ' connecté');
-  $('bigWho').textContent = !players.length ? 'En attente des joueurs…' : miss.length ? n + ' sur ' + players.length + (n > 1 ? ' connectés' : ' connecté') : 'Tout le monde est là !';
-  const html = players.map((p, i) => { const st = statOf(p); return '<div class="wp ' + st + '"><span>' + esc(p) + '<small>' + WS[st] + '</small></span>' + (st === 'on' ? '' : '<button type="button" data-i="' + i + '">' + (st === 'solo' ? 'L’attendre' : 'Sans téléphone') + '</button>') + '</div>'; }).join('');
+  if(!room) return; const st0 = players.map(statOf), n = st0.filter(x => x === 'on' || x === 'me').length, tot = st0.filter(x => x !== 'solo').length, miss = missing(), cnt = 'Connectés : ' + n + ' sur ' + tot, noMe = !players.includes(me);
+  $('roomCount').textContent = !players.length ? 'Aucun joueur' : cnt;
+  $('bigWho').textContent = !players.length ? 'En attente des joueurs…' : miss.length ? cnt : 'Tout le monde est là !';
+  const html = players.map((p, i) => { const st = statOf(p); return '<div class="wp ' + st + (noMe && st !== 'on' ? ' two' : '') + '"><span>' + esc(p) + (st === 'me' ? ' (toi)' : '') + '<small>' + (st === 'me' ? 'Tu joues sur ce téléphone' : WS[st]) + '</small></span>' + (st === 'on' ? '' : st === 'me' ? '<button type="button" data-i="' + i + '" data-me="0">Ce n’est pas moi</button>' : '<div class="wb">' + (noMe ? '<button type="button" class="moi" data-i="' + i + '" data-me="1">C’est moi</button>' : '') + '<button type="button" data-i="' + i + '">' + (st === 'solo' ? 'L’attendre' : 'Sans téléphone') + '</button></div>') + '</div>'; }).join('');
   if(room.html !== html){ room.html = html; $('waitList').innerHTML = html; }
   $('waitGo').disabled = !!miss.length; $('waitGo').textContent = !miss.length ? 'Lancer la partie' : players.length ? 'On attend ' + andList(miss) : 'On attend les joueurs';
   const lostP = game ? players.filter(gone) : []; $('roomLive').hidden = !lostP.length; $('roomLive').textContent = andList(lostP) + (lostP.length > 1 ? ' sont déconnectés' : ' est déconnecté');
@@ -2690,7 +2698,7 @@ function closeRoom(){
   $('roomOpen').hidden = true; $('btnRoom').hidden = false; $('btnRoom').disabled = false; $('roomLive').hidden = true; roomSay(''); renderPlayers();
 }
 $('roomClose').addEventListener('click', closeRoom);
-$('waitList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'), p = b && players[+b.dataset.i]; if(!p) return; if(!solo.delete(p)) solo.add(p); LS.set('solo', [...solo]); drawRoom(); });
+$('waitList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'), p = b && players[+b.dataset.i]; if(!p) return; if(b.dataset.me) setMe(b.dataset.me === '1' ? p : ''); else { if(!solo.delete(p)) solo.add(p); LS.set('solo', [...solo]); } drawRoom(); });
 $('waitGo').addEventListener('click', () => { if(missing().length) return drawRoom(); bigRoom(false); $('btnStart').click(); });
 function roomState(p){
   const cur = game && game.cur, tot = game ? (totals(true).find(x => x.p === p) || {}).s || 0 : 0, base = {t:'state', name:p, pts:tot};
@@ -2721,7 +2729,7 @@ function roomTick(){
   const who = players.map(linked).join() + !!game; if(who !== room.who){ room.who = who; renderPlayers(); if(game && game.cur) renderBoard(); }   // quelqu'un arrive ou part
   room.look.forEach((x, id) => {
     if(!x.conn.open) return room.look.delete(id);
-    const o = {t:'names', on:!!game, list:players.map(p => [p, [...room.byId].some(([k, y]) => k !== id && y.name === p && alive(y.conn))])}, s = JSON.stringify(o);
+    const o = {t:'names', on:!!game, list:players.map(p => [p, [...room.byId].some(([k, y]) => k !== id && y.name === p && alive(y.conn)) || p === me])}, s = JSON.stringify(o);
     if(s !== x.last){ x.last = s; if(x.out){ o.out = true; x.out = false; } try{ x.conn.send(o); }catch(e){} }
   });
   room.byId.forEach((x, id) => {
