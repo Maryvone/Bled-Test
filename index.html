@@ -281,7 +281,7 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="found" aria-live="polite" hidden></div><div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><canvas id="onde" aria-hidden="true"></canvas><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><canvas id="onde" aria-hidden="true"></canvas><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
@@ -602,8 +602,6 @@ html.st-buzz{background:#0E0E11}
 .st-buzz .ctrl{gap:10px!important}.st-buzz .ctrl .ibtn{flex:0 1 58px}
 #buzzer .bh{left:16px;right:16px;top:-10px;bottom:20px;border:5px solid #FF1F7A;border-radius:120px 120px 40px 40px;opacity:0}
 #buzzer .bh:nth-child(2){border-color:#1E8BFF}#buzzer .bh:nth-child(3){border-color:#FFC400}
-#buzzer .bn{position:absolute;width:38px;height:38px;opacity:0;--up:-54px}
-#buzzer .bn1{left:-8px;top:66px}#buzzer .bn2{right:-8px;top:60px}#buzzer .bn3{left:6px;top:24px}#buzzer .bn4{right:4px;top:18px}
 .st-buzz #buzzer{margin-top:34px}
 @media (prefers-reduced-motion:no-preference){
   .st-buzz .snd #buzzer .bh{animation:bzhalo 2.7s linear infinite}
@@ -631,8 +629,6 @@ html.st-buzz{background:#0E0E11}
 .st-buzz #eqWrap,.st-buzz #clue,.st-buzz .stage>*:not(#hideBox){position:relative;z-index:1}
 #buzzer .bh,#buzzer .bn{pointer-events:none}
 #buzzer .bh{left:15px;right:15px;top:20px;bottom:auto;height:240px;border-radius:50%;border-width:4px}
-#buzzer .bn{width:46px;height:46px;--up:-90px}
-#buzzer .bn1{left:-34px;top:80px}#buzzer .bn2{right:-34px;top:70px}#buzzer .bn3{left:-14px;top:30px}#buzzer .bn4{right:-14px;top:20px}
 
 /* buzzer rond : anneau de temps, décompte au centre */
 .st-buzz #buzzer{width:250px;height:250px;zoom:1;margin:30px auto 44px;border-radius:50%}
@@ -646,7 +642,6 @@ html.st-buzz{background:#0E0E11}
 #buzzer:active .face{transform:translateY(8px);box-shadow:0 1px 0 #4F1590,inset 0 3px 0 rgba(255,255,255,.35)}
 .st-buzz #buzzer:active{translate:none}
 #buzzer.last .face{background:radial-gradient(circle at 50% 18%,#FFD23D,#FF7A1F 40%,#E3123C 100%);box-shadow:0 9px 0 #8A0820,inset 0 3px 0 rgba(255,255,255,.45)}
-#buzzer .bn1{left:-40px;top:70px}#buzzer .bn2{right:-40px;top:60px}#buzzer .bn3{left:-18px;top:14px}#buzzer .bn4{right:-18px;top:4px}
 .st-buzz #clue .m{letter-spacing:.09em}
 @media (prefers-reduced-motion:no-preference){
   .st-buzz .snd #buzzer:not(:active) .face{animation:bzbeat 1s ease-in-out infinite}
@@ -887,17 +882,16 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #clue .ck{color:#FFC400;font-size:16px}
 }
 @media (orientation:portrait) and (max-height:680px){.st-buzz body.ingame #hideBox>#clue:not(:empty){margin:8px 0 0!important;padding:7px 14px 9px;border-radius:18px}}
-/* quelques notes s'échappent de l'anneau et s'effacent */
-#buzzer .bn{position:absolute;width:38px;height:38px;opacity:0;pointer-events:none;z-index:1}
-#buzzer .bn1{left:2px;top:52px;right:auto;--x:-34px;--y:-52px;--r:-18deg}
-#buzzer .bn2{left:auto;right:2px;top:44px;--x:34px;--y:-48px;--r:18deg}
-#buzzer .bn3{left:-8px;top:150px;right:auto;--x:-26px;--y:-70px;--r:-12deg}
-#buzzer .bn4{left:auto;right:-8px;top:146px;--x:26px;--y:-74px;--r:14deg}
-@media (prefers-reduced-motion:no-preference){
-  .st-buzz .snd #buzzer .bn{animation:bznote 5.2s ease-out infinite}
-  .st-buzz .snd #buzzer .bn4{animation-delay:1.3s}.st-buzz .snd #buzzer .bn3{animation-delay:2.6s}.st-buzz .snd #buzzer .bn2{animation-delay:3.9s}
-}
-@keyframes bznote{0%{transform:scale(.5);opacity:0}9%{opacity:1}30%{opacity:.8}52%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.05);opacity:0}}
+/* écran « Stop ! » : croix pour relancer la musique, trois choix sans joueurs */
+#buzzOv>#bzClose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:2;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:#1D1D21;color:#fff}
+#buzzOv>#bzClose[hidden]{display:none}
+#bzActs.ko .half:first-child ~ .ghost:last-child:nth-child(3){grid-column:1/-1}
+#buzzOv:has(#bzVoice.ko) h2{display:none}
+@media (orientation:landscape){#bzActs.ko:has(>.half):not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}#bzActs.ko .half:first-child ~ .ghost:last-child:nth-child(3){grid-column:auto!important}#bzActs.ko button:only-child{grid-column:1/-1!important}}
+/* petits dessins qui s'échappent du buzzer et s'effacent */
+#buzzer .bn{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;opacity:0;pointer-events:none;z-index:1}
+@media (prefers-reduced-motion:no-preference){.st-buzz .snd #buzzer .bn{animation:bznote 6s ease-out var(--d) infinite}}
+@keyframes bznote{0%{transform:translate(var(--x0),var(--y0)) scale(.4);opacity:0}8%{opacity:1}30%{opacity:.85}50%,100%{transform:translate(var(--x1),var(--y1)) rotate(var(--r)) scale(1.1);opacity:0}}
 
 #onde{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;pointer-events:none;z-index:-1}
 
@@ -1002,7 +996,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 </section>
 
 <div id="roomBig" role="dialog" aria-modal="true" aria-label="Rejoindre la partie" hidden><div id="bigQr"></div><div><h2>Prends ton téléphone</h2><p>Scanne le QR code,<br>ou va sur <b id="bigUrl"></b>, touche « Rejoindre une partie » et tape</p><div id="bigCode"></div><p id="bigWho" aria-live="polite"></p><button type="button" class="btn-hot" id="bigClose">C’est bon</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><label for="joinName">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" disabled><span class="base"></span><span class="face"><em>BUZZ</em></span></button><div class="jm" aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div></div></section>
-<div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><button type="button" class="mic" id="bzMic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><div><p id="bzHeard" aria-live="polite"></p><span id="bzHint"></span></div></div><div id="bzList"></div><div id="bzActs"></div></div>
+<div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><button type="button" id="bzClose" aria-label="Fermer et relancer la musique"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><button type="button" class="mic" id="bzMic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><div><p id="bzHeard" aria-live="polite"></p><span id="bzHint"></span></div></div><div id="bzList"></div><div id="bzActs"></div></div>
 
 <p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
 </div>
@@ -1980,9 +1974,9 @@ function drawTimer(){
   const n2 = $('timer').textContent, t2 = $('timer2');
   if(t2.textContent !== n2){ t2.textContent = n2; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t2.animate?.([{transform:'scale(1.06)'},{transform:'none'}], {duration:250, easing:'ease-out'}); }
   $('buzzer').style.setProperty('--pc', Math.max(0, remaining / game.clip * 100).toFixed(1)); $('buzzer').classList.toggle('mid', remaining > 5 && remaining <= 10); $('buzzer').classList.toggle('last', remaining <= 5);
-  const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit)); $('buzzer').querySelectorAll('.ring3 path').forEach((b, i) => b.classList.toggle('off', i >= lit));
+  const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit)); $('buzzer').querySelectorAll('.ring3 path').forEach((b, i) => b.classList.toggle('off', i < 20 - lit));
   $('buzzer').disabled = !game.cur || !game.cur.started;
-  $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
+  $('ringArc').style.strokeDashoffset = (-502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
 }
 function roundHead(){
   $('roundLbl').textContent = 'Tour\u00a0' + (game.rounds.length + 1) + '\u00a0/\u00a0' + game.total;
@@ -1999,6 +1993,21 @@ $('eqBars').innerHTML = [4,7,5,9,6,8,4,7,10,6,8,5,9,7,4,8,6,9,5,7].map(h => '<i 
 { const P = (r, a) => (125 + r * Math.cos(a)).toFixed(1) + ' ' + (125 + r * Math.sin(a)).toFixed(1), S = [[255,196,0],[255,122,47],[255,31,122],[160,43,224],[47,123,255],[0,194,224]];
   const col = f => { const x = f * (S.length - 1), i = Math.min(S.length - 2, Math.floor(x)); return 'rgb(' + S[i].map((v, j) => Math.round(v + (S[i+1][j] - v) * (x - i))) + ')'; };
   $('buzzer').querySelector('.ring3').innerHTML = Array.from({length:20}, (_, i) => { const a = -Math.PI/2 + i * Math.PI/10 + .035, b = a + Math.PI/10 - .07; return '<path fill="' + col(i / 19) + '" d="M' + P(125, a) + ' A125 125 0 0 1 ' + P(125, b) + ' L' + P(109, b) + ' A109 109 0 0 0 ' + P(109, a) + 'z"/>'; }).join(''); }
+// petits dessins qui s'échappent du buzzer : notes, micro, vinyle, casque, étoile, cœur, éclair
+{ const L = 'fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"', F = 'fill="currentColor"';
+  const D = {
+    notes:'<path d="M15 30V8l17-4v22" ' + L + '/><circle cx="10" cy="31" r="6" ' + F + '/><circle cx="27" cy="27" r="6" ' + F + '/>',
+    note:'<path d="M20 31V6q9 3 11 13" ' + L + '/><circle cx="14" cy="31" r="7" ' + F + '/>',
+    micro:'<rect x="14" y="3" width="12" height="20" rx="6" ' + F + '/><path d="M8 18a12 12 0 0 0 24 0M20 30v6M14 36h12" ' + L + '/>',
+    vinyle:'<circle cx="20" cy="20" r="15" ' + L + '/><circle cx="20" cy="20" r="5" ' + F + '/><path d="M20 11.500a8.500 8.500 0 0 1 8.500 8.500" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/>',
+    casque:'<path d="M7 25v-4a13 13 0 0 1 26 0v4" ' + L + '/><rect x="4" y="22" width="9" height="13" rx="4" ' + F + '/><rect x="27" y="22" width="9" height="13" rx="4" ' + F + '/>',
+    etoile:'<path d="M20 4l4.700 10.300 11.300 1.200-8.400 7.600 2.300 11.100L20 28.600l-9.900 5.600 2.300-11.100L4 15.500l11.300-1.200z" ' + F + '/>',
+    coeur:'<path d="M20 34C9 26 4 20 4 13.500 4 8.500 7.800 5 12 5c3.400 0 6.300 1.900 8 5 1.700-3.100 4.600-5 8-5 4.200 0 8 3.500 8 8.500C36 20 31 26 20 34z" ' + F + '/>',
+    eclair:'<path d="M23 3L8 23h10l-3 14 17-21H21z" ' + F + '/>' };
+  // [dessin, angle en degrés (0 = droite, 90 = haut), couleur], dans l'ordre d'apparition
+  const N = [['notes',145,'#FFC400'], ['micro',25,'#FF1F7A'], ['etoile',-160,'#00C2E0'], ['note',55,'#A02BE0'], ['vinyle',170,'#FF7A2F'], ['coeur',0,'#FF1F7A'], ['notes',118,'#2F7BFF'], ['casque',-22,'#FFC400'], ['eclair',155,'#A02BE0'], ['note',38,'#00C2E0']];
+  $('buzzer').insertAdjacentHTML('afterbegin', N.map(([d, g, c], i) => { const a = g * Math.PI / 180, q = r => (r * Math.cos(a)).toFixed(0) + 'px', z = r => (-r * Math.sin(a)).toFixed(0) + 'px';
+    return '<svg class="bn" viewBox="0 0 40 40" aria-hidden="true" style="color:' + c + ';--x0:' + q(112) + ';--y0:' + z(112) + ';--x1:' + q(168) + ';--y1:' + z(196) + ';--r:' + (Math.cos(a) < 0 ? -18 : 18) + 'deg;--d:' + (i * .6).toFixed(1) + 's">' + D[d] + '</svg>'; }).join('')); }
 /* ---------- Rythme : repère les temps de l'extrait, sans toucher à la lecture ---------- */
 // rend [[instant, intensité 0..1], ...] ; vide si le morceau n'a pas de pulsation repérable
 function findBeats(x, sr){
@@ -2075,7 +2084,7 @@ function choices(p, heard, again){   // pendant que le joueur répond, ou si la 
   const cur = game.cur, two = partsLeft(cur).length > 1; $('bzActs').classList.add('ko');
   if(two){ act('main half', 'Vérifier le titre', () => checkPart('t', p)); act('main half', 'Vérifier l’interprète', () => checkPart('a', p)); act('ghost', 'Tout voir', () => showAnswer(p, heard)); }
   else act('main', 'Voir la réponse', () => showAnswer(p, heard));
-  if(p) act('ghost', 'Raté, on reprend', () => { cur.out.push(p); resumeBuzz(); }); else act('ghost', 'On reprend', resumeBuzz);
+  if(p) act('ghost', 'Raté, on reprend', () => { cur.out.push(p); resumeBuzz(); });
 }
 function resumeBuzz(){ closeBuzz(); audio.play().catch(()=>{}); $('buzzer').focus({preventScroll:true}); }
 function buzz(){
@@ -2092,6 +2101,7 @@ function buzz(){
   if(!players.length) choices(null); else if(!left.length) act('main', 'Voir la réponse', () => { closeBuzz(); reveal(); });
   if(players.length) act('ghost', 'Fausse alerte', resumeBuzz);
   if(players.length && left.length) act('ghost', 'Voir la réponse', () => { closeBuzz(); reveal(); });
+  $('bzClose').hidden = !!players.length;
   stopVoice(); $('buzzOv').classList.add('on'); document.body.classList.add('bzopen');
   if(!players.length && voiceOn()) listen(null);
   ($('bzList').querySelector('button:not(:disabled)') || $('bzActs').firstChild).focus({preventScroll:true});
@@ -2171,14 +2181,16 @@ function judge(list, t){
   const left = partsLeft(game.cur), got = [ti && 't', ar && 'a'].filter(k => k && left.includes(k));
   return {pts:got.length, got, what:got.length > 1 ? 'le titre et l’interprète' : got[0] ? PART[got[0]][1] : ''};
 }
-function listen(p){
-  stopVoice(); const cur = game.cur, t = cur.track, r = rec = new SR(); let heard = [], over = false;
+let srLive = null, srWait = null;   // une seule écoute à la fois : Android refuse la suivante tant que la précédente n'est pas fermée
+function listen(p, tries = 0){
+  stopVoice(); const cur = game.cur, t = cur.track, r = rec = new SR(); let heard = [], over = false, t0 = 0;
   r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 10; r.continuous = false;
   $('bzMic').disabled = true; $('bzMic').onclick = null; $('bzMic').setAttribute('aria-label', 'Micro en écoute'); $('bzHint').textContent = '';
   $('bzVoice').className = 'on live'; $('bzHeard').textContent = filmOf(t) ? 'Dis le nom du film' : partsLeft(cur).length > 1 ? 'Dis le titre, l’interprète ou les deux' : 'Dis ' + PART[partsLeft(cur)[0]][1];
   $('bzActs').classList.remove('ko');
   const end = msg => {   // fin d'écoute : on juge, sinon on laisse réessayer
     if(over || rec !== r) return; over = true;
+    if(!msg && !heard.length && performance.now() - t0 < 1500 && tries < 2){ setTimeout(() => { if(rec === r) listen(p, tries + 1); }, 300); return; }   // coupé aussitôt : on relance tout seul
     const j = judge(heard, t);
     if(j.pts){
       rec = null; try{ r.abort(); }catch(e){}
@@ -2188,7 +2200,7 @@ function listen(p){
       setTimeout(() => { if(game && game.cur === cur && !cur.revealed){ if(more) return gotPart(j.got[0], p, true); closeBuzz(); reveal(); renderScoring(); renderBoard(); } }, more ? 2200 : 1500);
       return;
     }
-    rec = null; $('bzVoice').className = 'on ko'; $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
+    rec = null; try{ r.abort(); }catch(e){} $('bzVoice').className = 'on ko'; $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
     $('bzActs').innerHTML = '';
     choices(p, heard[0]);
     $('bzMic').disabled = false; $('bzMic').setAttribute('aria-label', 'Réessayer de répondre'); $('bzHint').textContent = 'Touche le micro pour réessayer';
@@ -2200,9 +2212,13 @@ function listen(p){
     heard = [live.trim(), ...alts]; $('bzHeard').textContent = '« ' + live.trim() + ' »';
     if(judge(heard, t).pts === partsLeft(cur).length || e.results[e.results.length - 1].isFinal) end();
   };
-  r.onerror = e => { if(e.error !== 'aborted') end(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Micro bloqué : autorise-le dans les réglages du navigateur' : e.error === 'network' ? 'Pas de connexion pour reconnaître la voix' : ''); };
-  r.onend = () => end();
-  try{ r.start(); }catch(e){ end('Le micro n’a pas démarré'); }
+  const ERR = {'not-allowed':'Micro bloqué : autorise-le dans les réglages du navigateur', 'service-not-allowed':'Micro bloqué : autorise-le dans les réglages du navigateur', network:'Pas de connexion pour reconnaître la voix', 'audio-capture':'Le micro est pris par une autre application', 'no-speech':'', aborted:''};
+  r.onerror = e => { if(e.error !== 'aborted') end(e.error in ERR ? ERR[e.error] : 'Le micro n’a pas marché (' + e.error + ')'); };
+  r.onend = () => { if(srLive === r){ srLive = null; const w = srWait; srWait = null; if(w) setTimeout(w, 150); } end(); };
+  const go = () => { if(rec !== r) return; t0 = performance.now(); srLive = r; try{ r.start(); }catch(e){ srLive = null; end('Le micro n’a pas démarré'); } };
+  if(!srLive) return go();
+  srWait = go; try{ srLive.abort(); }catch(e){}
+  setTimeout(() => { if(srWait === go){ srWait = null; srLive = null; go(); } }, 900);
 }
 $('voice').checked = !!SR && LS.get('voice', true);
 if(!SR){ $('voice').disabled = true; $('voiceNote').textContent = 'Ce navigateur ne sait pas reconnaître la voix. Ouvrez le jeu dans Chrome.'; }
@@ -2212,6 +2228,7 @@ async function askMic(){   // demande le micro avant la partie, pas en plein jeu
 }
 $('voice').addEventListener('change', () => { LS.set('voice', $('voice').checked); if($('voice').checked) askMic(); });
 $('buzzer').addEventListener('click', buzz);
+$('bzClose').addEventListener('click', resumeBuzz);
 $('bzList').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(b && game && game.cur) pickPlayer(players[+b.dataset.p]); });
 function pickPlayer(p){
   const cur = game.cur; cur.asking = p;
