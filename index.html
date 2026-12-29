@@ -281,7 +281,7 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="found" aria-live="polite" hidden></div><div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="halos"><span class="bh"></span><span class="bh"></span><span class="bh"></span></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="halos"><span class="bh"></span><span class="bh"></span><span class="bh"></span><span class="bh"></span><span class="bh"></span><span class="bh"></span></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
@@ -839,7 +839,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 #buzzer .halos{--t:52px;--l:220px;top:calc(-1*var(--t));left:calc(-1*var(--l));right:-220px;bottom:-220px;pointer-events:none}
 #buzzer .halos .bh{inset:auto;left:var(--l);top:var(--t);width:268px;height:268px;box-sizing:border-box;border-width:3px;opacity:0}
 .st-buzz .snd #buzzer .bh{animation-name:bzring}
-@keyframes bzring{0%{transform:scale(1.04);opacity:0}10%{opacity:.95}40%{opacity:.5}70%{opacity:.18}100%{transform:scale(var(--fin,1.45));opacity:0}}
+@keyframes bzring{0%{transform:scale(1.03);opacity:0}6%{opacity:.85}20%{opacity:.5}36%{opacity:.24}60%{opacity:.12}100%{transform:scale(var(--fin,2.3));opacity:0}}
 
 /* téléphone : l'anneau est le décompte, l'égaliseur est réservé à la télé */
 @media (orientation:portrait){
@@ -880,6 +880,17 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz .snd #buzzer .bn4{animation-delay:1.3s}.st-buzz .snd #buzzer .bn3{animation-delay:2.6s}.st-buzz .snd #buzzer .bn2{animation-delay:3.9s}
 }
 @keyframes bznote{0%{transform:scale(.5);opacity:0}9%{opacity:1}30%{opacity:.8}52%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.05);opacity:0}}
+
+/* onde continue : six cercles à vitesse constante, à intervalle régulier */
+@media (prefers-reduced-motion:no-preference){
+  .st-buzz .snd #buzzer .halos .bh,.st-buzz .snd #buzzer.last .halos .bh{animation:bzring 5.4s linear infinite}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(1){border-color:#FF1F7A;animation-delay:-0.0s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(2){border-color:#A855F7;animation-delay:-0.9s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(3){border-color:#2F7BFF;animation-delay:-1.8s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(4){border-color:#00C2E0;animation-delay:-2.7s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(5){border-color:#FFC400;animation-delay:-3.6s}
+  .st-buzz .snd #buzzer .halos .bh:nth-child(6){border-color:#FF7A2F;animation-delay:-4.5s}
+}
 
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
@@ -962,7 +973,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #clue:not(:empty){flex-direction:row;align-items:baseline;gap:14px;margin:10px auto 0;padding:3px 16px 5px;font-size:clamp(23px,8.4vh,46px)}
   .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(70px,28vh)}
   .st-buzz body.ingame #buzzer{margin:-34px 0 0}.st-buzz body.ingame #buzzer:has(.tip:empty){margin:0}
-  #buzzer .halos{--fin:1.2}
+  #buzzer .halos{--fin:1.6}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
