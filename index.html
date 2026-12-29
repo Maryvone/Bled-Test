@@ -1013,6 +1013,19 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   #buzzer .halos{--fin:1.65;--deb:1.12}
   #bzActs.ko:not(:has(.half)){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* buzzer des joueurs : identique à celui du téléphone principal */
+#vJoin{overflow:clip}.jt,.jm,#joinSnd{position:relative;z-index:1}
+#joinPad #joinBuzz{width:268px;height:268px;aspect-ratio:auto;z-index:0;flex:none}
+#joinPad #joinBuzz:disabled{opacity:.5}
+#joinBuzz canvas{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;pointer-events:none;z-index:-1}
+#joinBuzz .ring3{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#joinBuzz .ring3 path{transition:fill .3s}#joinBuzz .ring3 path.off{fill:#26262D}
+#joinBuzz .base{inset:26px 26px 38px;background:#F4F1FA;box-shadow:0 12px 0 #A7A0BC,0 26px 22px rgba(0,0,0,.6)}#joinBuzz .base::after{content:"";position:absolute;inset:15px;border-radius:50%;background:#2A2733}
+#joinBuzz .face{inset:38px 48px 58px;box-shadow:0 13px 0 #8F0A45;transition:transform .08s,box-shadow .08s}#joinBuzz .face b{font:900 78px/1 'Big Shoulders Display',Impact,sans-serif}
+#joinBuzz:active:not(:disabled) .face{transform:translateY(11px);box-shadow:0 2px 0 #8F0A45}
+#joinBuzz.last .base{background:#FFC400;box-shadow:0 12px 0 #B98700,0 26px 22px rgba(0,0,0,.6)}
+#joinBuzz .bn{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;opacity:0;pointer-events:none;z-index:-1}
+@media (prefers-reduced-motion:no-preference){#joinBuzz.run .bn{animation:bznote 6s ease-out var(--d) infinite}#joinBuzz.run.last:not(:active) .face{animation:bzsoft 1s ease-in-out infinite}}
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
   <svg viewBox="0 0 320 64" width="270" height="54" aria-hidden="true" style="display:block;margin:0 auto 6px"><g filter="url(#hSh)"><circle cx="30" cy="42" r="6.5" fill="url(#hGold)"/><rect x="58" y="14" width="20" height="8" rx="4" fill="url(#hCup)" transform="rotate(-30 68 18)"/><path d="M104 34 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" fill="url(#hGold)"/><rect x="132" y="20" width="15" height="15" rx="3.5" fill="url(#hGold)" transform="rotate(20 139 27)"/><circle cx="178" cy="14" r="5.5" fill="url(#hCup)"/><rect x="204" y="40" width="20" height="8" rx="4" fill="url(#hGold)" transform="rotate(35 214 44)"/><circle cx="250" cy="24" r="7.5" fill="url(#hCup)"/><path d="M290 38 l1.8 4.5 4.5 1.8 -4.5 1.8 -1.8 4.5 -1.8 -4.5 -4.5 -1.8 4.5 -1.8z" fill="url(#hCup)"/></g></svg>
@@ -1029,7 +1042,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   </div>
 </section>
 
-<div id="roomBig" role="dialog" aria-modal="true" aria-label="Salle d’attente" hidden><div id="bigQr"></div><div class="wr"><h2>Salle d’attente</h2><p>Scanne le QR code, ou va sur <b id="bigUrl"></b> et tape le code</p><div id="bigCode"></div><button type="button" id="bigShare">Envoyer le lien</button><p id="shareMsg" role="status"></p><p id="bigWho" aria-live="polite"></p><div id="waitList"></div><button type="button" class="btn-hot" id="waitGo">Lancer la partie</button><button type="button" id="bigClose">Retour aux réglages</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><p id="joinNet" role="status"></p><label class="jf"><input type="checkbox" id="joinFar"><span>Je joue à distance<small>La musique sort aussi de ce téléphone. À laisser décoché si tu es dans la même pièce.</small></span></label><div id="joinPick" hidden><p class="jq">Qui es-tu ?</p><div id="joinNames"></div></div><label for="joinName" id="joinNameLbl">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" disabled><span class="base"></span><span class="face"><em>BUZZ</em></span></button><div id="joinWait" hidden></div><div id="joinSay" hidden><button type="button" id="sayMic" aria-label="Répondre au micro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><p id="sayLive" aria-live="polite"></p><form id="sayForm"><input id="sayText" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Ou écris ta réponse" aria-label="Écris ta réponse"><button type="submit">Valider</button></form><div id="sayKo"><button type="button" id="sayRetry">Réessayer</button><button type="button" id="sayPass">Je passe</button></div></div><div id="joinAns" hidden><img id="joinCover" alt=""><b id="joinTitle"></b><span id="joinArtist"></span></div><div class="jm"><div aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div><div id="joinClue"></div></div><button type="button" id="joinSnd" aria-pressed="false"></button></div></section>
+<div id="roomBig" role="dialog" aria-modal="true" aria-label="Salle d’attente" hidden><div id="bigQr"></div><div class="wr"><h2>Salle d’attente</h2><p>Scanne le QR code, ou va sur <b id="bigUrl"></b> et tape le code</p><div id="bigCode"></div><button type="button" id="bigShare">Envoyer le lien</button><p id="shareMsg" role="status"></p><p id="bigWho" aria-live="polite"></p><div id="waitList"></div><button type="button" class="btn-hot" id="waitGo">Lancer la partie</button><button type="button" id="bigClose">Retour aux réglages</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><p id="joinNet" role="status"></p><label class="jf"><input type="checkbox" id="joinFar"><span>Je joue à distance<small>La musique sort aussi de ce téléphone. À laisser décoché si tu es dans la même pièce.</small></span></label><div id="joinPick" hidden><p class="jq">Qui es-tu ?</p><div id="joinNames"></div></div><label for="joinName" id="joinNameLbl">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" aria-label="Buzzer" disabled></button><div id="joinWait" hidden></div><div id="joinSay" hidden><button type="button" id="sayMic" aria-label="Répondre au micro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><p id="sayLive" aria-live="polite"></p><form id="sayForm"><input id="sayText" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Ou écris ta réponse" aria-label="Écris ta réponse"><button type="submit">Valider</button></form><div id="sayKo"><button type="button" id="sayRetry">Réessayer</button><button type="button" id="sayPass">Je passe</button></div></div><div id="joinAns" hidden><img id="joinCover" alt=""><b id="joinTitle"></b><span id="joinArtist"></span></div><div class="jm"><div aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div><div id="joinClue"></div></div><button type="button" id="joinSnd" aria-pressed="false"></button></div></section>
 <div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><button type="button" id="bzClose" aria-label="Fermer et relancer la musique"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><button type="button" class="mic" id="bzMic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><div><p id="bzHeard" aria-live="polite"></p><span id="bzHint"></span></div></div><div id="bzList"></div><div id="bzActs"></div></div>
 
 <p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
@@ -2075,8 +2088,8 @@ function loadBeats(t){   // une seule analyse par morceau ; en cas d'échec, l'o
     .then(b => { t.beats = findBeats(b.getChannelData(0), b.sampleRate); }).catch(() => { t.beats = null; });
 }
 /* ---------- Ondes : un caillou qui ricoche sur l'eau, au rythme de la musique ---------- */
-{
-  const cv = $('onde'), S = 640, K = 1.5, cx = cv.getContext('2d'); cv.width = cv.height = S * K;
+function makeOnde(cv, beats, time, on){   // beats : temps du morceau ; time : position de lecture ; on : la musique joue
+  const S = 640, K = 1.5, cx = cv.getContext('2d'); cv.width = cv.height = S * K;
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), tv = matchMedia('(orientation:landscape)');
   const COL = ['255,31,122', '47,123,255', '255,196,0', '0,194,224'], FORCE = [1, .8, .6, .42];   // quatre rebonds, de plus en plus faibles
   // sans rythme connu : [instant, force, couleur], de plus en plus rapprochés, puis le caillou repart
@@ -2091,9 +2104,7 @@ function loadBeats(t){   // une seule analyse par morceau ; en cas d'échec, l'o
     cx.beginPath(); cx.arc(S / 2, S / 2, r, 0, 7); cx.lineWidth = .8 + 2.6 * f * Math.sin(Math.PI * Math.min(1, u * 1.15)); cx.strokeStyle = 'rgba(' + col + ',' + (a * .95).toFixed(3) + ')'; cx.stroke();
   }
   function draw(now){
-    const r1 = tv.matches ? 215 : 250, tr = game && game.cur && game.cur.track;
-    let B = tr && tr.beats; const m = audio.currentTime;
-    if((!B || !B.length) && tr && tr.bpm >= 50 && tr.bpm <= 200) B = tr.pulse = tr.pulse || Array.from({length:Math.floor(tr.bpm / 2)}, (_, i) => [i * 60 / tr.bpm, .8]);   // au moins le bon tempo
+    const r1 = tv.matches ? 215 : 250, B = beats(), m = time();
     cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, S, S);
     if(B && B.length) B.forEach(([h, v], i) => {   // calé sur la position de lecture : pause et reprise restent justes
       const d = m - h; if(d <= 0 || d >= LIFE_B + .2) return;
@@ -2104,12 +2115,20 @@ function loadBeats(t){   // une seule analyse par morceau ; en cas d'échec, l'o
       const t = (now - t0) / 1000;
       for(let c = Math.max(0, Math.floor((t - LIFE - 6) / CYCLE)); c * CYCLE <= t; c++) for(const [h, force, col] of HITS) for(const [d, echo] of TRAIN) ring((t - c * CYCLE - h - d) / LIFE, force * echo, col, r1);
     }
-    raf = document.body.classList.contains('snd') ? requestAnimationFrame(draw) : (cx.clearRect(0, 0, S, S), 0);
+    raf = on() ? requestAnimationFrame(draw) : (cx.clearRect(0, 0, S, S), 0);
   }
   // redémarre à chaque fois que la musique repart ou qu'un morceau commence
-  window.ondeStart = () => { cancelAnimationFrame(raf); raf = 0; if(calm.matches) return; t0 = performance.now(); raf = requestAnimationFrame(draw); };
-  new MutationObserver(() => { const on = document.body.classList.contains('snd'); if(on && !raf) ondeStart(); }).observe(document.body, {attributes:true, attributeFilter:['class']});
+  const start = () => { cancelAnimationFrame(raf); raf = 0; if(calm.matches) return; t0 = performance.now(); raf = requestAnimationFrame(draw); };
+  return {start, wake:() => { if(on() && !raf) start(); }};
 }
+// temps du morceau ; à défaut, au moins le bon tempo
+function beatsOf(tr){
+  if(!tr) return null; if(tr.beats && tr.beats.length) return tr.beats;
+  return tr.bpm >= 50 && tr.bpm <= 200 ? tr.pulse = tr.pulse || Array.from({length:Math.floor(tr.bpm / 2)}, (_, i) => [i * 60 / tr.bpm, .8]) : null;
+}
+{ const od = makeOnde($('onde'), () => beatsOf(game && game.cur && game.cur.track), () => audio.currentTime, () => document.body.classList.contains('snd'));
+  window.ondeStart = od.start;
+  new MutationObserver(od.wake).observe(document.body, {attributes:true, attributeFilter:['class']}); }
 // fond « musique » pendant l'écoute, fond « réponse » ensuite
 function ground(){ document.body.classList.toggle('rev', !!peek || !!(game && game.cur && game.cur.revealed)); BT.bar(); }
 document.querySelector('#buzzOv .ray').innerHTML = $('eqHero').innerHTML;
@@ -2734,9 +2753,12 @@ function roomTick(){
     if(s !== x.last){ x.last = s; if(x.out){ o.out = true; x.out = false; } try{ x.conn.send(o); }catch(e){} }
   });
   room.byId.forEach((x, id) => {
-    if(!x.conn.open) return; const o = x.far ? {...roomState(x.name), ...farState()} : roomState(x.name), s = JSON.stringify(o), run = o.m && o.m.p;
+    if(!x.conn.open) return; const cur = game && game.cur, o = x.far ? {...roomState(x.name), ...farState()} : roomState(x.name);
+    if(cur && !cur.revealed) o.z = {k:game.idx, c:game.clip, run:!!cur.started && !audio.paused && !peek};
+    const s = JSON.stringify(o), run = (o.m && o.m.p) || (o.z && o.z.run), bt = o.z && BT.cur.style === 'buzzer' && beatsOf(cur.track), bk = bt ? game.idx + ':' + bt.length : '';
+    if(bt && x.bk !== bk){ x.bk = bk; try{ x.conn.send({t:'beats', k:game.idx, b:bt.map(([h, v]) => [+h.toFixed(2), +v.toFixed(2)])}); }catch(e){} }
     if(s === room.last[id] && !(run && now - (x.sync || 0) > 3000)) return;
-    room.last[id] = s; x.sync = now; if(o.m) o.m = {...o.m, at:audio.currentTime}; try{ x.conn.send(o); }catch(e){}
+    room.last[id] = s; x.sync = now; if(o.m) o.m = {...o.m, at:audio.currentTime}; if(o.z) o.z = {...o.z, r:remaining, at:audio.currentTime}; try{ x.conn.send(o); }catch(e){}
   });
 }
 setInterval(roomTick, 200);
@@ -2766,6 +2788,21 @@ function startJoiner(code){
   let id = LS.get('joinId', ''); if(!id){ id = Array.from(crypto.getRandomValues(new Uint8Array(9)), x => x.toString(36)).join(''); LS.set('joinId', id); }
   const TXT = {lobby:['Tu es dans la partie !', 'Attends le début'], wait:['Prêt ?', 'La musique arrive'], play:['', 'Buzze dès que tu as trouvé'], out:['Raté !', 'Attends la prochaine chanson'], end:['Partie terminée', '']};
   const j = joiner = {conn:null, peer:null, name:'', state:null, miss:0, since:0, seen:false};
+  /* le même buzzer que sur le téléphone principal : onde, anneau et décompte */
+  const jb = $('joinBuzz'); jb.innerHTML = '<canvas aria-hidden="true"></canvas>' + [...$('buzzer').querySelectorAll('.bn')].map(x => x.outerHTML).join('') + $('buzzer').querySelector('.ring3').outerHTML + '<span class="base"></span><span class="face"><b></b></span>';
+  const jn = jb.querySelector('.face b'), jr = [...jb.querySelectorAll('.ring3 path')]; let z = null, beat = null;
+  const since = () => z && z.run ? (performance.now() - z.on) / 1000 : 0;
+  const od = makeOnde(jb.querySelector('canvas'), () => beat && z && beat.k === z.k ? beat.b : null, () => far && want && want.p ? ja.currentTime : z ? z.at + since() : 0, () => !!z && z.run && !jb.hidden);
+  function tick(){
+    if(!z) return; const left = Math.max(0, z.r - since()), n = String(Math.ceil(left)), lit = Math.ceil(20 * Math.min(1, left / z.c));
+    if(jn.textContent !== n) jn.textContent = n; jr.forEach((x, i) => x.classList.toggle('off', i < 20 - lit)); jb.classList.toggle('last', left <= 5); od.wake();
+  }
+  function clock(m){
+    const k = z && z.k; z = m && m.c > 0 && isFinite(m.r) ? {...m, at:+m.at || 0, on:performance.now()} : null; jb.classList.toggle('run', !!z && !!z.run);
+    if(z){ if(k !== z.k) od.start(); tick(); }
+  }
+  setInterval(tick, 100);
+  const fit = () => { const w = innerWidth, h = innerHeight; jb.style.zoom = (w > h && h <= 620 ? Math.min(h * .72, w * .4) : Math.min(w * .74, h * .42)) / 268; }; fit(); addEventListener('resize', fit);
   /* musique chez le joueur à distance, calée sur le téléphone principal */
   const ja = new Audio(), pre = new Audio(); ja.preload = pre.preload = 'auto'; let far = LS.get('joinFar', false), want = null, blocked = false; $('joinFar').checked = far;
   const sndLbl = () => { const b = $('joinSnd'); b.textContent = blocked ? 'Touche ici pour activer le son' : far ? 'Couper la musique ici' : 'Pas dans la même pièce ? Écouter ici'; b.classList.toggle('warn', blocked); b.setAttribute('aria-pressed', far); };
@@ -2837,9 +2874,9 @@ function startJoiner(code){
     const lob = s.s === 'lobby' && Array.isArray(s.w), lw = lob ? s.w : []; $('joinWait').hidden = !lob; if(lob) $('joinBuzz').hidden = true;
     if(lob){ const off = lw.filter(x => x[1] === 'off').map(x => x[0]); msg('Tu es dans la partie !', off.length ? 'On attend ' + andList(off) : 'Tout le monde est là, ça va commencer');
       $('joinWait').innerHTML = lw.map(x => '<div class="wp ' + (x[1] in WS ? x[1] : 'off') + '"><span>' + esc(x[0]) + (x[0] === s.name ? ' (toi)' : '') + '<small>' + esc(WS[x[1]] || '') + '</small></span></div>').join(''); }
-    $('joinClue').textContent = far && s.clue || ''; sound(s.m, s.nx);
+    $('joinClue').textContent = far && s.clue || ''; sound(s.m, s.nx); clock(s.z);
   }
-  function lost(t){ if(!j.name) $('joinNet').textContent = 'Connexion à la partie…'; sound(null); $('joinWait').hidden = true; answer(null); $('joinBuzz').hidden = false; $('joinAns').hidden = true; document.body.dataset.js = 'lost'; $('joinBuzz').disabled = true; msg('Connexion…', t || 'On te reconnecte'); }
+  function lost(t){ clock(null); if(!j.name) $('joinNet').textContent = 'Connexion à la partie…'; sound(null); $('joinWait').hidden = true; answer(null); $('joinBuzz').hidden = false; $('joinAns').hidden = true; document.body.dataset.js = 'lost'; $('joinBuzz').disabled = true; msg('Connexion…', t || 'On te reconnecte'); }
   let timer = null, plan = null;
   const retry = ms => { clearTimeout(timer); timer = setTimeout(link, ms); };
   const wait = () => lost(j.since && Date.now() - j.since > 25000 ? 'Ça bloque : vérifie internet, et que la partie est ouverte sur le téléphone principal' : j.state ? '' : 'Un instant');
@@ -2852,7 +2889,7 @@ function startJoiner(code){
     $('joinPick').hidden = !l.length; $('joinNameLbl').textContent = l.length ? 'Pas dans la liste ? Ton pseudo' : 'Ton pseudo'; if(l.length && document.activeElement !== $('joinName')) $('joinName').value = '';
     $('joinNames').replaceChildren(...l.map(([n, busy]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n + (busy ? ' · déjà connecté' : ''); b.disabled = !!busy; b.addEventListener('click', () => enter(String(n))); return b; }));
   }
-  function got(m){ if(m && m.t === 'names') return names(m); if(m && m.t === 'state' && j.name){ clearTimeout(timer); clearTimeout(plan); j.miss = j.since = 0; draw(m); } }
+  function got(m){ if(m && m.t === 'names') return names(m); if(m && m.t === 'beats'){ beat = Array.isArray(m.b) ? {k:m.k, b:m.b} : null; return; } if(m && m.t === 'state' && j.name){ clearTimeout(timer); clearTimeout(plan); j.miss = j.since = 0; draw(m); } }
   function drop(){ const c = j.conn; j.conn = null; clearTimeout(plan); if(c) try{ if(c.relay && c.open) c.send({t:'bye'}); c.close(); }catch(e){} }
   function notFound(p){
     clearTimeout(timer); drop(); p.destroy(); j.miss = j.since = 0; j.name = ''; j.seen = false; $('joinNet').textContent = ''; $('joinPick').hidden = true; $('joinPad').hidden = true; $('joinForm').hidden = $('joinCodeBox').hidden = false; $('joinCode').value = code.toUpperCase(); $('joinErr').textContent = 'Partie introuvable. Vérifie le code sur le téléphone principal.';
