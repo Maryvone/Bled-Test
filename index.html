@@ -1992,7 +1992,7 @@ $('eqBars').innerHTML = [4,7,5,9,6,8,4,7,10,6,8,5,9,7,4,8,6,9,5,7].map(h => '<i 
 // anneau décoratif dans les couleurs de l'égaliseur
 { const P = (r, a) => (125 + r * Math.cos(a)).toFixed(1) + ' ' + (125 + r * Math.sin(a)).toFixed(1), S = [[255,196,0],[255,122,47],[255,31,122],[160,43,224],[47,123,255],[0,194,224]];
   const col = f => { const x = f * (S.length - 1), i = Math.min(S.length - 2, Math.floor(x)); return 'rgb(' + S[i].map((v, j) => Math.round(v + (S[i+1][j] - v) * (x - i))) + ')'; };
-  $('buzzer').querySelector('.ring3').innerHTML = Array.from({length:20}, (_, i) => { const a = -Math.PI/2 + i * Math.PI/10 + .035, b = a + Math.PI/10 - .07; return '<path fill="' + col(i / 19) + '" d="M' + P(125, a) + ' A125 125 0 0 1 ' + P(125, b) + ' L' + P(109, b) + ' A109 109 0 0 0 ' + P(109, a) + 'z"/>'; }).join(''); }
+  $('buzzer').querySelector('.ring3').innerHTML = '<circle cx="125" cy="125" r="125.5" fill="#0E0E11"/>' + Array.from({length:20}, (_, i) => { const a = -Math.PI/2 + i * Math.PI/10 + .035, b = a + Math.PI/10 - .07; return '<path fill="' + col(i / 19) + '" d="M' + P(125, a) + ' A125 125 0 0 1 ' + P(125, b) + ' L' + P(109, b) + ' A109 109 0 0 0 ' + P(109, a) + 'z"/>'; }).join(''); }
 // petits dessins qui s'échappent du buzzer : notes, micro, vinyle, casque, étoile, cœur, éclair
 { const L = 'fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"', F = 'fill="currentColor"';
   const D = {
