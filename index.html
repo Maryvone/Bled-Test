@@ -779,6 +779,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 .wp>span{flex:1;min-width:0;overflow-wrap:anywhere}.wp small{display:block;font-size:14px;font-weight:400;color:#C4C4CC}.wp.on small{color:#5BE39B}.wp button{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid #4A4A55;background:transparent;color:#fff;font-size:14px;flex:none}
 .wp.me::before{background:#1FC46A;border-color:#1FC46A}.wp.me small{color:#5BE39B}.wb{display:flex;gap:8px;flex:none}.wp.two{flex-wrap:wrap;padding:12px 12px 12px 16px}.wp.two>span{flex:1 0 calc(100% - 26px)}.wp.two .wb{width:100%}.wb button{flex:1}.wp .moi{background:linear-gradient(100deg,#EB1560,#8A2BE2);border-color:transparent;background-origin:border-box}
 #roomBig #bigShare{width:100%;min-height:52px;margin:4px 0 12px;border-radius:18px;font-size:17px;font-weight:700;background:#fff;color:#0E0E11;border:0}#roomBig #shareMsg{margin:-2px 0 12px;font-size:15px;color:#FFC400;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#shareMsg:empty{display:none}
+#roomBig #waitNote{margin:8px 0 2px;font-size:14px;color:#C4C4CC}#waitNote[hidden]{display:none}
 #waitGo,#roomBig #bigClose{width:100%;min-height:58px;font-size:19px;border-radius:18px}#roomBig #waitGo:disabled{opacity:1;background:#2B2B32!important;color:#C4C4CC!important;box-shadow:none}@media (orientation:landscape){#roomBig #bigQr{width:min(40vw,76dvh)}}#roomBig #bigClose{margin-top:10px;background:transparent;border:2px solid #3A3A43;color:#fff;font-size:16px;min-height:50px}
 #roomOpen #roomClose{grid-column:1/-1;min-height:46px;font-size:14px;background:transparent}
 #roomLive{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#FFC400;color:#0E0E11;font-weight:700;text-align:center}#roomLive[hidden]{display:none}
@@ -1042,7 +1043,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   </div>
 </section>
 
-<div id="roomBig" role="dialog" aria-modal="true" aria-label="Salle d’attente" hidden><div id="bigQr"></div><div class="wr"><h2>Salle d’attente</h2><p>Scanne le QR code, ou va sur <b id="bigUrl"></b> et tape le code</p><div id="bigCode"></div><button type="button" id="bigShare">Envoyer le lien</button><p id="shareMsg" role="status"></p><p id="bigWho" aria-live="polite"></p><div id="waitList"></div><button type="button" class="btn-hot" id="waitGo">Lancer la partie</button><button type="button" id="bigClose">Retour aux réglages</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><p id="joinNet" role="status"></p><label class="jf"><input type="checkbox" id="joinFar"><span>Je joue à distance<small>La musique sort aussi de ce téléphone. À laisser décoché si tu es dans la même pièce.</small></span></label><div id="joinPick" hidden><p class="jq">Qui es-tu ?</p><div id="joinNames"></div></div><label for="joinName" id="joinNameLbl">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" aria-label="Buzzer" disabled></button><div id="joinWait" hidden></div><div id="joinSay" hidden><button type="button" id="sayMic" aria-label="Répondre au micro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><p id="sayLive" aria-live="polite"></p><form id="sayForm"><input id="sayText" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Ou écris ta réponse" aria-label="Écris ta réponse"><button type="submit">Valider</button></form><div id="sayKo"><button type="button" id="sayRetry">Réessayer</button><button type="button" id="sayPass">Je passe</button></div></div><div id="joinAns" hidden><img id="joinCover" alt=""><b id="joinTitle"></b><span id="joinArtist"></span></div><div class="jm"><div aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div><div id="joinClue"></div></div><button type="button" id="joinSnd" aria-pressed="false"></button></div></section>
+<div id="roomBig" role="dialog" aria-modal="true" aria-label="Salle d’attente" hidden><div id="bigQr"></div><div class="wr"><h2>Salle d’attente</h2><p>Scanne le QR code, ou va sur <b id="bigUrl"></b> et tape le code</p><div id="bigCode"></div><button type="button" id="bigShare">Envoyer le lien</button><p id="shareMsg" role="status"></p><p id="bigWho" aria-live="polite"></p><div id="waitList"></div><button type="button" class="btn-hot" id="waitGo">Lancer la partie</button><p id="waitNote" hidden>Les absents pourront rejoindre en cours de partie.</p><button type="button" id="bigClose">Retour aux réglages</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><p id="joinNet" role="status"></p><label class="jf"><input type="checkbox" id="joinFar"><span>Je joue à distance<small>La musique sort aussi de ce téléphone. À laisser décoché si tu es dans la même pièce.</small></span></label><div id="joinPick" hidden><p class="jq">Qui es-tu ?</p><div id="joinNames"></div></div><label for="joinName" id="joinNameLbl">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" aria-label="Buzzer" disabled></button><div id="joinWait" hidden></div><div id="joinSay" hidden><button type="button" id="sayMic" aria-label="Répondre au micro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><p id="sayLive" aria-live="polite"></p><form id="sayForm"><input id="sayText" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Ou écris ta réponse" aria-label="Écris ta réponse"><button type="submit">Valider</button></form><div id="sayKo"><button type="button" id="sayRetry">Réessayer</button><button type="button" id="sayPass">Je passe</button></div></div><div id="joinAns" hidden><img id="joinCover" alt=""><b id="joinTitle"></b><span id="joinArtist"></span></div><div class="jm"><div aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div><div id="joinClue"></div></div><button type="button" id="joinSnd" aria-pressed="false"></button></div></section>
 <div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><button type="button" id="bzClose" aria-label="Fermer et relancer la musique"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><button type="button" class="mic" id="bzMic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><div><p id="bzHeard" aria-live="polite"></p><span id="bzHint"></span></div></div><div id="bzList"></div><div id="bzActs"></div></div>
 
 <p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
@@ -1915,7 +1916,7 @@ $('btnStart').addEventListener('click', async () => {
     if(!tracks.length) throw new Error(frOnly && !order.length ? 'Pas de chansons en français dans ces thèmes : cochez Chanson française, Pop, Rap… ou activez les playlists Deezer.' : 'Impossible de joindre Deezer. Vérifiez la connexion internet.');
     game = {tracks, idx:0, total:Math.min(want, tracks.length), rounds:[], clip:Math.min(30, Math.max(5, +$('clipSec').value || 20)), ans:ansSec(), hint:hintSec(), prev:null};
     show('vGame'); startRound();
-  }catch(e){ error(e.message); }
+  }catch(e){ backAll(); error(e.message); }
   finally{ btn.disabled = false; btn.textContent = 'Lancer la partie'; }
 });
 
@@ -2528,8 +2529,8 @@ function finish(){
   $('hist').querySelectorAll('.heart').forEach(b => drawHeart(b, game.rounds[+b.dataset.r].track));
   show('vEnd');
 }
-$('btnAgain').addEventListener('click', () => { game = null; renderStats(); show('vLobby'); });
-$('btnStats').addEventListener('click', () => { game = null; renderStats(); show('vLobby'); $('statsCard').open = true; $('statsCard').scrollIntoView(); });
+$('btnAgain').addEventListener('click', () => { game = null; backAll(); renderStats(); show('vLobby'); });
+$('btnStats').addEventListener('click', () => { game = null; backAll(); renderStats(); show('vLobby'); $('statsCard').open = true; $('statsCard').scrollIntoView(); });
 
 /* ---------- Statistiques ---------- */
 let resetArmed = false;
@@ -2632,6 +2633,8 @@ let me = LS.get('me', '');   // celui qui joue sur le téléphone principal : il
 const setMe = p => { me = p; LS.set('me', p); if(solo.delete(p)) LS.set('solo', [...solo]); };
 const roomOn = () => !!room && !$('roomOpen').hidden && BT.cur.style === 'buzzer';
 const statOf = p => linked(p) ? 'on' : p === me ? 'me' : solo.has(p) ? 'solo' : 'off';
+let away = [];   // absents : la partie est lancée sans eux, ils peuvent encore arriver
+const backAll = () => { if(!away.length) return; players.push(...away.filter(p => !players.includes(p))); away = []; renderPlayers(); };
 const missing = () => players.length ? players.filter(p => statOf(p) === 'off') : [''];
 const gone = p => !!room && !linked(p) && [...room.byId.values()].some(x => x.name === p);
 const andList = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l[0] || '';
@@ -2670,12 +2673,12 @@ function roomData(c, m){
   if(m.t === 'look'){ const id = String(m.id || '').slice(0, 40); if(id){ room.look.set(id, {conn:c, last:''}); roomTick(); } return; }   // il a scanné, il choisit son nom
   if(m.t === 'hello'){
     const id = String(m.id || '').slice(0, 40); let name = String(m.name || '').replace(/\s+/g, ' ').trim().slice(0, 24); if(!id || !name) return;
-    const key = n => norm(n) || n, same = n => players.find(p => key(p) === key(n)) || n, old = room.byId.get(id), other = n => [...room.byId].find(([k, x]) => k !== id && x.name === n);
+    const key = n => norm(n) || n, same = n => [...players, ...away].find(p => key(p) === key(n)) || n, old = room.byId.get(id), other = n => [...room.byId].find(([k, x]) => k !== id && x.name === n);
     name = same(name);   // « marion » se relie à « Marion » déjà ajoutée
     for(let base = name, i = 2, o; (o = other(name)); i++){ if(!alive(o[1].conn)){ room.byId.delete(o[0]); break; } name = same(base.slice(0, 21) + ' ' + i); }
     if(old && old.conn !== c) try{ old.conn.close(); }catch(e){}
-    if(old && old.name !== name){ if(!game){ if(old.made) players = players.filter(p => p !== old.name); } else if(!players.includes(name)) name = old.name; }   // on garde son score pendant la partie
-    const made = old && old.name === name ? old.made : !players.includes(name);
+    if(old && old.name !== name){ if(!game){ if(old.made) players = players.filter(p => p !== old.name); } else if(!players.includes(name) && !away.includes(name)) name = old.name; }   // on garde son score pendant la partie
+    const made = old && old.name === name ? old.made : !players.includes(name) && !away.includes(name); away = away.filter(p => p !== name);
     room.byId.set(id, {name, conn:c, far:!!m.far, made}); room.look.delete(id); c.btId = id; room.last[id] = ''; if(name === me) setMe(''); if(solo.delete(name)) LS.set('solo', [...solo]);
     if(!players.includes(name)){ players.push(name); if(game && game.cur) game.cur.pts[name] = 0; }
     if(game && game.cur){ renderScoring(); renderBoard(); }
@@ -2709,10 +2712,10 @@ const WS = {on:'Connecté', me:'Sur le téléphone principal', solo:'Joue sans t
 function drawRoom(){
   if(!room) return; const st0 = players.map(statOf), n = st0.filter(x => x === 'on' || x === 'me').length, tot = st0.filter(x => x !== 'solo').length, miss = missing(), cnt = 'Connectés : ' + n + ' sur ' + tot, noMe = !players.includes(me);
   $('roomCount').textContent = !players.length ? 'Aucun joueur' : cnt;
-  $('bigWho').textContent = !players.length ? 'En attente des joueurs…' : miss.length ? cnt : 'Tout le monde est là !';
+  $('bigWho').textContent = !players.length ? 'En attente des joueurs…' : miss.length ? cnt + ' · on attend ' + andList(miss) : 'Tout le monde est là !';
   const html = players.map((p, i) => { const st = statOf(p); return '<div class="wp ' + st + (noMe && st !== 'on' ? ' two' : '') + '"><span>' + esc(p) + (st === 'me' ? ' (toi)' : '') + '<small>' + (st === 'me' ? 'Tu joues sur ce téléphone' : WS[st]) + '</small></span>' + (st === 'on' ? '' : st === 'me' ? '<button type="button" data-i="' + i + '" data-me="0">Ce n’est pas moi</button>' : '<div class="wb">' + (noMe ? '<button type="button" class="moi" data-i="' + i + '" data-me="1">C’est moi</button>' : '') + '<button type="button" data-i="' + i + '">' + (st === 'solo' ? 'L’attendre' : 'Sans téléphone') + '</button></div>') + '</div>'; }).join('');
   if(room.html !== html){ room.html = html; $('waitList').innerHTML = html; }
-  $('waitGo').disabled = !!miss.length; $('waitGo').textContent = !miss.length ? 'Lancer la partie' : players.length ? 'On attend ' + andList(miss) : 'On attend les joueurs';
+  $('waitGo').disabled = players.length <= miss.length; $('waitNote').hidden = !miss.length || $('waitGo').disabled;   // il suffit qu'une personne soit là
   const lostP = game ? players.filter(gone) : []; $('roomLive').hidden = !lostP.length; $('roomLive').textContent = andList(lostP) + (lostP.length > 1 ? ' sont déconnectés' : ' est déconnecté');
 }
 function kick(p){   // joueur retiré : son téléphone revient au choix du nom
@@ -2725,7 +2728,10 @@ function closeRoom(){
 $('roomClose').addEventListener('click', closeRoom);
 $('waitList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'), p = b && players[+b.dataset.i]; if(!p) return; if(b.dataset.me) setMe(b.dataset.me === '1' ? p : ''); else { if(!solo.delete(p)) solo.add(p); LS.set('solo', [...solo]); } drawRoom(); });
 $('themes').parentElement.addEventListener('click', () => setTimeout(() => { if($('msg').nextElementSibling === $('themes') && chosenThemes().length) error(''); }, 0));
-$('waitGo').addEventListener('click', () => { if(missing().length) return drawRoom(); bigRoom(false); $('btnStart').click(); });
+$('waitGo').addEventListener('click', () => {   // la partie se lance sans les absents
+  const m = missing(); if(!players.length || m.length >= players.length) return drawRoom();
+  away = m; players = players.filter(p => !m.includes(p)); renderPlayers(); bigRoom(false); $('btnStart').click();
+});
 function roomState(p){
   const cur = game && game.cur, tot = game ? (totals(true).find(x => x.p === p) || {}).s || 0 : 0, base = {t:'state', name:p, pts:tot};
   if(!game) return {...base, s:'lobby', w:players.map(q => [q, statOf(q)])};
@@ -2755,7 +2761,7 @@ function roomTick(){
   const who = players.map(linked).join() + !!game; if(who !== room.who){ room.who = who; renderPlayers(); if(game && game.cur) renderBoard(); }   // quelqu'un arrive ou part
   room.look.forEach((x, id) => {
     if(!x.conn.open) return room.look.delete(id);
-    const o = {t:'names', on:!!game, list:players.map(p => [p, [...room.byId].some(([k, y]) => k !== id && y.name === p && alive(y.conn)) || p === me])}, s = JSON.stringify(o);
+    const o = {t:'names', on:!!game, list:[...players, ...away].map(p => [p, [...room.byId].some(([k, y]) => k !== id && y.name === p && alive(y.conn)) || p === me])}, s = JSON.stringify(o);
     if(s !== x.last){ x.last = s; if(x.out){ o.out = true; x.out = false; } try{ x.conn.send(o); }catch(e){} }
   });
   room.byId.forEach((x, id) => {
