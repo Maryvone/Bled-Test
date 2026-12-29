@@ -836,10 +836,10 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 #buzzer .face b{font-size:78px;line-height:1;margin:0;letter-spacing:0}
 
 /* ondes : partent du bord de l'anneau, s'étendent loin, s'effacent avant l'indice */
-#buzzer .halos{--t:52px;--l:220px;top:calc(-1*var(--t));left:calc(-1*var(--l));right:-220px;bottom:-220px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#0000 6px,#000 46px);mask:linear-gradient(#0000 6px,#000 46px)}
+#buzzer .halos{--t:52px;--l:220px;top:calc(-1*var(--t));left:calc(-1*var(--l));right:-220px;bottom:-220px;pointer-events:none}
 #buzzer .halos .bh{inset:auto;left:var(--l);top:var(--t);width:268px;height:268px;box-sizing:border-box;border-width:3px;opacity:0}
 .st-buzz .snd #buzzer .bh{animation-name:bzring}
-@keyframes bzring{0%{transform:scale(1.04);opacity:0}8%{opacity:.9}30%{opacity:.45}60%{opacity:.14}85%{opacity:.04}100%{transform:scale(2.15);opacity:0}}
+@keyframes bzring{0%{transform:scale(1.04);opacity:0}10%{opacity:.95}40%{opacity:.5}70%{opacity:.18}100%{transform:scale(var(--fin,1.45));opacity:0}}
 
 /* téléphone : l'anneau est le décompte, l'égaliseur est réservé à la télé */
 @media (orientation:portrait){
@@ -856,7 +856,6 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #buzzer{zoom:.9;margin:46px auto 54px}
   .st-buzz body.ingame #buzzer:has(.tip:empty){margin-bottom:40px}
 }
-@media (orientation:portrait) and (max-height:760px){#buzzer .halos{--t:38px}}
 /* boutons de lecture en bas, juste au-dessus de la barre */
 @media (orientation:portrait){.st-buzz body.ingame #hideBox:not(.hidden){min-height:calc(100dvh - 236px)}.st-buzz body.ingame:not(.rev) #scoringCard>p{display:none}}
 /* buzzer centré en hauteur entre l'en-tête et les boutons */
@@ -963,7 +962,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #clue:not(:empty){flex-direction:row;align-items:baseline;gap:14px;margin:10px auto 0;padding:3px 16px 5px;font-size:clamp(23px,8.4vh,46px)}
   .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(70px,28vh)}
   .st-buzz body.ingame #buzzer{margin:-34px 0 0}.st-buzz body.ingame #buzzer:has(.tip:empty){margin:0}
-  #buzzer .halos{--t:140px;--l:26px;-webkit-mask:linear-gradient(90deg,#0000 4px,#000 40px);mask:linear-gradient(90deg,#0000 4px,#000 40px)}
+  #buzzer .halos{--fin:1.2}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
