@@ -886,7 +886,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 #buzzOv>#bzClose{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:2;display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:#1D1D21;color:#fff}
 #buzzOv>#bzClose[hidden]{display:none}
 #bzActs.ko .half:first-child ~ .ghost:last-child:nth-child(3){grid-column:1/-1}
-#buzzOv:has(#bzVoice.ko) h2{display:none}
+#buzzOv:has(#bzVoice.ko:not(.no)) h2{display:none}#buzzOv:has(#bzVoice.no) h2{max-width:560px;text-wrap:balance}#buzzOv:has(#bzVoice.no) .stop{color:#FFC400;font-size:clamp(60px,20vw,110px)}
 @media (orientation:landscape){#bzActs.ko:has(>.half):not(:has(>:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))!important}#bzActs.ko .half:first-child ~ .ghost:last-child:nth-child(3){grid-column:auto!important}#bzActs.ko button:only-child{grid-column:1/-1!important}}
 /* petits dessins qui s'échappent du buzzer et s'effacent */
 #buzzer .tip{z-index:2}#buzzer .bn{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;opacity:0;pointer-events:none;z-index:-1}
@@ -2181,9 +2181,42 @@ function judge(list, t){
   const left = partsLeft(game.cur), got = [ti && 't', ar && 'a'].filter(k => k && left.includes(k));
   return {pts:got.length, got, what:got.length > 1 ? 'le titre et l’interprète' : got[0] ? PART[got[0]][1] : ''};
 }
+const NOPE = shuffle(['Eh non !', 'Oups !', 'Raté !', 'Loupé !', 'Perdu !', 'Aïe !']), VANNES = shuffle([
+  'Même le micro a eu mal pour toi.',
+  'C’est faux, mais dit avec une belle assurance.',
+  'Tu as les oreilles en mode avion ?',
+  'Ta playlist vient de demander le divorce.',
+  'Le buzzer regrette de t’avoir fait confiance.',
+  'Mamie l’aurait trouvée. Sans ses lunettes.',
+  'Tu chantes sous la douche, et ça se voit.',
+  'Bonne réponse ! Mais à une autre question.',
+  'On va dire que c’était un échauffement.',
+  'Le poisson rouge avait trouvé, lui.',
+  'Tu as buzzé avec le coude, avoue.',
+  'L’artiste vient de verser une petite larme.',
+  'Même en karaoké, on n’aurait pas osé.',
+  'C’était si beau qu’on aurait aimé que ce soit vrai.',
+  'Tu confonds avec la musique de l’ascenseur.',
+  'Pense à nettoyer tes oreilles avant Noël prochain.',
+  'Rapide sur le buzzer, moins sur la réponse.',
+  'Le voisin l’avait. À travers le mur.',
+  'Ton cerveau a mis la chanson en pause ?',
+  'Faux, mais on applaudit le courage.',
+  'Le chat vient de quitter la pièce.',
+  'Tu veux appeler un ami ? Choisis-le bien.',
+  'Une réponse originale. Très, très originale.',
+  'Je préfère faire comme si je n’avais rien entendu.',
+  'Même en chantant plus fort, ça reste faux.',
+  'Tu étais où, toi, quand cette chanson est sortie ?',
+  'On garde ça entre nous, promis.',
+  'La fausse note du siècle, et sans chanter !',
+  'Allez, respire, bois un coup d’eau et recommence.',
+  'C’est noté dans le grand livre des bêtises.'
+]); let nope = 0;   // mauvaise réponse : une exclamation et une vanne, sans répétition avant d'avoir fait le tour
 let srLive = null, srWait = null;   // une seule écoute à la fois : Android refuse la suivante tant que la précédente n'est pas fermée
 function listen(p, tries = 0){
   stopVoice(); const cur = game.cur, t = cur.track, r = rec = new SR(); let heard = [], over = false, t0 = 0;
+  $('bzStop').textContent = p || 'Stop !'; $('bzStop').classList.toggle('nm', !!p); $('bzQ').textContent = p ? 'À toi de répondre !' : 'On vous écoute…';
   r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 10; r.continuous = false;
   $('bzMic').disabled = true; $('bzMic').onclick = null; $('bzMic').setAttribute('aria-label', 'Micro en écoute'); $('bzHint').textContent = '';
   $('bzVoice').className = 'on live'; $('bzHeard').textContent = filmOf(t) ? 'Dis le nom du film' : partsLeft(cur).length > 1 ? 'Dis le titre, l’interprète ou les deux' : 'Dis ' + PART[partsLeft(cur)[0]][1];
@@ -2200,7 +2233,7 @@ function listen(p, tries = 0){
       setTimeout(() => { if(game && game.cur === cur && !cur.revealed){ if(more) return gotPart(j.got[0], p, true); closeBuzz(); reveal(); renderScoring(); renderBoard(); } }, more ? 2200 : 1500);
       return;
     }
-    rec = null; try{ r.abort(); }catch(e){} $('bzVoice').className = 'on ko'; $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
+    rec = null; try{ r.abort(); }catch(e){} const no = !msg && !!heard[0]; $('bzVoice').className = 'on ko' + (no ? ' no' : ''); if(no){ $('bzStop').textContent = NOPE[nope % NOPE.length]; $('bzQ').textContent = VANNES[nope++ % VANNES.length]; $('bzStop').classList.remove('nm'); } $('bzHeard').textContent = msg || (heard[0] ? 'J’ai entendu « ' + heard[0] + ' »' : 'Je n’ai rien entendu');
     $('bzActs').innerHTML = '';
     choices(p, heard[0]);
     $('bzMic').disabled = false; $('bzMic').setAttribute('aria-label', 'Réessayer de répondre'); $('bzHint').textContent = 'Touche le micro pour réessayer';
