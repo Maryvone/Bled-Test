@@ -191,7 +191,7 @@ BT.apply();
     <div id="playerList" class="row" style="margin-top:12px"></div>
     <div id="recentList" class="row presets" style="margin-top:10px"></div>
     <div id="roomBox"><button type="button" id="btnRoom">Chacun buzze avec son téléphone</button><p class="muted" id="roomInfo"></p>
-      <div id="roomOpen" hidden><div id="roomQr" role="img" aria-label="QR code pour rejoindre la partie"></div><div><span class="muted">Code de la partie</span><b id="roomCode"></b><p class="muted" id="roomCount" aria-live="polite"></p></div><div class="rb"><button type="button" id="roomShare">Envoyer le lien</button><button type="button" id="roomTv">Salle d’attente</button></div><p class="muted" id="roomFar">Un joueur n’est pas avec vous ? Envoie-lui le lien : il coche « Je joue à distance » et entend la musique sur son téléphone. Chacun répond sur son propre téléphone, au micro ou au clavier.</p><button type="button" id="roomClose">Fermer le salon (jouer sans téléphones)</button></div></div>
+      <div id="roomOpen" hidden><div id="roomQr" role="img" aria-label="QR code pour rejoindre la partie"></div><div><span class="muted">Code de la partie</span><b id="roomCode"></b><p class="muted" id="roomCount" aria-live="polite"></p></div><div class="rb"><button type="button" id="roomShare">Envoyer le lien</button></div><p class="muted" id="roomFar">Un joueur n’est pas avec vous ? Envoie-lui le lien : il coche « Je joue à distance » et entend la musique sur son téléphone. Chacun répond sur son propre téléphone, au micro ou au clavier.</p><button type="button" id="roomClose">Fermer le salon (jouer sans téléphones)</button></div></div>
     <p class="muted" id="rules">Points : titre <b style="color:var(--sun)">ou</b> interprète = 1 point · les deux = 2 points.</p>
     <p class="muted" id="noPlayers">Aucun joueur : la partie se joue <b>sans points</b>, on écoute et on révèle. Ajoutez des joueurs pour compter les points.</p>
     <h3 class="sub" style="margin-top:20px">Partie</h3>
@@ -807,7 +807,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 
 /* code de la partie, grand affichage télé */
 #roomCode{display:block;font:900 46px/1 'Big Shoulders Display',Impact,sans-serif!important;letter-spacing:5px}
-#roomOpen .rb{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rb button{font-size:15px;padding:8px 6px;border-radius:14px}
+#roomOpen .rb{grid-column:1/-1;display:grid}.rb button{font-size:15px;padding:8px 6px;border-radius:14px}
 #btnJoin{border-radius:18px;min-height:52px}.st-buzz #btnJoin{width:100%;background:transparent;border:2px solid #3A3A43;color:#fff;margin-top:6px}
 #joinForm a{color:#C4C4CC;text-align:center;padding:12px}#joinErr{margin:0;color:#FFC400;font-weight:700}#joinErr:empty{display:none}
 #joinCodeBox{display:grid;gap:14px}#joinCodeBox[hidden]{display:none}
@@ -2757,7 +2757,7 @@ async function shareRoom(){
 $('roomShare').addEventListener('click', shareRoom); $('bigShare').addEventListener('click', shareRoom);
 
 const bigRoom = on => { $('roomBig').hidden = !on; document.body.classList.toggle('bzopen', on); if(on){ $('shareMsg').textContent = ''; drawRoom(); $('roomBig').scrollTop = 0; $($('waitGo').disabled ? 'bigClose' : 'waitGo').focus({preventScroll:true}); } };
-$('roomTv').addEventListener('click', () => bigRoom(true)); $('bigClose').addEventListener('click', () => bigRoom(false));
+$('bigClose').addEventListener('click', () => bigRoom(false));
 
 /* --- téléphone d'un joueur : la page s'ouvre avec ?salon=code --- */
 function startJoiner(code){
