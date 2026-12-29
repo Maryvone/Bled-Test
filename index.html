@@ -281,7 +281,7 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="found" aria-live="polite" hidden></div><div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="halos"><span class="bh"></span><span class="bh"></span><span class="bh"></span></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="halos"><span class="bh"></span><span class="bh"></span><span class="bh"></span></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
@@ -859,6 +859,29 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 @media (orientation:portrait) and (max-height:760px){#buzzer .halos{--t:38px}}
 /* boutons de lecture en bas, juste au-dessus de la barre */
 @media (orientation:portrait){.st-buzz body.ingame #hideBox:not(.hidden){min-height:calc(100dvh - 236px)}.st-buzz body.ingame:not(.rev) #scoringCard>p{display:none}}
+/* buzzer centré en hauteur entre l'en-tête et les boutons */
+@media (orientation:portrait){
+  .st-buzz body.ingame #hideBox:not(.hidden){display:flex;flex-direction:column;align-items:stretch}
+  .st-buzz body.ingame #hideBox::after{content:"";flex:none;height:clamp(0px,calc(100dvh - 655px),109px)}
+  .st-buzz body.ingame #hideBox>#clue,.st-buzz body.ingame #hideBox>#found{flex:none}
+  .st-buzz body.ingame #hideBox>#clue:not(:empty){align-self:center}
+  .st-buzz body.ingame #buzzer,.st-buzz body.ingame #buzzer:has(.tip:empty){flex:none;margin:auto;border-block:0}
+  .st-buzz body.ingame #clue{margin-bottom:34px!important}
+  .st-buzz body.ingame:not(.rev) #scoringCard{margin-top:64px!important}
+}
+@media (orientation:portrait) and (max-height:680px){.st-buzz body.ingame #clue{margin-bottom:16px!important}}
+/* quelques notes s'échappent de l'anneau et s'effacent */
+#buzzer .bn{position:absolute;width:38px;height:38px;opacity:0;pointer-events:none;z-index:1}
+#buzzer .bn1{left:2px;top:52px;right:auto;--x:-34px;--y:-52px;--r:-18deg}
+#buzzer .bn2{left:auto;right:2px;top:44px;--x:34px;--y:-48px;--r:18deg}
+#buzzer .bn3{left:-8px;top:150px;right:auto;--x:-26px;--y:-70px;--r:-12deg}
+#buzzer .bn4{left:auto;right:-8px;top:146px;--x:26px;--y:-74px;--r:14deg}
+@media (prefers-reduced-motion:no-preference){
+  .st-buzz .snd #buzzer .bn{animation:bznote 5.2s ease-out infinite}
+  .st-buzz .snd #buzzer .bn4{animation-delay:1.3s}.st-buzz .snd #buzzer .bn3{animation-delay:2.6s}.st-buzz .snd #buzzer .bn2{animation-delay:3.9s}
+}
+@keyframes bznote{0%{transform:scale(.5);opacity:0}9%{opacity:1}30%{opacity:.8}52%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.05);opacity:0}}
+
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
   .st-buzz body.ingame .wrap{padding:8px 24px}
