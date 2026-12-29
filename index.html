@@ -191,7 +191,7 @@ BT.apply();
     <div id="playerList" class="row" style="margin-top:12px"></div>
     <div id="recentList" class="row presets" style="margin-top:10px"></div>
     <div id="roomBox"><button type="button" id="btnRoom">Chacun buzze avec son téléphone</button><p class="muted" id="roomInfo"></p>
-      <div id="roomOpen" hidden><div id="roomQr" role="img" aria-label="QR code pour rejoindre la partie"></div><div><span class="muted">Code de la partie</span><b id="roomCode"></b><p class="muted" id="roomCount" aria-live="polite"></p></div><div class="rb"><button type="button" id="roomShare">Envoyer le lien</button><button type="button" id="roomTv">Afficher sur la télé</button></div></div></div>
+      <div id="roomOpen" hidden><div id="roomQr" role="img" aria-label="QR code pour rejoindre la partie"></div><div><span class="muted">Code de la partie</span><b id="roomCode"></b><p class="muted" id="roomCount" aria-live="polite"></p></div><div class="rb"><button type="button" id="roomShare">Envoyer le lien</button><button type="button" id="roomTv">Afficher sur la télé</button></div><p class="muted" id="roomFar">Un joueur n’est pas avec vous ? Envoie-lui le lien : il coche « Je joue à distance » et entend la musique sur son téléphone. Chacun répond sur son propre téléphone, au micro ou au clavier.</p></div></div>
     <p class="muted" id="rules">Points : titre <b style="color:var(--sun)">ou</b> interprète = 1 point · les deux = 2 points.</p>
     <p class="muted" id="noPlayers">Aucun joueur : la partie se joue <b>sans points</b>, on écoute et on révèle. Ajoutez des joueurs pour compter les points.</p>
     <h3 class="sub" style="margin-top:20px">Partie</h3>
@@ -771,6 +771,24 @@ body[data-js="me"] #vJoin{background:#0E7A3C}body[data-js="me"] #joinBuzz{opacit
 body[data-js="stop"] #vJoin{background:#4A0F1D}
 @media (orientation:landscape) and (max-height:620px){#joinPad:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr}#joinBuzz{width:78dvh;grid-row:1/3}}
 
+/* réponse sur le téléphone du joueur */
+#joinSay:not([hidden]){width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:16px}#joinSay [hidden]{display:none!important}
+#sayMic{width:132px;height:132px;padding:0;border:0;border-radius:50%;background:#fff;color:#0E7A3C;display:grid;place-items:center}#sayMic svg{width:64px;height:64px}
+#sayMic.live{animation:sayp 1.2s ease-in-out infinite}@keyframes sayp{50%{box-shadow:0 0 0 18px rgba(255,255,255,.22)}}@media (prefers-reduced-motion:reduce){#sayMic.live{animation:none;box-shadow:0 0 0 12px rgba(255,255,255,.22)}}
+#sayLive{margin:0;min-height:28px;font-size:20px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+#sayForm{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}#sayForm input{min-height:56px;font-size:18px;background:#fff;color:#0E0E11;border:0;border-radius:16px;user-select:text;-webkit-user-select:text}#sayForm input::placeholder{color:#5C5C68}
+#sayForm button,#sayKo button{min-height:56px;padding:8px 18px;border:0;border-radius:16px;background:#0E0E11;color:#fff;font-size:17px;font-weight:700}
+#sayKo{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}#sayKo #sayRetry{background:#fff;color:#0E0E11}
+@media (orientation:landscape) and (max-height:620px){#joinPad #joinSay{grid-row:1/4;grid-column:1!important;width:46vw}#sayMic{width:88px;height:88px}#sayMic svg{width:44px;height:44px}}
+/* joueur à distance */
+#joinForm .jf{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#1B1B20;font-weight:700;cursor:pointer}.jf small{display:block;font-size:14px;font-weight:400;color:#C4C4CC;margin-top:2px}
+#joinForm .jf input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:#EB1560}
+#roomOpen #roomFar{grid-column:1/-1;margin:0;font-size:14px}
+#joinSnd{min-height:46px;padding:8px 18px;border-radius:14px;border:2px solid #4A4A55;background:transparent;color:#fff;font-size:15px}#joinSnd.warn{background:#FFC400;border-color:#FFC400;color:#0E0E11;font-weight:700}
+#joinAns:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow-wrap:anywhere}#joinAns img{width:min(56vw,34dvh);aspect-ratio:1;border-radius:18px;object-fit:cover;background:#2B2B32;margin-bottom:8px}#joinAns b{font:700 28px/1.15 'Baloo 2',sans-serif}#joinAns span{font-size:19px}
+#joinClue{margin-top:8px;color:#FFC400;font-weight:700;font-size:18px;letter-spacing:1px;overflow-wrap:anywhere}#joinClue:empty{display:none}
+@media (orientation:landscape) and (max-height:620px){#joinAns{grid-row:1/4}#joinPad:not([hidden]){grid-template-rows:auto 1fr auto!important}#joinPad #joinBuzz{grid-row:1/4}#joinPad>*:not(#joinBuzz):not(#joinAns){grid-column:2}}
+
 /* code de la partie, grand affichage télé */
 #roomCode{display:block;font:900 46px/1 'Big Shoulders Display',Impact,sans-serif!important;letter-spacing:5px}
 #roomOpen .rb{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rb button{font-size:15px;padding:8px 6px;border-radius:14px}
@@ -995,7 +1013,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   </div>
 </section>
 
-<div id="roomBig" role="dialog" aria-modal="true" aria-label="Rejoindre la partie" hidden><div id="bigQr"></div><div><h2>Prends ton téléphone</h2><p>Scanne le QR code,<br>ou va sur <b id="bigUrl"></b>, touche « Rejoindre une partie » et tape</p><div id="bigCode"></div><p id="bigWho" aria-live="polite"></p><button type="button" class="btn-hot" id="bigClose">C’est bon</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><label for="joinName">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" disabled><span class="base"></span><span class="face"><em>BUZZ</em></span></button><div class="jm" aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div></div></section>
+<div id="roomBig" role="dialog" aria-modal="true" aria-label="Rejoindre la partie" hidden><div id="bigQr"></div><div><h2>Prends ton téléphone</h2><p>Scanne le QR code,<br>ou va sur <b id="bigUrl"></b>, touche « Rejoindre une partie » et tape</p><div id="bigCode"></div><p id="bigWho" aria-live="polite"></p><button type="button" class="btn-hot" id="bigClose">C’est bon</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><label for="joinName">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><label class="jf"><input type="checkbox" id="joinFar"><span>Je joue à distance<small>La musique sort aussi de ce téléphone. À laisser décoché si tu es dans la même pièce.</small></span></label><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" disabled><span class="base"></span><span class="face"><em>BUZZ</em></span></button><div id="joinSay" hidden><button type="button" id="sayMic" aria-label="Répondre au micro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><p id="sayLive" aria-live="polite"></p><form id="sayForm"><input id="sayText" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Ou écris ta réponse" aria-label="Écris ta réponse"><button type="submit">Valider</button></form><div id="sayKo"><button type="button" id="sayRetry">Réessayer</button><button type="button" id="sayPass">Je passe</button></div></div><div id="joinAns" hidden><img id="joinCover" alt=""><b id="joinTitle"></b><span id="joinArtist"></span></div><div class="jm"><div aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div><div id="joinClue"></div></div><button type="button" id="joinSnd" aria-pressed="false"></button></div></section>
 <div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><button type="button" id="bzClose" aria-label="Fermer et relancer la musique"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><button type="button" class="mic" id="bzMic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></button><div><p id="bzHeard" aria-live="polite"></p><span id="bzHint"></span></div></div><div id="bzList"></div><div id="bzActs"></div></div>
 
 <p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
@@ -2090,7 +2108,7 @@ function resumeBuzz(){ closeBuzz(); audio.play().catch(()=>{}); $('buzzer').focu
 function buzz(){
   const cur = game && game.cur;
   if(!cur || !cur.started || cur.revealed || peek) return;
-  LS.set('buzzed', true); if($('found').hidden) $('buzzTip').textContent = '';
+  cur.asking = ''; LS.set('buzzed', true); if($('found').hidden) $('buzzTip').textContent = '';
   audio.pause(); try{ navigator.vibrate?.(60); }catch(e){}
   const out = cur.out = cur.out || [], left = players.filter(p => !out.includes(p)), tot = Object.fromEntries(totals(true).map(x => [x.p, x.s]));
   $('bzStop').textContent = 'Stop !'; $('bzStop').classList.remove('nm');
@@ -2214,11 +2232,20 @@ const NOPE = shuffle(['Eh non !', 'Oups !', 'Raté !', 'Loupé !', 'Perdu !', 'A
   'C’est noté dans le grand livre des bêtises.'
 ]); let nope = 0;   // mauvaise réponse : une exclamation et une vanne, sans répétition avant d'avoir fait le tour
 let srLive = null, srWait = null;   // une seule écoute à la fois : Android refuse la suivante tant que la précédente n'est pas fermée
+/* Le joueur a son téléphone : il répond dessus (micro ou clavier). Même interface que la reconnaissance vocale du navigateur */
+const byPhone = p => !!p && BT.cur.style === 'buzzer' && linked(p);
+let askN = 0;
+function phoneRec(p){
+  const r = {phone:p, n:0, start(){ r.n = ++askN; }, abort(){ if(!r.over){ r.over = true; setTimeout(() => r.onend && r.onend(), 0); } },
+    say(list, final){ if(!r.over && r.n) r.onresult({results:[Object.assign(list.map(x => ({transcript:x})), {isFinal:final})]}); }};
+  return r;
+}
 function listen(p, tries = 0){
-  stopVoice(); const cur = game.cur, t = cur.track, r = rec = new SR(); let heard = [], over = false, t0 = 0;
-  $('bzStop').textContent = p || 'Stop !'; $('bzStop').classList.toggle('nm', !!p); $('bzQ').textContent = p ? 'À toi de répondre !' : 'On vous écoute…';
+  const tel = byPhone(p); if(!tel && !SR){ $('bzActs').innerHTML = ''; return choices(p); }
+  stopVoice(); const cur = game.cur, t = cur.track, r = rec = tel ? phoneRec(p) : new SR(); let heard = [], over = false, t0 = 0;
+  $('bzStop').textContent = p || 'Stop !'; $('bzStop').classList.toggle('nm', !!p); $('bzQ').textContent = tel ? 'Réponds sur ton téléphone !' : p ? 'À toi de répondre !' : 'On vous écoute…';
   r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 10; r.continuous = false;
-  $('bzMic').disabled = true; $('bzMic').onclick = null; $('bzMic').setAttribute('aria-label', 'Micro en écoute'); $('bzHint').textContent = '';
+  $('bzMic').disabled = true; $('bzMic').onclick = null; $('bzMic').setAttribute('aria-label', tel ? 'Réponse attendue sur le téléphone du joueur' : 'Micro en écoute'); $('bzHint').textContent = '';
   $('bzVoice').className = 'on live'; $('bzHeard').textContent = filmOf(t) ? 'Dis le nom du film' : partsLeft(cur).length > 1 ? 'Dis le titre, l’interprète ou les deux' : 'Dis ' + PART[partsLeft(cur)[0]][1];
   $('bzActs').classList.remove('ko');
   const end = msg => {   // fin d'écoute : on juge, sinon on laisse réessayer
@@ -2268,7 +2295,7 @@ function pickPlayer(p){
   $('bzStop').textContent = p; $('bzStop').classList.add('nm'); $('bzQ').textContent = 'À toi de répondre !';
   $('bzList').innerHTML = ''; $('bzActs').innerHTML = '';
   choices(p); $('bzActs').firstChild.focus({preventScroll:true});
-  if(voiceOn()) listen(p);
+  if(byPhone(p) || voiceOn()) listen(p);
 }
 function startRound(){
   error(''); closeBuzz(); closeClaim(); $('found').hidden = true; $('buzzTip').textContent = tapTip(); $('clue').innerHTML = ''; closePeek(false); stopNext(); clearInterval(timerId); audio.pause();
@@ -2538,10 +2565,17 @@ const LIB = {
 };
 const loadLib = k => LIB[k].p = LIB[k].p || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = LIB[k][0]; s.integrity = LIB[k][1]; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = () => { LIB[k].p = null; ko(new Error('chargement')); }; document.head.appendChild(s); });
 const roomId = c => 'bledtest-' + c.toLowerCase();
-const newPeer = id => window.BT_PEER ? (id ? new Peer(id, window.BT_PEER) : new Peer(window.BT_PEER)) : (id ? new Peer(id) : new Peer());
+const newPeer = (id, token) => { const o = {...(window.BT_PEER || {}), ...(token ? {token} : {})}; return id ? new Peer(id, o) : new Peer(o); };
+/* Secours : si les téléphones ne peuvent pas se joindre directement (4G, Wi-Fi invité…), les messages passent par le serveur de mise en relation */
+const relaySend = (peer, dst, m) => { try{ if(peer.open) peer.socket.send({type:'CANDIDATE', dst, payload:{bt:m}}); }catch(e){} };
+const onRelay = (peer, fn) => peer.socket.on('message', d => { if(d && d.payload && d.payload.bt) fn(d.src, d.payload.bt); });
+function relayConn(peer, dst){
+  const on = {}, c = {relay:true, open:true, seen:Date.now(), send:m => relaySend(peer, dst, m), on:(k, f) => { (on[k] = on[k] || []).push(f); }, close:() => { if(!c.open) return; c.open = false; (on.close || []).forEach(f => f()); }};
+  return c;
+}
 let wake = null;
 async function stayAwake(){ try{ if(!wake || wake.released) wake = await navigator.wakeLock.request('screen'); }catch(e){} }
-document.addEventListener('visibilitychange', () => { if(!document.hidden && (room || joiner)) stayAwake(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden) return; if(room || joiner) stayAwake(); if(room && room.peer.disconnected && !room.peer.destroyed) try{ room.peer.reconnect(); }catch(e){} });
 
 /* --- téléphone principal --- */
 let room = null, joiner = null;   // room : {code, peer, byId: Map(identifiant du téléphone -> {name, conn})}
@@ -2552,7 +2586,14 @@ async function openRoom(tries){
   try{ await Promise.all([loadLib('peer'), loadLib('qr')]); }catch(e){ $('btnRoom').disabled = false; return roomSay('Impossible d’ouvrir le salon. Vérifiez la connexion internet.'); }
   let code = ''; try{ code = sessionStorage.getItem('bt_room') || ''; }catch(e){}
   if(!/^[a-z]{4}$/.test(code) || tries) code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'abcdefghjkmnpqrstuvwxyz'[x % 23]).join('');
-  const r = room = {code, peer:newPeer(roomId(code)), byId:new Map(), last:{}};
+  // même jeton après un rechargement de la page : le serveur rend le même code de partie
+  let token = ''; try{ token = sessionStorage.getItem('bt_tok') || ''; if(!token || tries){ token = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('bt_tok', token); } }catch(e){}
+  const r = room = {code, peer:newPeer(roomId(code), token), byId:new Map(), last:{}, relays:new Map(), echo:Date.now()};
+  onRelay(r.peer, (src, m) => {
+    if(room !== r) return; if(src === roomId(code)){ r.echo = Date.now(); return; }
+    let c = r.relays.get(src); if(!c || !c.open){ if(m.t !== 'hello') return relaySend(r.peer, src, {t:'who'}); c = relayConn(r.peer, src); r.relays.set(src, c); }
+    c.seen = Date.now(); if(m.t === 'ping') c.send({t:'pong'}); else if(m.t === 'bye') c.close(); else roomData(c, m);
+  });
   r.peer.on('open', () => {
     if(room !== r) return; try{ sessionStorage.setItem('bt_room', code); }catch(e){}
     const url = location.origin + location.pathname + '?salon=' + code; r.url = url;
@@ -2560,10 +2601,10 @@ async function openRoom(tries){
     $('btnRoom').disabled = false; $('btnRoom').hidden = true; $('roomOpen').hidden = false; roomSay(''); drawRoom(); stayAwake();
   });
   r.peer.on('connection', c => c.on('data', m => roomData(c, m)));
-  r.peer.on('disconnected', () => setTimeout(() => { if(room === r && !r.peer.destroyed) try{ r.peer.reconnect(); }catch(e){} }, 1500));
+  r.peer.on('disconnected', () => setTimeout(() => { if(room === r && !r.peer.destroyed && r.peer.disconnected) try{ r.peer.reconnect(); }catch(e){} }, 1500));
   r.peer.on('error', e => {
     if(room !== r) return;
-    if(e.type === 'unavailable-id' && (tries || 0) < 4){ r.peer.destroy(); room = null; $('btnRoom').disabled = false; return openRoom((tries || 0) + 1); }
+    if(e.type === 'unavailable-id' && $('roomOpen').hidden && (tries || 0) < 4){ r.peer.destroy(); room = null; $('btnRoom').disabled = false; return openRoom((tries || 0) + 1); }
     if($('roomOpen').hidden){ r.peer.destroy(); room = null; $('btnRoom').disabled = false; roomSay('Impossible d’ouvrir le salon. Réessayez dans un instant.'); }
   });
 }
@@ -2576,18 +2617,32 @@ function roomData(c, m){
     if(old && old.conn !== c) try{ old.conn.close(); }catch(e){}
     if(old && old.name !== name && !game){ players = players.filter(p => p !== old.name); }
     else if(old && game) name = old.name;   // on garde son score pendant la partie
-    room.byId.set(id, {name, conn:c}); c.btId = id; room.last[id] = '';
+    room.byId.set(id, {name, conn:c, far:!!m.far}); c.btId = id; room.last[id] = '';
     if(!players.includes(name)){ players.push(name); if(game && game.cur){ renderScoring(); renderBoard(); } }
     renderPlayers(); drawRoom(); roomTick();
     const gone = () => { const x = room && room.byId.get(id); if(x && x.conn === c){ drawRoom(); renderPlayers(); } };
     c.on('close', gone); c.on('error', gone);
   }
-  if(m.t === 'buzz' && c.btId){ const x = room.byId.get(c.btId); if(x) remoteBuzz(x.name); }
+  const x = c.btId && room.byId.get(c.btId); if(!x) return;
+  if(m.t === 'far'){ x.far = !!m.v; room.last[c.btId] = ''; roomTick(); }
+  const cur = game && game.cur, vc = $('bzVoice').classList;
+  if(cur && cur.asking === x.name && !cur.revealed && $('buzzOv').classList.contains('on')){   // c'est à lui de répondre
+    if(m.t === 'say' && rec && rec.phone === x.name && rec.n === m.n && Array.isArray(m.list)){ const l = m.list.slice(0, 12).map(v => String(v).slice(0, 120)).filter(v => v.trim()); if(l.length) rec.say(l, !!m.final); roomTick(); }
+    if(m.t === 'retry' && vc.contains('ko') && $('bzMic').onclick){ $('bzMic').onclick(); roomTick(); }
+    if(m.t === 'pass' && !vc.contains('ok')){ (cur.out = cur.out || []).push(x.name); resumeBuzz(); roomTick(); }
+  }
+  if(m.t === 'buzz') remoteBuzz(x.name, x.far && Number.isFinite(m.at) ? m.at : null, m.k);
 }
-function remoteBuzz(p){   // le premier message reçu l'emporte
-  const cur = game && game.cur;
+let duel = null;   // avec un joueur à distance : on attend un court instant, puis celui qui a buzzé le plus tôt dans la chanson l'emporte
+function remoteBuzz(p, at, k){
+  const cur = game && game.cur; if(!cur || (k !== undefined && k !== game.idx)) return;   // buzz arrivé après la fin du tour
+  const pos = Math.max(0, at === null ? audio.currentTime : Math.min(at, audio.currentTime + 1));
+  if(duel && duel.cur === cur){ if(players.includes(p) && !(cur.out || []).includes(p) && pos < duel.pos){ duel.p = p; duel.pos = pos; } return; }
   if(!cur || !cur.started || cur.revealed || peek || audio.paused || $('buzzOv').classList.contains('on') || BT.cur.style !== 'buzzer' || !players.includes(p) || (cur.out || []).includes(p)) return;
-  buzz(); pickPlayer(p); roomTick();
+  buzz();
+  if(![...room.byId.values()].some(x => x.far && x.conn.open)){ pickPlayer(p); return roomTick(); }
+  const d = duel = {cur, p, pos}; $('bzQ').textContent = 'Qui a été le plus rapide ?'; $('bzList').innerHTML = ''; roomTick();
+  setTimeout(() => { if(duel === d) duel = null; if(game && game.cur === cur && !cur.revealed && !cur.asking && $('buzzOv').classList.contains('on')){ pickPlayer(d.p); roomTick(); } }, 500);
 }
 function drawRoom(){ if(!room) return; const n = [...room.byId.values()].filter(x => x.conn.open).length; $('roomCount').textContent = n ? n + (n > 1 ? ' téléphones connectés' : ' téléphone connecté') : 'Aucun téléphone connecté'; $('bigWho').textContent = n ? [...room.byId.values()].filter(x => x.conn.open).map(x => x.name).join(' · ') : 'En attente des joueurs…'; }
 function roomState(p){
@@ -2595,13 +2650,41 @@ function roomState(p){
   if(!game) return {...base, s:'lobby'};
   if(!cur) return {...base, s:'end', first:(totals(false)[0] || {}).p};
   if(cur.revealed) return {...base, s:'answer', won:cur.pts[p] || 0};
-  if($('buzzOv').classList.contains('on')) return {...base, s:'stop', who:cur.asking || ''};
+  if($('buzzOv').classList.contains('on')) {
+    const v = $('bzVoice').classList, st = ['live', 'ok', 'ko'].find(k => v.contains(k)), o = {...base, s:'stop', who:cur.asking || ''};
+    if(o.who !== p || !st) return o;
+    return {...o, a:st === 'live' ? {st, n:rec && rec.phone === p ? rec.n : 0, tip:filmOf(cur.track) ? 'Donne le nom du film' : partsLeft(cur).length > 1 ? 'Donne le titre, l’interprète ou les deux' : 'Donne ' + PART[partsLeft(cur)[0]][1]} : {st, big:$('bzStop').textContent, q:$('bzQ').textContent, h:$('bzHeard').textContent}};
+  }
   if((cur.out || []).includes(p)) return {...base, s:'out'};
   if(!cur.started || audio.paused || peek || BT.cur.style !== 'buzzer') return {...base, s:'wait'};
   return {...base, s:'play', tip:(cur.found || {}).a ? 'Il reste le titre' : (cur.found || {}).t ? 'Il reste l’interprète' : ''};
 }
-function roomTick(){ if(!room) return; room.byId.forEach((x, id) => { if(!x.conn.open) return; const s = JSON.stringify(roomState(x.name)); if(s !== room.last[id]){ room.last[id] = s; try{ x.conn.send(JSON.parse(s)); }catch(e){} } }); }
+/* Joueur à distance : la musique à jouer chez lui, l'indice, puis la réponse une fois révélée (jamais avant) */
+function farState(){
+  const cur = game && game.cur; if(!cur) return {};
+  const t = cur.track, nx = game.tracks[game.idx + 1], ck = $('clue').querySelector('.ck'), mk = $('clue').querySelector('.m'), o = {k:game.idx, head:$('roundLbl').textContent};
+  if(!peek && /^https?:/.test(audio.src) && cur.started) o.m = {u:audio.src, v:audio.volume, p:!audio.paused};
+  if(nx && nx.preview) o.nx = nx.preview;
+  if(cur.revealed){ const film = filmOf(t); o.ans = {n:film || t.name, a:film ? '' : t.artists, i:t.img}; }
+  else o.clue = [$('found').hidden ? '' : $('found').textContent, ck && mk ? ck.textContent + ' : ' + mk.textContent : ''].filter(Boolean).join(' · ');
+  return o;
+}
+function roomTick(){
+  if(!room) return; const now = Date.now();
+  room.byId.forEach((x, id) => {
+    if(!x.conn.open) return; const o = x.far ? {...roomState(x.name), ...farState()} : roomState(x.name), s = JSON.stringify(o), run = o.m && o.m.p;
+    if(s === room.last[id] && !(run && now - (x.sync || 0) > 3000)) return;
+    room.last[id] = s; x.sync = now; if(o.m) o.m = {...o.m, at:audio.currentTime}; try{ x.conn.send(o); }catch(e){}
+  });
+}
 setInterval(roomTick, 200);
+setInterval(() => {   // le salon vérifie qu'il est toujours joignable, et oublie les téléphones partis
+  if(!room) return; const r = room, now = Date.now();
+  r.relays.forEach((c, k) => { if(now - c.seen > 20000){ c.close(); r.relays.delete(k); } });
+  if(!r.peer.open || now - (r.beat || 0) > 15000) r.echo = now;   // hors ligne, ou page restée en veille : on repart de zéro
+  else if(now - r.echo > 20000){ r.echo = now; try{ r.peer.disconnect(); }catch(e){} }
+  r.beat = now; relaySend(r.peer, roomId(r.code), {t:'echo'});
+}, 5000);
 $('btnRoom').addEventListener('click', () => openRoom());
 $('roomShare').addEventListener('click', async () => { try{ if(navigator.share) await navigator.share({title:'Bled test', text:'Rejoins la partie avec ton téléphone', url:room.url}); else { await navigator.clipboard.writeText(room.url); $('roomShare').textContent = 'Lien copié'; } }catch(e){} });
 
@@ -2614,7 +2697,65 @@ function startJoiner(code){
   document.body.classList.add('joining'); $('vJoin').hidden = false; $('joinName').value = LS.get('joinName', '');
   let id = LS.get('joinId', ''); if(!id){ id = Array.from(crypto.getRandomValues(new Uint8Array(9)), x => x.toString(36)).join(''); LS.set('joinId', id); }
   const TXT = {lobby:['Tu es dans la partie !', 'Attends le début'], wait:['Prêt ?', 'La musique arrive'], play:['', 'Buzze dès que tu as trouvé'], out:['Raté !', 'Attends la prochaine chanson'], end:['Partie terminée', '']};
-  const j = joiner = {conn:null, peer:null, name:'', state:null};
+  const j = joiner = {conn:null, peer:null, name:'', state:null, miss:0, since:0};
+  /* musique chez le joueur à distance, calée sur le téléphone principal */
+  const ja = new Audio(), pre = new Audio(); ja.preload = pre.preload = 'auto'; let far = LS.get('joinFar', false), want = null, blocked = false; $('joinFar').checked = far;
+  const sndLbl = () => { const b = $('joinSnd'); b.textContent = blocked ? 'Touche ici pour activer le son' : far ? 'Couper la musique ici' : 'Pas dans la même pièce ? Écouter ici'; b.classList.toggle('warn', blocked); b.setAttribute('aria-pressed', far); };
+  const unlock = () => { ja.src = SILENT; ja.play().catch(() => {}); };   // les téléphones exigent un appui avant le premier son
+  const place = () => { if(!want) return; const t = want.at + (want.p ? (performance.now() - want.on) / 1000 : 0); if(Math.abs(ja.currentTime - t) > .4 && !(ja.duration && t > ja.duration - .3)) try{ ja.currentTime = t; }catch(e){} };
+  ja.addEventListener('loadedmetadata', () => { if(ja.src !== SILENT) place(); }); ja.addEventListener('playing', () => { if(ja.src !== SILENT) place(); });
+  function sound(m, nx){
+    want = far && m && /^https:/.test(m.u) ? {...m, on:performance.now()} : null;
+    if(!want || !want.p){ ja.pause(); } 
+    else {
+      if(ja.src !== want.u) ja.src = want.u;
+      ja.volume = Math.min(1, Math.max(0, +want.v || 1)); if(ja.readyState) place();
+      if(ja.paused && !(ja.ended && want.at > ja.duration - 1)) ja.play().then(() => { if(blocked){ blocked = false; sndLbl(); } }).catch(e => { if(e.name === 'NotAllowedError'){ blocked = true; sndLbl(); } });
+    }
+    if(far && nx && /^https:/.test(nx) && pre.src !== nx) pre.src = nx;   // le morceau suivant se charge d'avance
+  }
+  $('joinSnd').addEventListener('click', () => {
+    if(blocked){ blocked = false; const w = want; unlock(); if(w) sound({...w, at:w.at + (performance.now() - w.on) / 1000}); return sndLbl(); }
+    far = !far; LS.set('joinFar', far); if(far) unlock(); else sound(null); sndLbl(); if(j.state && !far) draw({...j.state, m:null, ans:null, clue:'', head:''});
+    if(j.conn && j.conn.open) j.conn.send({t:'far', v:far});
+  });
+  sndLbl();
+  /* répondre au micro ou au clavier de ce téléphone */
+  let sr = null, sayN = 0, noMic = !SR;
+  const say = (list, final) => { if(sayN && j.conn && j.conn.open) j.conn.send({t:'say', n:sayN, list, final}); };
+  function micOff(){ const x = sr; sr = null; $('sayMic').classList.remove('live'); if(x) try{ x.abort(); }catch(e){} }
+  function micOn(tries = 0){
+    if(noMic || !sayN) return; micOff(); const n = sayN, r = sr = new SR(); let last = [], done = false, t0 = performance.now();
+    r.lang = 'fr-FR'; r.interimResults = true; r.maxAlternatives = 10; r.continuous = false;
+    $('sayMic').classList.add('live'); $('sayLive').textContent = 'Parle, je t’écoute…';
+    r.onresult = e => {
+      if(sr !== r || sayN !== n) return; let live = '', alts = []; for(const x of e.results){ live += x[0].transcript + ' '; for(const a of x) alts.push(a.transcript); }
+      last = [live.trim(), ...alts]; $('sayLive').textContent = '« ' + live.trim() + ' »'; done = e.results[e.results.length - 1].isFinal; say(last, done); if(done) micOff();
+    };
+    r.onerror = e => {
+      if(sr !== r) return; const no = /not-allowed/.test(e.error); if(e.error === 'aborted') return;
+      if(no){ noMic = true; $('sayMic').hidden = true; } micOff(); $('sayLive').textContent = no ? 'Micro bloqué : écris ta réponse' : e.error === 'no-speech' ? 'Rien entendu : touche le micro ou écris' : 'Le micro n’a pas marché : réessaie ou écris';
+    };
+    r.onend = () => {
+      if(sr !== r) return; micOff(); if(sayN !== n) return;
+      if(last.length) return say(last, true);
+      if(performance.now() - t0 < 1500 && tries < 2) return setTimeout(() => { if(sayN === n && !sr && document.activeElement !== $('sayText')) micOn(tries + 1); }, 300);
+      $('sayLive').textContent = 'Rien entendu : touche le micro ou écris';
+    };
+    try{ r.start(); }catch(e){ micOff(); $('sayLive').textContent = 'Touche le micro ou écris'; }
+  }
+  function answer(a){   // a : où en est ma réponse, d'après le téléphone principal
+    $('joinSay').hidden = !a || a.st === 'ok'; const live = !!a && a.st === 'live' && a.n > 0;
+    if(!live){ sayN = 0; micOff(); } if(!a) return;
+    $('sayMic').hidden = !live || noMic; $('sayForm').hidden = $('sayLive').hidden = !live; $('sayKo').hidden = a.st !== 'ko';
+    if(live){ msg('C’est à toi !', a.tip); if(a.n !== sayN){ sayN = a.n; $('sayText').value = ''; $('sayLive').textContent = ''; micOn(); } }
+    else if(a.st !== 'live'){ msg(a.st === 'ok' ? a.q : a.big, a.st === 'ok' ? a.h : (a.big === j.name ? '' : a.q + ' ') + a.h); if(a.st === 'ko') document.body.dataset.js = 'stop'; }
+  }
+  $('sayMic').addEventListener('click', () => micOn());
+  $('sayText').addEventListener('focus', () => { micOff(); $('sayLive').textContent = ''; });
+  $('sayForm').addEventListener('submit', e => { e.preventDefault(); const v = $('sayText').value.trim(); if(!v) return $('sayText').focus(); micOff(); $('sayText').blur(); $('sayLive').textContent = '« ' + v + ' »'; say([v], true); });
+  $('sayRetry').addEventListener('click', () => { if(j.conn && j.conn.open) j.conn.send({t:'retry'}); });
+  $('sayPass').addEventListener('click', () => { if(j.conn && j.conn.open) j.conn.send({t:'pass'}); });
   const msg = (a, b) => { $('joinBig').textContent = a; $('joinSub').textContent = b; };
   function draw(s){
     j.state = s; document.body.dataset.js = s.s; $('joinWho').textContent = s.name; $('joinPts').textContent = s.pts + (s.pts > 1 ? ' points' : ' point');
@@ -2623,33 +2764,73 @@ function startJoiner(code){
     else if(s.s === 'answer') msg(s.won ? 'Bravo ! +' + s.won : 'La réponse est affichée', s.won ? '' : 'Regarde l’écran');
     else if(s.s === 'end') msg(s.first === s.name && s.pts ? 'Tu as gagné !' : 'Partie terminée', s.first && s.first !== s.name ? s.first + ' gagne la partie' : '');
     else msg(TXT[s.s][0], s.tip || TXT[s.s][1]);
+    const a = far && s.ans; $('joinAns').hidden = !a; const mine = s.s === 'stop' && s.who === s.name && s.a; answer(mine || null); $('joinBuzz').hidden = !!a || (!!mine && mine.st !== 'ok');
+    if(a){ $('joinTitle').textContent = a.n; $('joinArtist').textContent = a.a; if($('joinCover').getAttribute('src') !== a.i) $('joinCover').src = a.i; if(!s.won) msg('', s.head); }
+    $('joinClue').textContent = far && s.clue || ''; sound(s.m, s.nx);
   }
-  function lost(t){ document.body.dataset.js = 'lost'; $('joinBuzz').disabled = true; msg('Connexion…', t || 'On te reconnecte'); }
-  let timer = null;
+  function lost(t){ sound(null); answer(null); $('joinBuzz').hidden = false; $('joinAns').hidden = true; document.body.dataset.js = 'lost'; $('joinBuzz').disabled = true; msg('Connexion…', t || 'On te reconnecte'); }
+  let timer = null, plan = null;
   const retry = ms => { clearTimeout(timer); timer = setTimeout(link, ms); };
-  function link(){
-    if(!j.name) return; if(j.conn && j.conn.open) return;
-    if(!j.peer || j.peer.destroyed){ const p = j.peer = newPeer(); p.on('open', link); p.on('error', e => { if(j.peer !== p) return; if(e.type === 'peer-unavailable' && !j.state){ clearTimeout(timer); p.destroy(); $('joinPad').hidden = true; $('joinForm').hidden = $('joinCodeBox').hidden = false; $('joinCode').value = code.toUpperCase(); $('joinErr').textContent = 'Partie introuvable. Vérifie le code sur le téléphone principal.'; return; }
-      lost(e.type === 'peer-unavailable' ? 'La partie principale ne répond plus' : ''); if(e.type !== 'peer-unavailable'){ p.destroy(); } retry(3000); }); p.on('disconnected', () => { if(!p.destroyed) setTimeout(() => { try{ p.reconnect(); }catch(e){} }, 1000); }); return; }
-    if(!j.peer.open) return;
-    const c = j.conn = j.peer.connect(roomId(code), {reliable:true});
-    c.on('open', () => { clearTimeout(timer); c.send({t:'hello', id, name:j.name}); });
-    c.on('data', m => { if(m && m.t === 'state') draw(m); });
-    c.on('close', () => { if(j.conn === c){ lost(); retry(1000); } });
-    retry(6000);   // sans réponse, on recommence
+  const wait = () => lost(j.since && Date.now() - j.since > 25000 ? 'Ça bloque : vérifie internet, et que la partie est ouverte sur le téléphone principal' : j.state ? '' : 'Un instant');
+  const hello = c => c.send({t:'hello', id, name:j.name, far});
+  function got(m){ if(m && m.t === 'state'){ clearTimeout(timer); clearTimeout(plan); j.miss = j.since = 0; draw(m); } }
+  function drop(){ const c = j.conn; j.conn = null; clearTimeout(plan); if(c) try{ if(c.relay && c.open) c.send({t:'bye'}); c.close(); }catch(e){} }
+  function notFound(p){
+    clearTimeout(timer); drop(); p.destroy(); j.miss = j.since = 0; $('joinPad').hidden = true; $('joinForm').hidden = $('joinCodeBox').hidden = false; $('joinCode').value = code.toUpperCase(); $('joinErr').textContent = 'Partie introuvable. Vérifie le code sur le téléphone principal.';
   }
+  function open(){
+    const p = j.peer = newPeer();
+    p.on('open', link);
+    p.on('error', e => {
+      if(j.peer !== p) return;
+      if(e.type === 'peer-unavailable'){ if(j.conn && j.conn.open && !j.conn.relay) return; if(!j.state && ++j.miss > 1) return notFound(p); drop(); lost(j.state ? 'La partie principale ne répond plus' : 'On cherche la partie'); return retry(3000); }
+      if(j.conn && j.conn.open && !j.conn.relay) return;   // le direct marche encore : inutile de tout couper
+      if(e.type === 'webrtc') return;   // le secours prend la suite
+      drop(); wait(); p.destroy(); retry(3000);
+    });
+    p.on('disconnected', () => { if(!p.destroyed) setTimeout(() => { try{ if(!p.destroyed && p.disconnected) p.reconnect(); }catch(e){} }, 1000); });
+    onRelay(p, (src, m) => {
+      const c = j.conn; if(j.peer !== p || src !== roomId(code) || !c || !c.relay || !c.open) return;
+      c.seen = Date.now(); if(m.t === 'who') hello(c); else got(m);
+    });
+  }
+  function link(){
+    if(!j.name || (j.conn && j.conn.open && j.state && document.body.dataset.js !== 'lost')) return;
+    j.since = j.since || Date.now();
+    if(!j.peer || j.peer.destroyed) return open(), retry(12000);
+    if(!j.peer.open) return retry(2000);
+    drop(); wait();
+    const c = j.conn = j.peer.connect(roomId(code), {reliable:true});
+    if(c){
+      c.on('open', () => { if(j.conn === c) hello(c); else c.close(); });
+      c.on('data', m => { if(j.conn === c) got(m); });
+      c.on('close', () => { if(j.conn === c){ j.conn = null; lost(); retry(1000); } });
+      c.on('error', () => {});
+    }
+    plan = setTimeout(() => { if(j.conn !== c || (c && c.open)) return; drop(); const k = j.conn = relayConn(j.peer, roomId(code)); hello(k); }, 4000);
+    retry(14000);   // sans réponse, on recommence
+  }
+  setInterval(() => {
+    const c = j.conn; if(!c || !c.relay || !c.open) return;
+    if(Date.now() - c.seen > 16000){ drop(); lost(); return retry(200); }
+    c.send({t:'ping'});
+  }, 5000);
   $('joinForm').addEventListener('submit', async e => {
     e.preventDefault(); const n = $('joinName').value.trim();
     if(!code || !$('joinCodeBox').hidden){ code = $('joinCode').value.toLowerCase().replace(/[^a-z0-9]/g, ''); if(code.length !== 4){ $('joinErr').textContent = 'Le code a 4 lettres. Il s’affiche sur le téléphone principal.'; return $('joinCode').focus(); } }
     if(!n) return $('joinName').focus();
     $('joinErr').textContent = ''; try{ history.replaceState(null, '', location.pathname + '?salon=' + code); }catch(err){}
+    far = $('joinFar').checked; LS.set('joinFar', far); if(far) unlock(); sndLbl();
+    if(SR && navigator.mediaDevices) navigator.mediaDevices.getUserMedia({audio:true}).then(x => x.getTracks().forEach(k => k.stop())).catch(() => { noMic = true; });   // le micro se demande maintenant, pas en plein jeu
     LS.set('joinName', n); j.name = n; $('joinForm').hidden = true; $('joinPad').hidden = false; lost('Un instant'); stayAwake();
     try{ await loadLib('peer'); link(); }catch(err){ msg('Pas de connexion', 'Vérifie internet puis recharge la page'); }
   });
-  const press = e => { e.preventDefault(); if($('joinBuzz').disabled || !j.conn || !j.conn.open) return; j.conn.send({t:'buzz'}); $('joinBuzz').disabled = true; try{ navigator.vibrate?.(80); }catch(err){} setTimeout(() => { if(j.state && j.state.s === 'play') $('joinBuzz').disabled = false; }, 1200); };
+  const press = e => { e.preventDefault(); if($('joinBuzz').disabled || !j.conn || !j.conn.open) return; j.conn.send(far && want ? {t:'buzz', at:ja.currentTime, k:j.state.k} : {t:'buzz'}); if(far) ja.pause(); $('joinBuzz').disabled = true; try{ navigator.vibrate?.(80); }catch(err){} setTimeout(() => { if(j.state && j.state.s === 'play') $('joinBuzz').disabled = false; }, 1200); };
   $('joinBuzz').addEventListener('pointerdown', press); $('joinBuzz').addEventListener('click', press);
   document.addEventListener('visibilitychange', () => { if(!document.hidden && j.name && !(j.conn && j.conn.open)) retry(200); });
 }
+// page principale rechargée : le salon se rouvre tout seul avec le même code
+if(!new URLSearchParams(location.search).has('salon')) try{ if(sessionStorage.getItem('bt_room')) openRoom(); }catch(e){}
 { const c = (new URLSearchParams(location.search).get('salon') || '').toLowerCase(); if(/^[a-z0-9]{4,10}$/.test(c)) startJoiner(c); }
 $('btnJoin').addEventListener('click', () => { startJoiner(''); window.scrollTo(0, 0); $('joinCode').focus(); });
 Object.keys(NUMS).forEach(id => { $(id).value = LS.get(id, $(id).defaultValue); });
