@@ -281,7 +281,7 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="found" aria-live="polite" hidden></div><div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="halos"><span class="bh"></span><span class="bh"></span><span class="bh"></span></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
@@ -627,7 +627,7 @@ html.st-buzz{background:#0E0E11}
 .st-buzz #clue{min-height:64px;margin:14px 0 0}
 .st-buzz #clue .m{-webkit-text-stroke:1.6px currentColor}
 .st-buzz #buzzer{zoom:.8;margin:44px auto 48px;z-index:0}
-.st-buzz .stage{overflow:clip;overflow-clip-margin:24px}
+.st-buzz .stage{overflow:clip;overflow-clip-margin:16px}
 .st-buzz #eqWrap,.st-buzz #clue,.st-buzz .stage>*:not(#hideBox){position:relative;z-index:1}
 #buzzer .bh,#buzzer .bn{pointer-events:none}
 #buzzer .bh{left:15px;right:15px;top:20px;bottom:auto;height:240px;border-radius:50%;border-width:4px}
@@ -835,9 +835,11 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 /* les secondes au centre du buzzer */
 #buzzer .face b{font-size:78px;line-height:1;margin:0;letter-spacing:0}
 
-/* les ronds s'effacent avant d'atteindre l'indice */
+/* ondes : partent du bord de l'anneau, s'étendent loin, s'effacent avant l'indice */
+#buzzer .halos{--t:52px;--l:220px;top:calc(-1*var(--t));left:calc(-1*var(--l));right:-220px;bottom:-220px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#0000 6px,#000 46px);mask:linear-gradient(#0000 6px,#000 46px)}
+#buzzer .halos .bh{inset:auto;left:var(--l);top:var(--t);width:268px;height:268px;box-sizing:border-box;border-width:3px;opacity:0}
 .st-buzz .snd #buzzer .bh{animation-name:bzring}
-@keyframes bzring{0%{transform:scale(1);opacity:0}15%{opacity:.9}100%{transform:scale(var(--hs,1.25));opacity:0}}
+@keyframes bzring{0%{transform:scale(1.04);opacity:0}8%{opacity:1}55%{opacity:.5}100%{transform:scale(2.15);opacity:0}}
 
 /* téléphone : l'anneau est le décompte, l'égaliseur est réservé à la télé */
 @media (orientation:portrait){
@@ -845,15 +847,16 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   #buzzer .ring3 path{transition:fill .3s}#buzzer .ring3 path.off{fill:#26262D}
   .st-buzz body.ingame #clue:empty{min-height:46px;margin:30px 0 0}
   .st-buzz body.ingame #clue:not(:empty){margin:30px auto 0;font-size:clamp(25px,7.6vw,33px)}
-  .st-buzz body.ingame #buzzer{zoom:1.14;margin:62px auto 66px;--hs:1.32}
+  .st-buzz body.ingame #buzzer{zoom:1.14;margin:62px auto 66px}
   .st-buzz body.ingame #buzzer:has(.tip:empty){margin-bottom:58px}
 }
 @media (orientation:portrait) and (max-height:760px){
   .st-buzz body.ingame #clue:empty{min-height:42px;margin-top:14px}
   .st-buzz body.ingame #clue:not(:empty){margin-top:14px}
-  .st-buzz body.ingame #buzzer{zoom:.9;margin:46px auto 54px;--hs:1.25}
+  .st-buzz body.ingame #buzzer{zoom:.9;margin:46px auto 54px}
   .st-buzz body.ingame #buzzer:has(.tip:empty){margin-bottom:40px}
 }
+@media (orientation:portrait) and (max-height:760px){#buzzer .halos{--t:38px}}
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
   .st-buzz body.ingame .wrap{padding:8px 24px}
@@ -935,7 +938,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #clue:not(:empty){flex-direction:row;align-items:baseline;gap:14px;margin:10px auto 0;padding:3px 16px 5px;font-size:clamp(23px,8.4vh,46px)}
   .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(70px,28vh)}
   .st-buzz body.ingame #buzzer{margin:-34px 0 0}.st-buzz body.ingame #buzzer:has(.tip:empty){margin:0}
-  .st-buzz body.ingame #buzzer{--hs:1.15}
+  #buzzer .halos{--t:140px;--l:26px;-webkit-mask:linear-gradient(90deg,#0000 4px,#000 40px);mask:linear-gradient(90deg,#0000 4px,#000 40px)}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
