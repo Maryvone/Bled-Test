@@ -857,6 +857,8 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   .st-buzz body.ingame #buzzer:has(.tip:empty){margin-bottom:40px}
 }
 @media (orientation:portrait) and (max-height:760px){#buzzer .halos{--t:38px}}
+/* boutons de lecture en bas, juste au-dessus de la barre */
+@media (orientation:portrait){.st-buzz body.ingame #hideBox:not(.hidden){min-height:calc(100dvh - 236px)}.st-buzz body.ingame:not(.rev) #scoringCard>p{display:none}}
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
   .st-buzz body.ingame .wrap{padding:8px 24px}
