@@ -281,7 +281,7 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="found" aria-live="polite" hidden></div><div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><span class="halos"><span class="bh"></span><span class="bh"></span><span class="bh"></span><span class="bh"></span><span class="bh"></span><span class="bh"></span></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><svg class="bn bn1" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#FFC400" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#FFC400"/><circle cx="27" cy="27" r="6" fill="#FFC400"/></svg><svg class="bn bn2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#FF1F7A" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#FF1F7A"/></svg><svg class="bn bn3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 31V6q9 4 10 14" fill="none" stroke="#00B4D8" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="32" r="7" fill="#00B4D8"/></svg><svg class="bn bn4" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 30V8l17-4v22" fill="none" stroke="#A855F7" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="6" fill="#A855F7"/><circle cx="27" cy="27" r="6" fill="#A855F7"/></svg><canvas id="onde" aria-hidden="true"></canvas><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
@@ -889,16 +889,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
 }
 @keyframes bznote{0%{transform:scale(.5);opacity:0}9%{opacity:1}30%{opacity:.8}52%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.05);opacity:0}}
 
-/* onde continue : six cercles à la même vitesse, d'épaisseur, d'intensité et d'écart variés */
-@media (prefers-reduced-motion:no-preference){
-  .st-buzz .snd #buzzer .halos .bh,.st-buzz .snd #buzzer.last .halos .bh{animation:bzring 5.4s linear infinite}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(1){border-color:#FF1F7A;border-width:6px;--o:1;animation-delay:0s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(2){border-color:#A855F7;border-width:1.5px;--o:0.7;animation-delay:0.55s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(3){border-color:#2F7BFF;border-width:3.5px;--o:0.85;animation-delay:1.75s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(4){border-color:#00C2E0;border-width:1px;--o:0.6;animation-delay:2.3s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(5){border-color:#FFC400;border-width:5px;--o:0.95;animation-delay:3.35s}
-  .st-buzz .snd #buzzer .halos .bh:nth-child(6){border-color:#FF7A2F;border-width:2px;--o:0.65;animation-delay:4.55s}
-}
+#onde{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;pointer-events:none;z-index:-1}
 
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
@@ -1998,6 +1989,30 @@ $('eqBars').innerHTML = [4,7,5,9,6,8,4,7,10,6,8,5,9,7,4,8,6,9,5,7].map(h => '<i 
 { const P = (r, a) => (125 + r * Math.cos(a)).toFixed(1) + ' ' + (125 + r * Math.sin(a)).toFixed(1), S = [[255,196,0],[255,122,47],[255,31,122],[160,43,224],[47,123,255],[0,194,224]];
   const col = f => { const x = f * (S.length - 1), i = Math.min(S.length - 2, Math.floor(x)); return 'rgb(' + S[i].map((v, j) => Math.round(v + (S[i+1][j] - v) * (x - i))) + ')'; };
   $('buzzer').querySelector('.ring3').innerHTML = Array.from({length:20}, (_, i) => { const a = -Math.PI/2 + i * Math.PI/10 + .035, b = a + Math.PI/10 - .07; return '<path fill="' + col(i / 19) + '" d="M' + P(125, a) + ' A125 125 0 0 1 ' + P(125, b) + ' L' + P(109, b) + ' A109 109 0 0 0 ' + P(109, a) + 'z"/>'; }).join(''); }
+/* ---------- Ondes : un caillou qui ricoche sur l'eau ---------- */
+{
+  const cv = $('onde'), S = 640, K = 1.5, cx = cv.getContext('2d'); cv.width = cv.height = S * K;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), tv = matchMedia('(orientation:landscape)');
+  // rebonds : [instant, force, couleur] ; de plus en plus rapprochés et faibles, puis le caillou repart
+  const CYCLE = 6.4, HITS = [[0, 1, '255,31,122'], [2, .8, '47,123,255'], [3.6, .6, '255,196,0'], [4.8, .42, '0,194,224']];
+  const TRAIN = [[0, 1], [.34, .55], [.7, .3]];   // chaque rebond : un cercle net, puis deux échos
+  const LIFE = 4.4;
+  let t0 = 0, raf = 0;
+  function draw(now){
+    const t = (now - t0) / 1000, r0 = 143, r1 = tv.matches ? 215 : 305;
+    cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, S, S);
+    for(let c = Math.max(0, Math.floor((t - LIFE - 6) / CYCLE)); c * CYCLE <= t; c++) for(const [h, force, col] of HITS) for(const [d, echo] of TRAIN){
+      const u = (t - c * CYCLE - h - d) / LIFE; if(u <= 0 || u >= 1) continue;
+      const r = r0 + (r1 - r0) * (1 - Math.pow(1 - u, 1.9));                       // part vite, ralentit
+      const a = force * echo * Math.min(1, u / .07) * Math.pow(1 - u, 1.7);        // s'efface en s'éloignant
+      cx.beginPath(); cx.arc(S / 2, S / 2, r, 0, 7); cx.lineWidth = .8 + 2.6 * force * echo * Math.sin(Math.PI * Math.min(1, u * 1.15)); cx.strokeStyle = 'rgba(' + col + ',' + (a * .95).toFixed(3) + ')'; cx.stroke();
+    }
+    raf = document.body.classList.contains('snd') ? requestAnimationFrame(draw) : (cx.clearRect(0, 0, S, S), 0);
+  }
+  // redémarre à chaque fois que la musique repart ou qu'un morceau commence
+  window.ondeStart = () => { cancelAnimationFrame(raf); raf = 0; if(calm.matches) return; t0 = performance.now(); raf = requestAnimationFrame(draw); };
+  new MutationObserver(() => { const on = document.body.classList.contains('snd'); if(on && !raf) ondeStart(); }).observe(document.body, {attributes:true, attributeFilter:['class']});
+}
 // fond « musique » pendant l'écoute, fond « réponse » ensuite
 function ground(){ document.body.classList.toggle('rev', !!peek || !!(game && game.cur && game.cur.revealed)); BT.bar(); }
 document.querySelector('#buzzOv .ray').innerHTML = $('eqHero').innerHTML;
@@ -2158,7 +2173,7 @@ function startRound(){
   const t = current();
   game.cur = {track:t, pts:Object.fromEntries(players.map(p => [p, 0]))};
   markPlayed(t);
-  document.body.classList.remove('snd'); void $('buzzer').offsetWidth;   // l'onde repart d'un seul cercle à chaque morceau
+  document.body.classList.remove('snd'); void $('buzzer').offsetWidth; ondeStart();   // l'onde repart d'un seul cercle à chaque morceau
   roundHead(); showSide(); $('btnPrev').disabled = !game.prev;
   renderScoring(); renderBoard(); playClip();
   const nx = game.tracks[game.idx + 1]; if(nx && nx.gain === undefined) trackInfo(nx);   // prépare le suivant
