@@ -1875,6 +1875,11 @@ function markPlayed(t){
 }
 
 $('btnStart').addEventListener('click', async () => {
+  if(!chosenThemes().length){   // d'abord les thèmes, ensuite seulement la salle d'attente
+    error('Choisis au moins un thème avant de lancer la partie.'); const d = $('themes').closest('details'); if(d) d.open = true;
+    $('themes').before($('msg')); $('msg').scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return;
+  }
+  $('vLobby').before($('msg')); error('');
   if(roomOn() && missing().length) return bigRoom(true);   // on attend que tout le monde soit connecté
   error('');
   audio2.src = SILENT; audio2.play().catch(()=>{});
@@ -2648,7 +2653,7 @@ async function openRoom(tries){
     if(room !== r) return; try{ sessionStorage.setItem('bt_room', code); }catch(e){}
     const url = location.origin + location.pathname + '?salon=' + code; r.url = url;
     const q = qrcode(0, 'M'); q.addData(url); q.make(); $('roomQr').innerHTML = $('bigQr').innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true}); $('roomCode').textContent = $('bigCode').textContent = code.toUpperCase(); $('bigUrl').textContent = location.host;
-    $('btnRoom').disabled = false; $('btnRoom').hidden = true; $('roomOpen').hidden = false; roomSay(''); drawRoom(); stayAwake(); if(r.show && !game) bigRoom(true);
+    $('btnRoom').disabled = false; $('btnRoom').hidden = true; $('roomOpen').hidden = false; roomSay(''); drawRoom(); stayAwake();
   });
   r.peer.on('connection', c => c.on('data', m => { c.seen = Date.now(); roomData(c, m); }));
   r.peer.on('disconnected', () => setTimeout(() => { if(room === r && !r.peer.destroyed && r.peer.disconnected) try{ r.peer.reconnect(); }catch(e){} }, 1500));
@@ -2719,6 +2724,7 @@ function closeRoom(){
 }
 $('roomClose').addEventListener('click', closeRoom);
 $('waitList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'), p = b && players[+b.dataset.i]; if(!p) return; if(b.dataset.me) setMe(b.dataset.me === '1' ? p : ''); else { if(!solo.delete(p)) solo.add(p); LS.set('solo', [...solo]); } drawRoom(); });
+$('themes').parentElement.addEventListener('click', () => setTimeout(() => { if($('msg').nextElementSibling === $('themes') && chosenThemes().length) error(''); }, 0));
 $('waitGo').addEventListener('click', () => { if(missing().length) return drawRoom(); bigRoom(false); $('btnStart').click(); });
 function roomState(p){
   const cur = game && game.cur, tot = game ? (totals(true).find(x => x.p === p) || {}).s || 0 : 0, base = {t:'state', name:p, pts:tot};
@@ -2769,7 +2775,7 @@ setInterval(() => {   // le salon vérifie qu'il est toujours joignable, et oubl
   else if(now - r.echo > 20000){ r.echo = now; try{ r.peer.disconnect(); }catch(e){} }
   r.beat = now; relaySend(r.peer, roomId(r.code), {t:'echo'});
 }, 5000);
-$('btnRoom').addEventListener('click', async () => { await openRoom(); if(room) room.show = true; });
+$('btnRoom').addEventListener('click', () => openRoom());
 async function shareRoom(){
   if(!room || !room.url) return; const url = room.url, say = t => { $('shareMsg').textContent = t; if($('roomBig').hidden) roomSay(t); };
   say('');
