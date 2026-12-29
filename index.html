@@ -191,7 +191,7 @@ BT.apply();
     <div id="playerList" class="row" style="margin-top:12px"></div>
     <div id="recentList" class="row presets" style="margin-top:10px"></div>
     <div id="roomBox"><button type="button" id="btnRoom">Chacun buzze avec son téléphone</button><p class="muted" id="roomInfo"></p>
-      <div id="roomOpen" hidden><div id="roomQr" role="img" aria-label="QR code pour rejoindre la partie"></div><div><b>Rejoindre la partie</b><p class="muted" id="roomCount" aria-live="polite"></p><button type="button" id="roomShare">Envoyer le lien</button></div></div></div>
+      <div id="roomOpen" hidden><div id="roomQr" role="img" aria-label="QR code pour rejoindre la partie"></div><div><span class="muted">Code de la partie</span><b id="roomCode"></b><p class="muted" id="roomCount" aria-live="polite"></p></div><div class="rb"><button type="button" id="roomShare">Envoyer le lien</button><button type="button" id="roomTv">Afficher sur la télé</button></div></div></div>
     <p class="muted" id="rules">Points : titre <b style="color:var(--sun)">ou</b> interprète = 1 point · les deux = 2 points.</p>
     <p class="muted" id="noPlayers">Aucun joueur : la partie se joue <b>sans points</b>, on écoute et on révèle. Ajoutez des joueurs pour compter les points.</p>
     <h3 class="sub" style="margin-top:20px">Partie</h3>
@@ -221,7 +221,7 @@ BT.apply();
     <div id="themes"></div>
   </div>
   <div class="row" style="justify-content:flex-end">
-    <button class="btn-hot btn-big" id="btnStart">Lancer la partie</button>
+    <button class="btn-hot btn-big" id="btnStart">Lancer la partie</button><button type="button" id="btnJoin">Rejoindre une partie</button>
   </div>
   <details class="card fold" id="wishCard" style="margin-top:16px">
     <summary><span class="sumtitle">Coups de cœur</span><span class="muted" id="wishSum"></span></summary>
@@ -281,7 +281,7 @@ BT.apply();
           </div>
           <div class="bar" hidden><i id="bar"></i></div>
           <div id="found" aria-live="polite" hidden></div><div id="clue" aria-live="polite"></div>
-          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><span class="base"></span><span class="face"><b id="timer2">20</b><em>BUZZ</em></span><span class="tip" id="buzzTip">Tape dès que tu as trouvé !</span></button>
+          <button type="button" id="buzzer" aria-label="Buzzer : arrêter la musique"><span class="bh"></span><span class="bh"></span><span class="bh"></span><svg class="ring3" viewBox="0 0 250 250" aria-hidden="true"></svg><span class="base"></span><span class="face"><b id="timer2">20</b></span><span class="tip" id="buzzTip">Buzze dès que tu as trouvé !</span></button>
         </div>
         <div id="revealBox" class="reveal hidden">
           <button type="button" class="heart" id="heartNow"></button><img id="cover" alt="">
@@ -610,7 +610,6 @@ html.st-buzz{background:#0E0E11}
   .st-buzz .snd #buzzer .bh:nth-child(2){animation-delay:.9s}.st-buzz .snd #buzzer .bh:nth-child(3){animation-delay:1.8s}
   .st-buzz .snd #buzzer .bn{animation:fly 2.8s ease-out infinite}
   .st-buzz .snd #buzzer .bn2{animation-delay:.7s}.st-buzz .snd #buzzer .bn3{animation-delay:1.4s}.st-buzz .snd #buzzer .bn4{animation-delay:2.1s}
-  .st-buzz .snd #buzzer.last .bh{animation-duration:1.2s}
 }
 @keyframes bzhalo{0%{transform:scale(.85);opacity:0}12%{opacity:.95}60%{opacity:.4}100%{transform:scale(2.5);opacity:0}}
 #bzActs:has(.ghost+.ghost) button{font-size:18px;padding:8px 6px}
@@ -777,11 +776,83 @@ body[data-js="me"] #vJoin{background:#0E7A3C}body[data-js="me"] #joinBuzz{opacit
 body[data-js="stop"] #vJoin{background:#4A0F1D}
 @media (orientation:landscape) and (max-height:620px){#joinPad:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr}#joinBuzz{width:78dvh;grid-row:1/3}}
 
+/* code de la partie, grand affichage télé */
+#roomCode{display:block;font:900 46px/1 'Big Shoulders Display',Impact,sans-serif!important;letter-spacing:5px}
+#roomOpen .rb{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rb button{font-size:15px;padding:8px 6px;border-radius:14px}
+#btnJoin{border-radius:18px;min-height:52px}.st-buzz #btnJoin{width:100%;background:transparent;border:2px solid #3A3A43;color:#fff;margin-top:6px}
+#joinForm a{color:#C4C4CC;text-align:center;padding:12px}#joinErr{margin:0;color:#FFC400;font-weight:700}#joinErr:empty{display:none}
+#joinCodeBox{display:grid;gap:14px}#joinCodeBox[hidden]{display:none}
+#joinCode{font:900 34px/1 'Big Shoulders Display',Impact,sans-serif!important;letter-spacing:10px;text-transform:uppercase;text-align:center}#joinCode::placeholder{color:#6E6E7A}
+#roomBig:not([hidden]){position:fixed;inset:0;z-index:60;overflow:auto;background:#0E0E11;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:22px;text-align:center}
+#bigQr{background:#fff;padding:18px;border-radius:22px;width:min(74vw,44dvh);box-sizing:border-box;flex:none}#bigQr svg{display:block;width:100%;height:auto}
+#roomBig h2{font:900 44px/1 'Big Shoulders Display',Impact,sans-serif;margin:0 0 8px}#roomBig p{margin:0;font-size:17px}
+#bigCode{font:900 84px/1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:10px;padding-left:10px;color:#FFC400;margin:6px 0}
+#bigWho{font-weight:700;margin:0 0 14px!important}#bigClose{min-height:54px;padding:8px 34px}
+@media (orientation:landscape){#roomBig:not([hidden]){flex-direction:row;gap:40px}#bigQr{width:min(46vw,82dvh)}#roomBig>div:last-child{max-width:380px}}
+
+/* buzzer calme : immobile, léger mouvement sur les 5 dernières secondes */
+.st-buzz .snd #buzzer:not(:active) .face{animation:none}
+@media (prefers-reduced-motion:no-preference){.st-buzz .snd #buzzer.last:not(:active) .face{animation:bzsoft 1s ease-in-out infinite}
+.st-buzz .snd #buzzer .bh{animation-duration:4.5s}.st-buzz .snd #buzzer .bh:nth-child(2){animation-delay:1.5s}.st-buzz .snd #buzzer .bh:nth-child(3){animation-delay:3s}}
+@keyframes bzsoft{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* anneau de couleurs autour du socle */
+#buzzer .ring3{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#buzzer .base{inset:26px 26px 38px;box-shadow:0 12px 0 #A7A0BC}
+#buzzer .base::after{inset:15px}
+#buzzer.last .base{box-shadow:0 12px 0 #B98700}
+#buzzer .face{inset:38px 48px 58px;--e:13px;box-shadow:0 13px 0 #8E0A1C}
+#buzzer.last .face{box-shadow:0 13px 0 #8E0A1C}
+#buzzer:active .face,#buzzer.last:active .face{transform:translateY(11px);box-shadow:0 2px 0 #8E0A1C}
+#buzzer .face b{font-size:66px}#buzzer .face em{font-size:34px}
+.st-buzz #buzzer{width:268px;height:268px}
+
+/* rouge vers rose */
+#buzzer .face,#buzzer.last .face,#joinBuzz .face{background:linear-gradient(135deg,#FF3A35 12%,#F01472 88%)}
+#buzzer .face,#buzzer.last .face{box-shadow:0 13px 0 #8F0A45}
+#buzzer:active .face,#buzzer.last:active .face{box-shadow:0 2px 0 #8F0A45}
+#joinBuzz .face{box-shadow:0 20px 0 #8F0A45}#joinBuzz:active:not(:disabled) .face{box-shadow:0 4px 0 #8F0A45}
+
+/* indice bien calé : le type au-dessus, les lettres centrées dessous */
+.st-buzz #clue{min-height:80px;margin:16px 0 0}
+.st-buzz #clue:not(:empty){flex-direction:column;gap:3px;margin:16px 0 0;padding:9px 14px 11px}
+.st-buzz #clue .ck{position:static;background:none;border:0;padding:0;color:#0E0E11;font:800 15px/1.2 Nunito,sans-serif}
+.st-buzz #clue .m{line-height:1.08;text-align:center;margin-right:-.09em}
+
 /* petits écrans : le buzzer reste visible sans défiler */
 @media (orientation:portrait) and (max-height:760px){
   #buzzOv .ray{display:none}
-  .st-buzz #eqWrap{margin-top:14px}.st-buzz #eqWrap{--eqh:100px}
-  .st-buzz #eqNum b{font-size:60px}.st-buzz #buzzer{zoom:.78;margin:18px auto 70px}.st-buzz #clue{min-height:52px}
+  .st-buzz #eqWrap{margin-top:14px}.st-buzz #eqWrap{--eqh:70px}
+  .st-buzz #eqNum b{font-size:60px}.st-buzz #buzzer{zoom:.68;margin:14px auto 52px}.st-buzz #clue{min-height:70px;margin-top:12px}.st-buzz #clue:not(:empty){margin-top:12px;padding:7px 12px 8px}
+}
+/* indice : étiquette jaune ajustée au texte, sous l'égaliseur */
+.st-buzz body.ingame #clue:empty{min-height:46px;margin:12px 0 0}
+.st-buzz body.ingame #clue:not(:empty){flex-direction:row;align-items:baseline;justify-content:center;gap:12px;justify-self:center;width:fit-content;max-width:100%;min-height:0;box-sizing:border-box;margin:12px auto 0;padding:5px 16px 7px;background:#FFC400;border-radius:12px;color:#0E0E11;font-size:clamp(22px,6.8vw,29px)}
+.st-buzz body.ingame #clue .ck{flex:none;white-space:nowrap;color:#0E0E11;font:700 15px/1.2 Nunito,sans-serif}
+.st-buzz body.ingame #clue .m{margin-right:0;line-height:1.2}
+.st-buzz body.ingame #clue u{-webkit-text-stroke:1px currentColor}
+.st-buzz body.ingame #buzzer{margin-top:44px}
+/* les secondes au centre du buzzer */
+#buzzer .face b{font-size:78px;line-height:1;margin:0;letter-spacing:0}
+
+/* les ronds s'effacent avant d'atteindre l'indice */
+.st-buzz .snd #buzzer .bh{animation-name:bzring}
+@keyframes bzring{0%{transform:scale(1);opacity:0}15%{opacity:.9}100%{transform:scale(var(--hs,1.25));opacity:0}}
+
+/* téléphone : l'anneau est le décompte, l'égaliseur est réservé à la télé */
+@media (orientation:portrait){
+  .st-buzz body.ingame #eqWrap{display:none}
+  #buzzer .ring3 path{transition:fill .3s}#buzzer .ring3 path.off{fill:#26262D}
+  .st-buzz body.ingame #clue:empty{min-height:46px;margin:30px 0 0}
+  .st-buzz body.ingame #clue:not(:empty){margin:30px auto 0;font-size:clamp(25px,7.6vw,33px)}
+  .st-buzz body.ingame #buzzer{zoom:1.14;margin:62px auto 66px;--hs:1.32}
+  .st-buzz body.ingame #buzzer:has(.tip:empty){margin-bottom:58px}
+}
+@media (orientation:portrait) and (max-height:760px){
+  .st-buzz body.ingame #clue:empty{min-height:42px;margin-top:14px}
+  .st-buzz body.ingame #clue:not(:empty){margin-top:14px}
+  .st-buzz body.ingame #buzzer{zoom:.9;margin:46px auto 54px;--hs:1.25}
+  .st-buzz body.ingame #buzzer:has(.tip:empty){margin-bottom:40px}
 }
 /* téléphone à l'horizontale, casté sur la télé */
 @media (orientation:landscape) and (max-height:620px){
@@ -857,6 +928,14 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   body.ingame .stage:has(#claim:not([hidden])) .ctrl{display:none}
   .st-buzz body.ingame #found:not([hidden]){grid-column:1/3;margin:6px auto 0;padding:2px 14px;font-size:16px}
   .st-buzz body.ingame:has(#found:not([hidden])) #eqWrap{--eqh:max(44px,16vh)!important}
+  .st-buzz body.ingame #clue{min-height:0;margin:0}
+  .st-buzz body.ingame #clue:not(:empty){flex-direction:column;gap:0;margin:10px 0 0;padding:4px 14px 6px}
+  .st-buzz body.ingame #clue .ck{font-size:14px}
+  .st-buzz body.ingame #clue:empty{min-height:0;margin:0}
+  .st-buzz body.ingame #clue:not(:empty){flex-direction:row;align-items:baseline;gap:14px;margin:10px auto 0;padding:3px 16px 5px;font-size:clamp(23px,8.4vh,46px)}
+  .st-buzz body.ingame #eqWrap:has(~ #clue:not(:empty)){--eqh:max(70px,28vh)}
+  .st-buzz body.ingame #buzzer{margin:-34px 0 0}.st-buzz body.ingame #buzzer:has(.tip:empty){margin:0}
+  .st-buzz body.ingame #buzzer{--hs:1.15}
 }
 </style>
 <section id="vEnd" class="card hidden" style="text-align:center">
@@ -874,7 +953,7 @@ body[data-js="stop"] #vJoin{background:#4A0F1D}
   </div>
 </section>
 
-<section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><label for="joinName">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="btn-hot" type="submit">Rejoindre</button></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" disabled><span class="base"></span><span class="face"><em>BUZZ</em></span></button><div class="jm" aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div></div></section>
+<div id="roomBig" role="dialog" aria-modal="true" aria-label="Rejoindre la partie" hidden><div id="bigQr"></div><div><h2>Prends ton téléphone</h2><p>Scanne le QR code,<br>ou va sur <b id="bigUrl"></b>, touche « Rejoindre une partie » et tape</p><div id="bigCode"></div><p id="bigWho" aria-live="polite"></p><button type="button" class="btn-hot" id="bigClose">C’est bon</button></div></div><section id="vJoin" hidden><form id="joinForm"><div class="jl">BLED <span>TEST</span></div><div id="joinCodeBox"><label for="joinCode">Code de la partie</label><input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD"></div><label for="joinName">Ton pseudo</label><input id="joinName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><p id="joinErr" role="alert"></p><button class="btn-hot" type="submit">Rejoindre</button><a href="./">Retour au jeu</a></form><div id="joinPad" hidden><div class="jt"><span id="joinWho"></span><span id="joinPts"></span></div><button type="button" id="joinBuzz" disabled><span class="base"></span><span class="face"><em>BUZZ</em></span></button><div class="jm" aria-live="assertive"><b id="joinBig"></b><span id="joinSub"></span></div></div></section>
 <div id="buzzOv" role="dialog" aria-modal="true" aria-labelledby="bzStop"><span class="ray"></span><div class="stop" id="bzStop"></div><h2 id="bzQ"></h2><div id="bzVoice"><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.500" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg></span><p id="bzHeard" aria-live="polite"></p></div><div id="bzList"></div><div id="bzActs"></div></div>
 
 <p class="muted" style="text-align:center;margin-top:30px">Extraits musicaux : Deezer</p>
@@ -1756,6 +1835,8 @@ function setPlaying(){
 ['play','pause','ended'].forEach(ev => audio2.addEventListener(ev, () => { setPlaying(); if(peek) armPeek(); }));
 audio.addEventListener('play', setPlaying);
 audio.addEventListener('pause', setPlaying);
+// la musique joue : le chrono et le buzzer démarrent, quelle que soit la façon dont elle a été lancée
+audio.addEventListener('playing', () => { if(audio.src === SILENT || !game || !game.cur || peek) return; failed = 0; error(''); if(!game.cur.started && !game.cur.revealed) startTimer(); });
 audio.addEventListener('ended', () => {
   setPlaying();
   if(game && game.cur && game.cur.started && !game.cur.revealed && !peek) reveal();   // extrait plus court que le temps d'écoute
@@ -1763,19 +1844,22 @@ audio.addEventListener('ended', () => {
 
 let nextId = null, nextLeft = 0, held = false;   // enchaînement automatique
 let peek = null;                                  // chanson précédente affichée
-async function playClip(){
+let failed = 0;   // morceaux illisibles à la suite
+async function playClip(again){
   const t = current(), cur = game.cur;
   try{
     const url = await freshPreview(t);
     if(!game || game.cur !== cur || peek) return;
-    if(audio.src !== url) audio.src = url;
+    if(audio.src !== url || again === true) audio.src = url;
     audio.volume = levelOf(t);
     audio.currentTime = 0;
     await audio.play();
     if(!game || game.cur !== cur || cur.revealed || peek) return;
-    startTimer();
+    if(!cur.started || again !== true) startTimer();
   }catch(e){
     if(!game || game.cur !== cur || peek || e.name === 'AbortError') return;
+    if(!again){ t.gain = undefined; await trackInfo(t); if(game && game.cur === cur && !cur.revealed && !peek) playClip(true); return; }   // lien périmé : on en demande un neuf
+    if(e.name !== 'NotAllowedError' && !cur.revealed && ++failed < 4 && game.idx + 1 < game.tracks.length) return $('btnSkip').click();   // toujours illisible : morceau suivant
     error('Lecture impossible : appuyez sur le bouton ↻ pour rejouer.');
   }
 }
@@ -1846,9 +1930,9 @@ function drawTimer(){
   $('gameDisc').classList.toggle('last', remaining > 0 && remaining <= 5);
   $('bar').style.width = Math.max(0, remaining / game.clip * 100) + '%';
   const n2 = $('timer').textContent, t2 = $('timer2');
-  if(t2.textContent !== n2){ t2.textContent = n2; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t2.animate?.([{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(.93)', offset:.6},{transform:'none'}], {duration:380, easing:'ease-out'}); }
+  if(t2.textContent !== n2){ t2.textContent = n2; if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t2.animate?.([{transform:'scale(1.06)'},{transform:'none'}], {duration:250, easing:'ease-out'}); }
   $('buzzer').style.setProperty('--pc', Math.max(0, remaining / game.clip * 100).toFixed(1)); $('buzzer').classList.toggle('mid', remaining > 5 && remaining <= 10); $('buzzer').classList.toggle('last', remaining <= 5);
-  const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit));
+  const lit = Math.ceil(20 * Math.max(0, remaining / game.clip)); [...$('eqBars').children].forEach((b, i) => b.classList.toggle('off', i >= lit)); $('buzzer').querySelectorAll('.ring3 path').forEach((b, i) => b.classList.toggle('off', i >= lit));
   $('buzzer').disabled = !game.cur || !game.cur.started;
   $('ringArc').style.strokeDashoffset = (502.7 * (1 - Math.max(0, remaining / game.clip))).toFixed(1);
 }
@@ -1863,6 +1947,10 @@ function showSide(){
 }
 /* ---------- Style Buzzer ---------- */
 $('eqBars').innerHTML = [4,7,5,9,6,8,4,7,10,6,8,5,9,7,4,8,6,9,5,7].map(h => '<i style="height:' + h * 10 + '%"></i>').join('');
+// anneau décoratif dans les couleurs de l'égaliseur
+{ const P = (r, a) => (125 + r * Math.cos(a)).toFixed(1) + ' ' + (125 + r * Math.sin(a)).toFixed(1), S = [[255,196,0],[255,122,47],[255,31,122],[160,43,224],[47,123,255],[0,194,224]];
+  const col = f => { const x = f * (S.length - 1), i = Math.min(S.length - 2, Math.floor(x)); return 'rgb(' + S[i].map((v, j) => Math.round(v + (S[i+1][j] - v) * (x - i))) + ')'; };
+  $('buzzer').querySelector('.ring3').innerHTML = Array.from({length:20}, (_, i) => { const a = -Math.PI/2 + i * Math.PI/10 + .035, b = a + Math.PI/10 - .07; return '<path fill="' + col(i / 19) + '" d="M' + P(125, a) + ' A125 125 0 0 1 ' + P(125, b) + ' L' + P(109, b) + ' A109 109 0 0 0 ' + P(109, a) + 'z"/>'; }).join(''); }
 // fond « musique » pendant l'écoute, fond « réponse » ensuite
 function ground(){ document.body.classList.toggle('rev', !!peek || !!(game && game.cur && game.cur.revealed)); BT.bar(); }
 document.querySelector('#buzzOv .ray').innerHTML = $('eqHero').innerHTML;
@@ -1898,7 +1986,7 @@ function buzz(){
 const partsLeft = cur => filmOf(cur.track) ? ['f'] : ['t', 'a'].filter(k => !(cur.found || {})[k]);
 const PART = {t:['🎵', 'le titre'], a:['🎤', 'l’interprète']};
 const partText = (k, t) => k === 'a' ? t.artists : t.name;
-const tapTip = () => LS.get('buzzed', false) ? '' : 'Tape dès que tu as trouvé !';   // consigne jusqu'au premier appui sur le buzzer
+const tapTip = () => LS.get('buzzed', false) ? '' : 'Buzze dès que tu as trouvé !';   // consigne jusqu'au premier appui sur le buzzer
 function drawFound(){
   const cur = game && game.cur, f = cur && cur.found || {}, k = ['t', 'a'].find(x => f[x]);
   $('found').hidden = !k; $('found').textContent = k ? PART[k][0] + ' ' + partText(k, cur.track) : '';
@@ -2063,7 +2151,7 @@ function filmOf(t){
 const mask = x => '<span class="m">' + esc(x.replace(/[\p{L}\p{N}]+/gu, w => { const c = [...w]; return c[0].toUpperCase() + '_'.repeat(c.length - 1); })) + '</span>';
 function clueOf(t){
   const film = filmOf(t);
-  const lab = (ic, w, x) => ic + ' <small class="ck">' + w + '</small>' + mask(x);
+  const lab = (ic, w, x) => '<small class="ck">' + ic + ' ' + w + '</small>' + mask(x);
   if(film) return lab('🎬', 'Film', film);
   // une fois le titre, une fois l'interprète, au hasard
   if(!t.hintKind) t.hintKind = Math.random() < .5 && t.artists ? 'a' : 't';
@@ -2288,12 +2376,12 @@ async function openRoom(tries){
   if(room) return; roomSay('Ouverture du salon…'); $('btnRoom').disabled = true;
   try{ await Promise.all([loadLib('peer'), loadLib('qr')]); }catch(e){ $('btnRoom').disabled = false; return roomSay('Impossible d’ouvrir le salon. Vérifiez la connexion internet.'); }
   let code = ''; try{ code = sessionStorage.getItem('bt_room') || ''; }catch(e){}
-  if(!code || tries) code = Array.from(crypto.getRandomValues(new Uint8Array(6)), x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
+  if(!/^[a-z]{4}$/.test(code) || tries) code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'abcdefghjkmnpqrstuvwxyz'[x % 23]).join('');
   const r = room = {code, peer:newPeer(roomId(code)), byId:new Map(), last:{}};
   r.peer.on('open', () => {
     if(room !== r) return; try{ sessionStorage.setItem('bt_room', code); }catch(e){}
     const url = location.origin + location.pathname + '?salon=' + code; r.url = url;
-    const q = qrcode(0, 'M'); q.addData(url); q.make(); $('roomQr').innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true});
+    const q = qrcode(0, 'M'); q.addData(url); q.make(); $('roomQr').innerHTML = $('bigQr').innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true}); $('roomCode').textContent = $('bigCode').textContent = code.toUpperCase(); $('bigUrl').textContent = location.host;
     $('btnRoom').disabled = false; $('btnRoom').hidden = true; $('roomOpen').hidden = false; roomSay(''); drawRoom(); stayAwake();
   });
   r.peer.on('connection', c => c.on('data', m => roomData(c, m)));
@@ -2326,7 +2414,7 @@ function remoteBuzz(p){   // le premier message reçu l'emporte
   if(!cur || !cur.started || cur.revealed || peek || audio.paused || $('buzzOv').classList.contains('on') || BT.cur.style !== 'buzzer' || !players.includes(p) || (cur.out || []).includes(p)) return;
   buzz(); pickPlayer(p); roomTick();
 }
-function drawRoom(){ if(!room) return; const n = [...room.byId.values()].filter(x => x.conn.open).length; $('roomCount').textContent = n ? n + (n > 1 ? ' téléphones connectés' : ' téléphone connecté') : 'Scannez avec l’appareil photo de chaque téléphone'; }
+function drawRoom(){ if(!room) return; const n = [...room.byId.values()].filter(x => x.conn.open).length; $('roomCount').textContent = n ? n + (n > 1 ? ' téléphones connectés' : ' téléphone connecté') : 'Aucun téléphone connecté'; $('bigWho').textContent = n ? [...room.byId.values()].filter(x => x.conn.open).map(x => x.name).join(' · ') : 'En attente des joueurs…'; }
 function roomState(p){
   const cur = game && game.cur, tot = game ? (totals(true).find(x => x.p === p) || {}).s || 0 : 0, base = {t:'state', name:p, pts:tot};
   if(!game) return {...base, s:'lobby'};
@@ -2342,8 +2430,12 @@ setInterval(roomTick, 200);
 $('btnRoom').addEventListener('click', () => openRoom());
 $('roomShare').addEventListener('click', async () => { try{ if(navigator.share) await navigator.share({title:'Bled test', text:'Rejoins la partie avec ton téléphone', url:room.url}); else { await navigator.clipboard.writeText(room.url); $('roomShare').textContent = 'Lien copié'; } }catch(e){} });
 
+const bigRoom = on => { $('roomBig').hidden = !on; document.body.classList.toggle('bzopen', on); if(on) $('bigClose').focus(); };
+$('roomTv').addEventListener('click', () => bigRoom(true)); $('bigClose').addEventListener('click', () => bigRoom(false));
+
 /* --- téléphone d'un joueur : la page s'ouvre avec ?salon=code --- */
 function startJoiner(code){
+  $('joinCodeBox').hidden = !!code;
   document.body.classList.add('joining'); $('vJoin').hidden = false; $('joinName').value = LS.get('joinName', '');
   let id = LS.get('joinId', ''); if(!id){ id = Array.from(crypto.getRandomValues(new Uint8Array(9)), x => x.toString(36)).join(''); LS.set('joinId', id); }
   const TXT = {lobby:['Tu es dans la partie !', 'Attends le début'], wait:['Prêt ?', 'La musique arrive'], play:['', 'Buzze dès que tu as trouvé'], out:['Raté !', 'Attends la prochaine chanson'], end:['Partie terminée', '']};
@@ -2362,7 +2454,8 @@ function startJoiner(code){
   const retry = ms => { clearTimeout(timer); timer = setTimeout(link, ms); };
   function link(){
     if(!j.name) return; if(j.conn && j.conn.open) return;
-    if(!j.peer || j.peer.destroyed){ const p = j.peer = newPeer(); p.on('open', link); p.on('error', e => { if(j.peer !== p) return; lost(e.type === 'peer-unavailable' ? 'Le salon est fermé ou le QR code a changé' : ''); if(e.type !== 'peer-unavailable'){ p.destroy(); } retry(3000); }); p.on('disconnected', () => { if(!p.destroyed) setTimeout(() => { try{ p.reconnect(); }catch(e){} }, 1000); }); return; }
+    if(!j.peer || j.peer.destroyed){ const p = j.peer = newPeer(); p.on('open', link); p.on('error', e => { if(j.peer !== p) return; if(e.type === 'peer-unavailable' && !j.state){ clearTimeout(timer); p.destroy(); $('joinPad').hidden = true; $('joinForm').hidden = $('joinCodeBox').hidden = false; $('joinCode').value = code.toUpperCase(); $('joinErr').textContent = 'Partie introuvable. Vérifie le code sur le téléphone principal.'; return; }
+      lost(e.type === 'peer-unavailable' ? 'La partie principale ne répond plus' : ''); if(e.type !== 'peer-unavailable'){ p.destroy(); } retry(3000); }); p.on('disconnected', () => { if(!p.destroyed) setTimeout(() => { try{ p.reconnect(); }catch(e){} }, 1000); }); return; }
     if(!j.peer.open) return;
     const c = j.conn = j.peer.connect(roomId(code), {reliable:true});
     c.on('open', () => { clearTimeout(timer); c.send({t:'hello', id, name:j.name}); });
@@ -2371,7 +2464,10 @@ function startJoiner(code){
     retry(6000);   // sans réponse, on recommence
   }
   $('joinForm').addEventListener('submit', async e => {
-    e.preventDefault(); const n = $('joinName').value.trim(); if(!n) return $('joinName').focus();
+    e.preventDefault(); const n = $('joinName').value.trim();
+    if(!code || !$('joinCodeBox').hidden){ code = $('joinCode').value.toLowerCase().replace(/[^a-z0-9]/g, ''); if(code.length !== 4){ $('joinErr').textContent = 'Le code a 4 lettres. Il s’affiche sur le téléphone principal.'; return $('joinCode').focus(); } }
+    if(!n) return $('joinName').focus();
+    $('joinErr').textContent = ''; try{ history.replaceState(null, '', location.pathname + '?salon=' + code); }catch(err){}
     LS.set('joinName', n); j.name = n; $('joinForm').hidden = true; $('joinPad').hidden = false; lost('Un instant'); stayAwake();
     try{ await loadLib('peer'); link(); }catch(err){ msg('Pas de connexion', 'Vérifie internet puis recharge la page'); }
   });
@@ -2380,6 +2476,7 @@ function startJoiner(code){
   document.addEventListener('visibilitychange', () => { if(!document.hidden && j.name && !(j.conn && j.conn.open)) retry(200); });
 }
 { const c = (new URLSearchParams(location.search).get('salon') || '').toLowerCase(); if(/^[a-z0-9]{4,10}$/.test(c)) startJoiner(c); }
+$('btnJoin').addEventListener('click', () => { startJoiner(''); window.scrollTo(0, 0); $('joinCode').focus(); });
 Object.keys(NUMS).forEach(id => { $(id).value = LS.get(id, $(id).defaultValue); });
 $('useDz').checked = LS.get('useDz', true);
 $('frOnly').checked = LS.get('frOnly', false);
